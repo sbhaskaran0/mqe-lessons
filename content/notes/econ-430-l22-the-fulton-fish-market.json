@@ -84,10 +84,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**The second worked example is a real market with a natural experiment: daily sales of whiting at New York's Fulton Fish Market. Stormy weather at sea cuts the catch, shifting supply but not consumers' demand, so it identifies the demand curve. Two-stage least squares gives a price elasticity of demand of about $-1.12$. The supply curve is identified in principle by weekday demand shifts, but they barely move price, so its estimate (essentially zero) cannot be trusted.**"
+       "md": "**The second worked example is a real market with a natural experiment: daily sales of whiting (a fish) at New York's Fulton Fish Market. Stormy weather at sea cuts the catch. That shifts supply without changing what buyers want, so it identifies the demand curve. Two-stage least squares gives a price elasticity of demand of about $-1.12$. In principle the supply curve is identified by day-of-the-week shifts in demand, but those barely move the price, so the supply estimate (essentially zero) cannot be trusted.**"
       }
      ],
-     "words": 76,
+     "words": 83,
      "symbols": []
     },
     {
@@ -116,7 +116,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "In logs, so that the slopes are elasticities:"
+       "md": "Both equations are in logs, so the price coefficients are elasticities (the % change in quantity for a 1% change in price):"
       },
       {
        "t": "math",
@@ -128,10 +128,14 @@
       },
       {
        "t": "prose",
-       "md": "Demand varies by day of the week (Friday is the base), as restaurants and shops buy for different days. Supply depends on the weather at sea: $STORMY = 1$ when wave heights and wind speeds were high on the previous days, which reduces the catch. Demand excludes $STORMY$ and supply excludes the four day dummies, so with $M = 2$ demand is exactly identified and supply overidentified ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations))."
+       "md": "- **Demand** varies by day of the week, because restaurants and shops buy more on some days. $MON$ to $THU$ are dummies, with Friday as the base day.\n- **Supply** depends on the weather at sea. $STORMY = 1$ when waves and winds were high over the previous days, which shrinks the catch."
+      },
+      {
+       "t": "prose",
+       "md": "Demand leaves out $STORMY$, and supply leaves out the four day dummies. With $M = 2$, demand is exactly identified (one exclusion) and supply is overidentified (four) ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations))."
       }
      ],
-     "words": 72,
+     "words": 96,
      "symbols": [
       "$Q$, $P$",
       "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
@@ -191,10 +195,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The first stage for $\\ln(PRICE)$ regresses it on every exogenous variable: the four day dummies and $STORMY$. The storm indicator is strongly significant and positive (stormy weather raises the price), so the demand equation is well identified. The day dummies, individually and jointly, have little explanatory power for price. The supply equation therefore satisfies the order condition but not, in practice, the rank condition: its instruments are weak ([Weak Instruments](note:weak-instruments))."
+       "md": "The first stage regresses $\\ln(PRICE)$ on every exogenous variable: the four day dummies and $STORMY$."
+      },
+      {
+       "t": "prose",
+       "md": "- **$STORMY$ is strongly significant and positive**: stormy weather raises the price. So the demand equation's instrument is strong, and demand is well identified.\n- **The day dummies barely explain the price**, one by one or all together. They are the supply equation's instruments, so those instruments are weak ([Weak Instruments](note:weak-instruments))."
+      },
+      {
+       "t": "prose",
+       "md": "Supply therefore passes the order condition (it leaves out four variables) but, in practice, fails the rank condition (the left-out variables hardly move price)."
       }
      ],
-     "words": 68,
+     "words": 87,
      "symbols": [
       "$Q$, $P$",
       "$M$",
@@ -257,10 +269,10 @@
       },
       {
        "t": "prose",
-       "md": "The demand elasticity is about $-1.12$: a 10% higher price lowers the quantity of whiting demanded by about 11%, holding the day of the week fixed. Demand is slightly elastic. The supply estimate is essentially zero, as the weak-instrument diagnosis warned: it says nothing reliable about how supply responds to price. Estimating the system by 3SLS ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions)) moves the demand elasticity only slightly, to $-1.07$."
+       "md": "- **Demand:** the elasticity is about $-1.12$. A 10% higher price lowers the quantity demanded by about 11%, on the same day of the week. Demand is slightly elastic.\n- **Supply:** the estimate is essentially zero. As the weak-instrument check warned, it says nothing reliable about how supply responds to price.\n- **3SLS** ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions)) moves the demand elasticity only a little, to $-1.07$."
       }
      ],
-     "words": 74,
+     "words": 72,
      "symbols": [
       "$Q$, $P$"
      ]

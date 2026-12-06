@@ -1,0 +1,559 @@
+{
+ "slug": "econ-430-l34-ordered-choice-models",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent propensity",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "y*"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed category $1, \\dots, J$",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "y"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Grades (1 best, 13 worst)",
+   "keys": [
+    "x"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\beta$",
+   "meaning": "Effect of $x$ on the latent index",
+   "kind": "Parameter",
+   "typical": "$-0.3066$",
+   "keys": [
+    "beta"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\mu_j$",
+   "meaning": "Thresholds",
+   "kind": "Parameter",
+   "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+   "keys": [
+    "mu"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "e"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$P_j$",
+   "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "0.426 for no college at grades 9",
+   "keys": [
+    "P"
+   ],
+   "from": "ordered-probit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Some choices are ranked: no college, two-year college, four-year college; strongly disagree up to strongly agree; bond ratings. Their codes 1, 2, 3 tell you the order but not the distance between categories, so regressing the codes on $x$ makes no sense. The ordered probit instead imagines a hidden \"propensity\" that rises or falls with $x$ and is cut into categories at estimated thresholds. For 1,000 students, each point of worse high-school grades lowers the propensity by 0.31. A student with grades of 9 has a 43% chance of not going to college; one with grades of 2.5 has a 91% chance of a four-year college.**"
+      }
+     ],
+     "words": 107,
+     "symbols": [
+      "$x_i$"
+     ]
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "info",
+       "title": "Source",
+       "md": "Section 5 of `Regression_Lecture6.ipynb` and section 5 of the mathematical appendix (see [Econ 430 L31 Binary Choice - Linear Probability and Probit Models](note:econ-430-l31-binary-choice-linear-probability-and-probit-models) for how the notebook maps to lectures). Data: the `nels_small` college-choice file of [Econ 430 L33 Multinomial and Conditional Logit](note:econ-430-l33-multinomial-and-conditional-logit), now treating the three choices as ordered.",
+       "folded": false
+      }
+     ],
+     "words": 54,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "1-ordinal-outcomes-and-the-latent-variable",
+   "heading": "1. Ordinal outcomes and the latent variable",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "1-ordinal-outcomes-and-the-latent-variable-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Survey answers, grades, bond ratings and employment status (unemployed, part-time, full-time) are **ordinal**: the numbers only record the ranking. A regression on the codes would treat the step from 1 to 2 as equal to the step from 2 to 3, and force the effect of $x$ to be the same all along the scale."
+      },
+      {
+       "t": "prose",
+       "md": "Instead, suppose an unobserved **latent variable** $y^{*}$ drives the choice, think of it as a student's appetite for more schooling ([Ordered Probit](note:ordered-probit)):"
+      },
+      {
+       "t": "math",
+       "tex": "y_i^{*} = \\beta \\cdot GRADES_i + e_i ."
+      },
+      {
+       "t": "prose",
+       "md": "We never see $y^{*}$; we see which band it falls in. Two **thresholds** $\\mu_1 < \\mu_2$ cut it into three categories:"
+      },
+      {
+       "t": "math",
+       "tex": "y = \\begin{cases} 1 \\text{ (no college)} & \\text{if } y_i^{*} \\le \\mu_1 \\\\ 2 \\text{ (two-year)} & \\text{if } \\mu_1 < y_i^{*} \\le \\mu_2 \\\\ 3 \\text{ (four-year)} & \\text{if } y_i^{*} > \\mu_2 \\end{cases}"
+      }
+     ],
+     "words": 92,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$e_i$"
+     ]
+    },
+    {
+     "id": "1-ordinal-outcomes-and-the-latent-variable-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "If the error $e_i$ is standard normal, this is the **ordered probit**. Each category's probability is the chance that $y^{*}$ lands in its band. For example, $y = 1$ when $\\beta \\cdot GRADES + e \\le \\mu_1$, that is when $e \\le \\mu_1 - \\beta \\cdot GRADES$, which has probability $\\Phi(\\mu_1 - \\beta \\cdot GRADES)$. In the same way:"
+      },
+      {
+       "t": "math",
+       "tex": "\\Pr(y = 1) = \\Phi(\\mu_1 - \\beta x), \\quad \\Pr(y = 2) = \\Phi(\\mu_2 - \\beta x) - \\Phi(\\mu_1 - \\beta x), \\quad \\Pr(y = 3) = 1 - \\Phi(\\mu_2 - \\beta x),"
+      },
+      {
+       "t": "prose",
+       "md": "with $x = GRADES$. With a logistic error instead, it is the ordered logit; economists tend to use probit, other social scientists logit, and the results are similar. The parameters $\\beta$, $\\mu_1$ and $\\mu_2$ are estimated by maximum likelihood ([Maximum Likelihood Estimation](note:maximum-likelihood-estimation))."
+      }
+     ],
+     "words": 71,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "1-ordinal-outcomes-and-the-latent-variable-3",
+     "blocks": [
+      {
+       "t": "derive",
+       "title": "Show that the three ordered probit probabilities sum to one",
+       "goal": "Write $A = \\Phi(\\mu_1 - \\beta x)$ and $B = \\Phi(\\mu_2 - \\beta x)$, so the category probabilities are $P_1 = A$, $P_2 = B - A$ and $P_3 = 1 - B$. Find their sum $S$. The same telescoping works for any number of categories, which is why the thresholds can be estimated freely as long as they are ordered.",
+       "objectives": [
+        1
+       ],
+       "symbols": [
+        "A \\in (0.05, 0.45)",
+        "B \\in (0.55, 0.95)"
+       ],
+       "inherited": [
+        {
+         "tex": "$P_j$",
+         "typical": "0.426 for no college at grades 9",
+         "from": "ordered-probit"
+        }
+       ],
+       "unknowns": [
+        "$P_1$",
+        "$P_2$",
+        "$P_3$",
+        "$S$"
+       ],
+       "dims": [],
+       "data": [],
+       "matrices": [],
+       "define": [],
+       "given": [
+        "P_1 = A",
+        "P_2 = B - A",
+        "P_3 = 1 - B",
+        "S = P_1 + P_2 + P_3"
+       ],
+       "steps": [
+        {
+         "md": "Add the three: each CDF term appears once with a plus and once with a minus: $S = 1$",
+         "tex": "S = 1"
+        }
+       ],
+       "accept": [],
+       "reject": [
+        {
+         "tex": "S = 1 + A",
+         "md": "$A$ enters $P_1$ with a plus and $P_2$ with a minus, so it cancels"
+        },
+        {
+         "tex": "S = B",
+         "md": "that is $\\Pr(y \\le 2)$, the first two categories only"
+        },
+        {
+         "tex": "S = A + B",
+         "md": "the signs: $P_2$ subtracts $A$ and $P_3$ subtracts $B$"
+        }
+       ]
+      }
+     ],
+     "words": 26,
+     "symbols": [
+      "$y_i$",
+      "$P_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-college-choice-estimates",
+   "heading": "2. College choice estimates",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "2-college-choice-estimates-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "$\\hat\\beta = -0.3066$ (se 0.019), $\\hat\\mu_1 = -2.946$, $\\hat\\mu_2 = -2.090$. A higher $GRADES$ number means *worse* grades, so the negative $\\beta$ says worse grades lower the appetite for more schooling."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/College choice - ordered probit probabilities by grades.png",
+       "alt": "College choice - ordered probit probabilities by grades"
+      }
+     ],
+     "words": 21,
+     "symbols": [
+      "$\\beta$"
+     ]
+    },
+    {
+     "id": "2-college-choice-estimates-2",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "What is the probability that a student with $GRADES = 9$ does not go to college?",
+       "answer": 0.426,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.574,
+         "tol": 0.002,
+         "md": "that is $1 - \\Phi(\\mu_1 - \\beta x)$: the probability of *some* college"
+        },
+        {
+         "answer": 0.0,
+         "tol": 0.0001,
+         "md": "that adds $\\beta x$ instead of subtracting it: $\\Phi(\\mu_1 + \\beta x) = \\Phi(-5.70)$, essentially zero"
+        }
+       ],
+       "why": "$\\mu_1 - \\beta x = -2.9456 + 0.3066 \\times 9 = -0.186$, and $\\Phi(-0.186) = 0.426$. The other two probabilities are 0.322 and 0.252, matching the notebook's prediction.",
+       "objectives": [
+        2
+       ]
+      }
+     ],
+     "words": 13,
+     "symbols": [
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "2-college-choice-estimates-3",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Correction to the lecture notebook",
+       "md": "- The software reports the second threshold as \"2.0/3.0: $-0.1559$\". That is the log of the gap between the thresholds: $\\hat\\mu_2 = -2.9456 + e^{-0.1559} = -2.0900$, the value that reproduces the notebook's predicted probabilities.\n- The comment \"Marginal effect of GRADES: $-0.3066$\" is the index coefficient $\\hat\\beta$, not a marginal effect on any probability (those are below).",
+       "folded": false
+      }
+     ],
+     "words": 56,
+     "symbols": [
+      "$e_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-questions-the-model-answers",
+   "heading": "3. Questions the model answers",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "3-questions-the-model-answers-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Probability of a category.** $\\Pr(y = 3 \\mid GRADES = 2.5) = 1 - \\Phi(\\hat\\mu_2 - \\hat\\beta \\times 2.5) = 0.907$. At $GRADES = 4.5$ it is 0.761, so two points worse lowers the four-year probability by 0.146."
+      },
+      {
+       "t": "prose",
+       "md": "**Marginal effects.** Picture the normal curve of $y^{*}$ centred at $\\beta x$, with the thresholds fixed. Worse grades slide the whole curve to the left (since $\\beta < 0$):"
+      },
+      {
+       "t": "prose",
+       "md": "- area leaves the top band, so $\\Pr(y = 3)$ falls: $\\partial\\Pr(y = 3)/\\partial x = \\phi(\\mu_2 - \\beta x)\\beta < 0$;\n- area enters the bottom band, so $\\Pr(y = 1)$ rises: $\\partial\\Pr(y = 1)/\\partial x = -\\phi(\\mu_1 - \\beta x)\\beta > 0$;\n- the middle band gains area at its top edge and loses it at its bottom edge, so its change can go either way: $\\partial\\Pr(y = 2)/\\partial x = [\\phi(\\mu_1 - \\beta x) - \\phi(\\mu_2 - \\beta x)]\\beta$."
+      },
+      {
+       "t": "prose",
+       "md": "At median grades (6.64) the three effects are $+0.081$, $+0.041$ and $-0.122$; they add to zero, because the probabilities always add to one."
+      },
+      {
+       "t": "interactive",
+       "widget": "ordered-probit-thresholds",
+       "state": {
+        "g": 10,
+        "beta": -0.3066,
+        "mu1": -2.9456,
+        "mu2": -2.09
+       },
+       "lock": [
+        "beta",
+        "mu1",
+        "mu2"
+       ],
+       "prompt": "Move the student's grades and watch the curve slide past the thresholds",
+       "predict": {
+        "hide": [
+         "p2_curve",
+         "here2",
+         "p2_out",
+         "me2_out"
+        ],
+        "ask": "At median grades (6.64), one point worse raises the two-year college probability by 0.041. This student has grades of 10. Does one more point of worse grades still raise the two-year probability?",
+        "options": [
+         "No: it now falls, as the curve slides so far left that the middle region loses more area to no college than it gains from four-year",
+         "Yes, by the same 0.041",
+         "Yes, by more, since grades are worse"
+        ],
+        "answer": 0,
+        "feedback": [
+         null,
+         "The middle effect is $[\\phi(\\mu_1 - \\beta x) - \\phi(\\mu_2 - \\beta x)]\\beta$, which changes sign as $x$ moves the index past the thresholds; at 10 it is $-0.045$.",
+         "With poor grades most of the curve is already below $\\mu_1$, so the two-year region shrinks as it slides further left."
+        ]
+       },
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 116,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$",
+      "$P_j$"
+     ]
+    },
+    {
+     "id": "3-questions-the-model-answers-2",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "With $\\hat\\beta < 0$, which statement about the marginal effects of a one-point worse grade is always true?",
+       "options": [
+        {
+         "md": "The probability of no college rises and the probability of a four-year college falls; the two-year effect can go either way",
+         "correct": true
+        },
+        {
+         "md": "All three probabilities fall, since $\\beta$ is negative",
+         "correct": false,
+         "feedback": "The probabilities sum to one, so their changes sum to zero: they cannot all fall."
+        },
+        {
+         "md": "The two-year probability always rises",
+         "correct": false,
+         "feedback": "Its effect is $[\\phi(\\mu_1 - \\beta x) - \\phi(\\mu_2 - \\beta x)]\\beta$, whose sign depends on where $x$ puts the two thresholds on the normal curve."
+        },
+        {
+         "md": "Each probability changes by $\\beta = -0.307$",
+         "correct": false,
+         "feedback": "$\\beta$ moves the latent index; each probability moves by $\\beta$ times a normal density."
+        }
+       ],
+       "why": "$-\\phi(\\cdot)\\beta > 0$ for the lowest category and $\\phi(\\cdot)\\beta < 0$ for the highest, whatever $x$ is. At grades 6.64 the middle effect is $+0.041$, but at very poor grades (10 or worse), where most students are already in the lowest category, it turns negative ($-0.045$ at 10).",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 52,
+     "symbols": [
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "3-questions-the-model-answers-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Why not just use OLS on the codes?** Because the codes carry only order. Recoding the categories as 1, 2, 10 would change an OLS answer completely, but would not change the ordered probit at all, since it uses only the ranking."
+      }
+     ],
+     "words": 42,
+     "symbols": []
+    },
+    {
+     "id": "3-questions-the-model-answers-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "Why not simply regress $PSECHOICE$ (coded 1, 2, 3) on grades by OLS?",
+       "options": [
+        {
+         "md": "The codes are ordinal: OLS would treat the gap from no college to two-year as equal to the gap from two-year to four-year and impose a constant marginal effect along the scale",
+         "correct": true
+        },
+        {
+         "md": "Because OLS cannot use a variable with three values",
+         "correct": false,
+         "feedback": "It can be computed; the problem is that its numbers have no cardinal meaning."
+        },
+        {
+         "md": "Because the errors are not normal",
+         "correct": false,
+         "feedback": "Normality is a side issue; the coding itself is the problem."
+        },
+        {
+         "md": "Because grades are measured on a 13-point scale",
+         "correct": false,
+         "feedback": "The scale of the regressor is not the issue."
+        }
+       ],
+       "why": "Recoding the categories as 1, 2, 10 would change OLS's answer but not the ordered probit's, which uses only the ranking. Bond ratings make the point: the financial gap between AAA and AA need not equal that between BB and B.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 67,
+     "symbols": [
+      "$P_j$"
+     ]
+    },
+    {
+     "id": "3-questions-the-model-answers-5",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Correction to the lecture notebook",
+       "md": "The second question asks for \"the difference in probability of attending a four-year college\" but writes the formula for $\\Pr(y = 2)$, the two-year college. For a four-year college the difference is $0.761 - 0.907 = -0.146$; for a two-year college, $0.180 - 0.078 = +0.102$. In the third marginal effect, \"$\\mu_{21}$\" should be $\\mu_2$.",
+       "folded": false
+      }
+     ],
+     "words": 45,
+     "symbols": [
+      "$y_i$",
+      "$\\mu_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-to-be-able-to-do",
+   "heading": "What to be able to do",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "what-to-be-able-to-do-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Explain why ordinal outcomes need a latent-variable model, and write the ordered probit probabilities.\n2. Compute category probabilities from estimates, including software's threshold parameterization.\n3. Compute and sign the marginal effects for the lowest, middle and highest categories."
+      }
+     ],
+     "words": 39,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "concepts-in-this-lecture",
+   "heading": "Concepts in this lecture",
+   "role": "coverage",
+   "steps": [
+    {
+     "id": "concepts-in-this-lecture-1",
+     "blocks": [
+      {
+       "t": "links",
+       "role": "concepts",
+       "items": [
+        "ordered-probit",
+        "probit-and-logit-models",
+        "maximum-likelihood-estimation"
+       ]
+      }
+     ],
+     "words": 0,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

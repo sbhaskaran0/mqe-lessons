@@ -84,10 +84,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**Some economic variables are settled together: in a market, the price and the quantity traded are both outcomes of supply meeting demand. A model of such a system has several equations, and a variable that is an outcome of one can sit on the right-hand side of another. The lecture's two-equation market shows the consequence: the equilibrium price contains both the demand and the supply shocks, so it is correlated with each equation's error, and least squares is inconsistent for both curves.**"
+       "md": "**Some economic variables are decided together. In a market, the price and the quantity sold both come out of supply meeting demand. A model of such a market needs several equations, and the outcome of one equation (price) appears on the right-hand side of another. This lecture shows the consequence with a two-equation market: the equilibrium price contains both the demand shock and the supply shock. Price is therefore correlated with the error in each equation, and least squares gives the wrong answer for both curves, however large the sample.**"
       }
      ],
-     "words": 82,
+     "words": 90,
      "symbols": []
     },
     {
@@ -116,25 +116,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "A single-equation model has one dependent variable on the left and explanatory variables on the right. A **simultaneous equations model** has several jointly determined dependent variables and a system of equations that determines them together, and the right-hand side of one equation may include the dependent variable of another ([Simultaneous Equations Model](note:simultaneous-equations-model))."
+       "md": "In a single-equation model, one dependent variable sits on the left and the explanatory variables on the right. A **simultaneous equations model** has several dependent variables that are determined together by a system of equations, and one equation's dependent variable can appear on the right-hand side of another ([Simultaneous Equations Model](note:simultaneous-equations-model)). Four terms describe the pieces:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Endogenous** variables are determined inside the system. In a market: price and quantity.\n- **Exogenous** variables are determined outside the system. In a market: consumers' income.\n- **Predetermined** variables are the exogenous variables plus *lagged* endogenous variables (last period's price, say). Their values are already fixed before this period's market clears.\n- **Structural equations** describe behaviour: a demand curve, a supply curve. **Reduced-form equations** write each endogenous variable in terms of exogenous variables only ([Econ 430 L18 Reduced-Form Equations](note:econ-430-l18-reduced-form-equations))."
       }
      ],
-     "words": 52,
+     "words": 136,
      "symbols": []
     },
     {
      "id": "1-simultaneous-equations-vocabulary-2",
-     "blocks": [
-      {
-       "t": "prose",
-       "md": "- **Endogenous** variables are determined within the system (jointly dependent): here price and quantity.\n- **Exogenous** variables are determined outside it: here income.\n- **Predetermined** variables are the exogenous ones plus lagged endogenous variables: their values are fixed before the current period's equations operate.\n- **Structural equations** describe behaviour (a demand curve, a supply curve); **reduced-form equations** express each endogenous variable in terms of exogenous variables only ([Econ 430 L18 Reduced-Form Equations](note:econ-430-l18-reduced-form-equations))."
-      }
-     ],
-     "words": 72,
-     "symbols": []
-    },
-    {
-     "id": "1-simultaneous-equations-vocabulary-3",
      "blocks": [
       {
        "t": "check",
@@ -182,20 +175,25 @@
      "blocks": [
       {
        "t": "math",
-       "tex": "\\text{Demand: } Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d, \\qquad \\text{Supply: } Q = \\beta_1 + \\beta_2P + e_s ,"
+       "tex": "\\text{Demand: } Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d, \\qquad \\text{Supply: } Q = \\beta_1 + \\beta_2P + e_s ."
       },
       {
        "t": "prose",
-       "md": "with $Q$ and $P$ endogenous, income $X$ exogenous, and errors with $E(e_d) = E(e_s) = 0$ and $\\mathrm{Cov}(e_d, e_s) = 0$. Demand slopes down ($\\alpha_2 < 0$) and supply up ($\\beta_2 > 0$). The two equations hold at once: the observed $(P, Q)$ is where the curves cross. Solving for the price that clears the market shows what drives it."
+       "md": "- $Q$ (quantity) and $P$ (price) are endogenous; income $X$ is exogenous.\n- Demand slopes down ($\\alpha_2 < 0$); supply slopes up ($\\beta_2 > 0$).\n- $e_d$ is the demand shock and $e_s$ the supply shock. Both average zero, they are uncorrelated with each other, and their variances are $\\sigma_d^2$ and $\\sigma_s^2$."
+      },
+      {
+       "t": "prose",
+       "md": "Both equations hold at the same time: the price and quantity we observe are where the two curves cross. Solving for that price shows what moves it."
       }
      ],
-     "words": 40,
+     "words": 66,
      "symbols": [
       "$Q$, $P$",
       "$X$",
       "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
       "$\\beta_1$, $\\beta_2$",
-      "$e_d$, $e_s$"
+      "$e_d$, $e_s$",
+      "$\\sigma_d^2$, $\\sigma_s^2$"
      ]
     },
     {
@@ -297,18 +295,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Price depends on **both** errors. In the demand equation, then, $P$ is correlated with $e_d$:"
+       "md": "The price depends on **both** errors. So in the demand equation, the regressor $P$ is correlated with the error $e_d$. To find the covariance, keep only the random part of $P$, which is $(e_s - e_d)/(\\alpha_2 - \\beta_2)$, and use $\\mathrm{Cov}(e_s, e_d) = 0$ and $\\mathrm{Var}(e_d) = \\sigma_d^2$:"
       },
       {
        "t": "math",
-       "tex": "\\mathrm{Cov}(P, e_d) = \\frac{1}{\\alpha_2 - \\beta_2}E\\big[(e_s - e_d)\\,e_d\\big] = \\frac{-\\sigma_d^2}{\\alpha_2 - \\beta_2} > 0 ,"
+       "tex": "\\mathrm{Cov}(P, e_d) = \\frac{\\mathrm{Cov}(e_s, e_d) - \\mathrm{Var}(e_d)}{\\alpha_2 - \\beta_2} = \\frac{-\\sigma_d^2}{\\alpha_2 - \\beta_2} ."
       },
       {
        "t": "prose",
-       "md": "positive because $\\alpha_2 - \\beta_2 < 0$: a positive demand shock raises quantity demanded *and* the price. Similarly $\\mathrm{Cov}(P, e_s) < 0$ in the supply equation. So OLS is biased and inconsistent for both curves ([Consistency and Probability Limits](note:consistency-and-probability-limits))."
+       "md": "This is positive, because $\\alpha_2 - \\beta_2 < 0$. In words: a positive demand shock raises the quantity demanded *and* pushes up the price. In the same way $\\mathrm{Cov}(P, e_s) < 0$ in the supply equation. A regressor correlated with the error makes OLS biased and inconsistent, so OLS fails for both curves ([Consistency and Probability Limits](note:consistency-and-probability-limits))."
       }
      ],
-     "words": 43,
+     "words": 81,
      "symbols": [
       "$Q$, $P$",
       "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
@@ -360,6 +358,17 @@
     },
     {
      "id": "2-a-supply-and-demand-model-5",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Picture what the data look like. Each year both curves shift: demand with its shock, supply with its own. Each observation is the crossing point of that year's two curves. The cloud of crossing points therefore follows neither curve."
+      }
+     ],
+     "words": 39,
+     "symbols": []
+    },
+    {
+     "id": "2-a-supply-and-demand-model-6",
      "blocks": [
       {
        "t": "check",

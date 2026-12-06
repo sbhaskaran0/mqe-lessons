@@ -1,0 +1,131 @@
+{
+ "slug": "binary-choice-probability-model",
+ "notation": [
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Index coefficients",
+   "kind": "Parameter",
+   "typical": "Probit $-0.0644$, 0.3000 (commute)",
+   "keys": [
+    "beta"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\phi(0) = 0.399$",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\gamma_k$",
+   "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "probit-and-logit-models"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "binary-choice-probability-curves"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$\\Lambda$, $\\lambda$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$\\gamma_k$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The model behind [Binary Choice Probability Curves](note:binary-choice-probability-curves). Place that view, not this note."
+      },
+      {
+       "t": "prose",
+       "md": "- **Model.** [Probit and Logit Models](note:probit-and-logit-models) and [Linear Probability Model](note:linear-probability-model) for the commute data: $AUTO = 1$ if the commuter drives, $x = DTIME$.\n- **Fixed fits.** The linear probability model $0.4848 + 0.0703x$ and the logit $\\Lambda(-0.2376 + 0.5311x)$ are the estimates from the notebook; only the probit's coefficients are sliders.\n- **Tests.** From the lecture: probit $p(3) = 0.7983$ and marginal effect at 2 of 0.1037; logit $p(3) = 0.7951$; the linear probability model predicts 1.047 at $DTIME = 8$."
+      }
+     ],
+     "words": 76,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\Lambda$, $\\lambda$"
+     ]
+    }
+   ]
+  }
+ ]
+}

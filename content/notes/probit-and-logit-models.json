@@ -1,0 +1,386 @@
+{
+ "slug": "probit-and-logit-models",
+ "notation": [
+  {
+   "tex": "$y$",
+   "meaning": "Binary outcome",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "y"
+   ]
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ]
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Index coefficients",
+   "kind": "Parameter",
+   "typical": "Probit $-0.0644$, 0.3000 (commute)",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\phi(0) = 0.399$",
+   "keys": [
+    "Phi",
+    "phi"
+   ]
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ]
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ]
+  },
+  {
+   "tex": "$\\pi$",
+   "meaning": "The constant 3.14159 (logistic variance $\\pi^2/3$)",
+   "kind": "Constant",
+   "typical": "—",
+   "keys": [
+    "pi"
+   ]
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ]
+  },
+  {
+   "tex": "$\\gamma_k$",
+   "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ]
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ]
+  },
+  {
+   "tex": "$e$",
+   "meaning": "Error, $y - p$",
+   "kind": "Exogenous",
+   "typical": "Takes the values $1 - p$ or $-p$",
+   "keys": [
+    "e"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$f(y_i; \\theta)$",
+   "meaning": "Probability or density of observation $i$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "f"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$AME$",
+   "meaning": "Average of $ME$ over the sample",
+   "kind": "Statistic",
+   "typical": "1.943 for advertising",
+   "keys": [
+    "~AME"
+   ],
+   "from": "marginal-effects"
+  },
+  {
+   "tex": "$\\bar{x}$",
+   "meaning": "Sample mean of $x$",
+   "kind": "Statistic",
+   "typical": "1.844 (\\$1,844)",
+   "keys": [
+    "bar(x)"
+   ],
+   "from": "marginal-effects"
+  },
+  {
+   "tex": "$A$",
+   "meaning": "Advertising level where the marginal effect equals the marginal cost",
+   "kind": "Constant",
+   "typical": "2.014",
+   "keys": [
+    "A"
+   ],
+   "from": "marginal-effects"
+  },
+  {
+   "tex": "$\\hat p$",
+   "meaning": "Predicted probability",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(p)"
+   ],
+   "from": "classification-metrics"
+  },
+  {
+   "tex": "$\\hat y$",
+   "meaning": "Predicted class",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(y)"
+   ],
+   "from": "classification-metrics"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "When the outcome is yes-or-no, the chance of a yes must stay between zero and one. Probit and logit bend the straight line into an S-shaped curve that flattens out near zero and near one. Far from the middle, pushing harder barely changes the chance: a commuter whose bus is already an hour slower almost surely drives, so another ten minutes changes little; near a coin flip the same ten minutes matters a lot. Probit draws the S from the bell curve, logit from a similar curve with slightly fatter tails. Their coefficients sit on different scales, but their predicted chances are nearly identical. Logit has a handy reading: each coefficient shifts the log of the odds by a fixed amount."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "They are the standard models for binary outcomes, and reading them correctly means converting coefficients into probabilities, marginal effects or odds.",
+       "folded": false
+      }
+     ],
+     "words": 145,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "p = \\Pr(y = 1 \\mid x) = F(\\beta_1 + \\beta_2x), \\qquad \\frac{dp}{dx} = f(\\beta_1 + \\beta_2x)\\,\\beta_2 ,"
+      },
+      {
+       "t": "prose",
+       "md": "with **probit** $F = \\Phi$, $f = \\phi$ (standard normal CDF and PDF) and **logit** $F = \\Lambda$, $\\Lambda(l) = 1/(1 + e^{-l}) = e^l/(1 + e^l)$, $f = \\lambda(l) = e^{-l}/(1 + e^{-l})^2 = \\Lambda(l)[1 - \\Lambda(l)]$. Estimation is by [Maximum Likelihood Estimation](note:maximum-likelihood-estimation). Predict $\\hat y = 1$ if $\\hat p \\ge 0.5$, i.e. if the index $\\hat\\beta_1 + \\hat\\beta_2x \\ge 0$, since $\\Phi(0) = \\Lambda(0) = 0.5$."
+      }
+     ],
+     "words": 23,
+     "symbols": [
+      "$y$",
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$\\Lambda$, $\\lambda$",
+      "$l$, $t$, $z$",
+      "$e$",
+      "$f(y_i; \\theta)$",
+      "$\\hat p$",
+      "$\\hat y$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marginal-effects",
+   "heading": "Marginal effects",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "marginal-effects-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The marginal effect is not constant: it is largest at the middle of the S, where the index is 0 ($p = 0.5$), and shrinks in the tails. At the peak it is $\\phi(0)\\beta_2 = 0.399\\beta_2$ for probit and $\\beta_2/4$ for logit. Its sign is the sign of $\\beta_2$. Report it at a representative $x$ (the **marginal effect at the mean**, MEM, $f(\\hat\\beta_1 + \\hat\\beta_2\\bar x)\\hat\\beta_2$) or averaged over the sample (the **average marginal effect**, $\\widehat{AME} = \\hat\\beta_2\\frac{1}{N}\\sum_i f(\\hat\\beta_1 + \\hat\\beta_2x_i)$), which is usually preferred ([Marginal Effects](note:marginal-effects)). For a dummy regressor, compare predicted probabilities at 0 and 1."
+      }
+     ],
+     "words": 79,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$N$",
+      "$f(y_i; \\theta)$",
+      "$AME$",
+      "$\\bar{x}$",
+      "$A$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logit-log-odds-and-odds-ratios",
+   "heading": "Logit: log-odds and odds ratios",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "logit-log-odds-and-odds-ratios-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "From $p = e^t/(1 + e^t)$ with $t = \\beta_1 + \\beta_2x$: $1 - p = 1/(1 + e^t)$, so the odds are $p/(1 - p) = e^t$ and"
+      },
+      {
+       "t": "math",
+       "tex": "\\ln\\frac{p}{1 - p} = \\beta_1 + \\beta_2x ."
+      },
+      {
+       "t": "prose",
+       "md": "A one-unit rise in $x$ adds $\\beta_2$ to the log-odds and multiplies the odds by $e^{\\beta_2}$."
+      }
+     ],
+     "words": 20,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$l$, $t$, $z$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comparing-scales",
+   "heading": "Comparing scales",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "comparing-scales-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The logistic distribution has variance $\\pi^2/3$ (standard deviation 1.81), so logit coefficients are larger. Rules of thumb: $\\hat\\gamma_{logit} \\approx 1.6\\hat\\beta_{probit}$, $\\hat\\beta_{probit} \\approx 2.5\\hat\\beta_{LPM}$, $\\hat\\gamma_{logit} \\approx 4\\hat\\beta_{LPM}$. Predicted probabilities and marginal effects are usually very close; logit has heavier tails."
+      }
+     ],
+     "words": 30,
+     "symbols": [
+      "$\\pi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-examples",
+   "heading": "Worked examples",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-examples-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Commute choice** (21 workers, $x$ = bus minus car time in 10-minute units). Probit: $\\hat p = \\Phi(-0.0644 + 0.3000x)$. At $x = 3$, $\\hat p = \\Phi(0.836) = 0.798$; marginal effect at $x = 2$: $\\phi(0.536) \\times 0.3 = 0.104$. Logit: $\\hat p = \\Lambda(-0.2376 + 0.5311x)$, $\\hat p(3) = 0.795$."
+      },
+      {
+       "t": "prose",
+       "md": "**Coke or Pepsi** (1,140 shoppers). Price-ratio coefficient: LPM $-0.401$, probit $-1.146$, logit $-1.996$ (ratios 2.9, 5.0, 1.7). Logit: raising the Coke/Pepsi price ratio by 0.1 multiplies the odds of choosing Coke by $e^{-0.1996} = 0.82$, an 18% fall."
+      }
+     ],
+     "words": 55,
+     "symbols": [
+      "$x$",
+      "$\\Phi$, $\\phi$",
+      "$\\Lambda$, $\\lambda$",
+      "$e$",
+      "$\\hat p$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Reading a probit or logit coefficient as a change in probability.\n- Calling $e^{\\beta_2}$ a change in probability: it multiplies the odds.\n- Comparing probit and logit coefficients directly instead of marginal effects."
+      }
+     ],
+     "words": 33,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Linear Probability Model](note:linear-probability-model) · [Maximum Likelihood Estimation](note:maximum-likelihood-estimation) · [Marginal Effects](note:marginal-effects) · [Classification Metrics](note:classification-metrics) · [Multinomial and Conditional Logit](note:multinomial-and-conditional-logit) · [Ordered Probit](note:ordered-probit)"
+      }
+     ],
+     "words": 17,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

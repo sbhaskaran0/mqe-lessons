@@ -1,0 +1,123 @@
+{
+ "slug": "binary-choice-probability-curves",
+ "notation": [
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Index coefficients",
+   "kind": "Parameter",
+   "typical": "Probit $-0.0644$, 0.3000 (commute)",
+   "keys": [
+    "beta"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\phi(0) = 0.399$",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\gamma_k$",
+   "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "probit-and-logit-models"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "binary-choice-probability-curves"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$\\Lambda$, $\\lambda$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$\\gamma_k$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Purpose.** See why the linear probability model breaks at the extremes and why a nonlinear model's marginal effect has to be reported at a point: it is largest where the probability is 0.5 and fades in both tails.\n- **Model.** A view of [Binary Choice Probability Model](note:binary-choice-probability-model).\n- **Elements.** Panel `probs`: curves `lpm_curve`, `probit_curve`, `logit_curve`; point `here` (draggable, bound to `x0`); lines `zero`, `one`. Panel `effects`: curves `me_probit_curve`, `me_logit_curve`; points `here_me`, `peak`; line `lpm_me`. Readouts `p_out`, `me_out`, `lpm_out`, `peak_out`.\n- **Defaults.** The commute probit, $-0.0644 + 0.3\\,DTIME$, at $DTIME = 2$: probability 0.704 and marginal effect 0.1037.\n- **Tests.** Values from the lecture's estimates."
+      }
+     ],
+     "words": 115,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

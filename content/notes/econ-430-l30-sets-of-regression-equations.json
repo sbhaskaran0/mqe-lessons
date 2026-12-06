@@ -165,6 +165,16 @@
    "from": "f-test-of-joint-hypotheses"
   },
   {
+   "tex": "$J$",
+   "meaning": "Number of restrictions",
+   "kind": "Count",
+   "typical": "3",
+   "keys": [
+    "J"
+   ],
+   "from": "f-test-of-joint-hypotheses"
+  },
+  {
    "tex": "$SSE_R$, $SSE_U$",
    "meaning": "Sum of squared residuals, restricted and unrestricted",
    "kind": "Statistics",
@@ -230,7 +240,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**When a panel is long and narrow, with many years and few units, each unit can have its own equation. The investment of General Electric and Westinghouse over 20 years asks three questions: are the two firms' coefficients the same, are their error variances the same, and are their errors correlated in the same year? A Chow test cannot reject equal coefficients, but the errors are clearly correlated, so the two equations are estimated jointly by seemingly unrelated regressions.**"
+       "md": "**When a panel is long and narrow (many years, few units), each unit can have its own regression equation. The investment of General Electric and Westinghouse over 20 years raises three questions. Are the two firms' coefficients the same? Are their error variances the same? Are their errors in the same year correlated? A Chow test cannot reject equal coefficients, but the errors are clearly correlated, so the two equations are best estimated together, by seemingly unrelated regressions (SUR).**"
       }
      ],
      "words": 79,
@@ -264,7 +274,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "With $T$ large relative to $N$, separate equations $y_{it} = \\beta_{1i} + \\beta_{2i}x_{2it} + \\beta_{3i}x_{3it} + e_{it}$ can be estimated for each unit ([Panel Data](note:panel-data)). For gross investment,"
+       "md": "With many periods $T$ and few units $N$, there is enough data to estimate a separate equation for each unit, $y_{it} = \\beta_{1i} + \\beta_{2i}x_{2it} + \\beta_{3i}x_{3it} + e_{it}$ ([Panel Data](note:panel-data)). Here, for each firm's gross investment:"
       },
       {
        "t": "math",
@@ -272,22 +282,22 @@
       },
       {
        "t": "prose",
-       "md": "with $V$ the stock market value of the firm and $K$ its capital stock. The choice of estimator depends on three questions: are the GE coefficients equal to the WE coefficients; do the errors have the same variance; are $e_{GE,t}$ and $e_{WE,t}$ correlated?"
+       "md": "where $V$ is the firm's stock market value and $K$ its capital stock. Which estimator to use depends on three questions:"
       },
       {
        "t": "prose",
-       "md": "If coefficients and variances are equal, the 40 observations can be stacked. With $D_i = 1$ for Westinghouse, the dummy variable model"
+       "md": "1. Are GE's coefficients equal to Westinghouse's?\n2. Do the two firms' errors have the same variance?\n3. Are the two firms' errors in the same year, $e_{GE,t}$ and $e_{WE,t}$, correlated?"
+      },
+      {
+       "t": "prose",
+       "md": "**Testing equal coefficients (the Chow test).** Stack the 40 observations (20 per firm) into one regression and let every coefficient differ with a Westinghouse dummy $D_i$ ($D_i = 1$ for Westinghouse):"
       },
       {
        "t": "math",
-       "tex": "INV_{it} = \\beta_{1,GE} + \\delta_1D_i + \\beta_{2,GE}V_{it} + \\delta_2(D_i \\times V_{it}) + \\beta_{3,GE}K_{it} + \\delta_3(D_i \\times K_{it}) + e_{it}"
-      },
-      {
-       "t": "prose",
-       "md": "lets every coefficient differ, and the Chow test of $\\delta_1 = \\delta_2 = \\delta_3 = 0$ checks equality ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses))."
+       "tex": "INV_{it} = \\beta_{1,GE} + \\delta_1D_i + \\beta_{2,GE}V_{it} + \\delta_2(D_i \\times V_{it}) + \\beta_{3,GE}K_{it} + \\delta_3(D_i \\times K_{it}) + e_{it} ."
       }
      ],
-     "words": 91,
+     "words": 101,
      "symbols": [
       "$y_{it}$",
       "$x_{2it}$, $x_{3it}$",
@@ -303,6 +313,30 @@
     },
     {
      "id": "1-separate-equations-and-the-chow-test-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Each $\\delta$ is the difference between Westinghouse's coefficient and GE's. Equal coefficients means $\\delta_1 = \\delta_2 = \\delta_3 = 0$: $J = 3$ restrictions, tested with the usual $F$ test comparing this model (unrestricted) with one stacked equation without the dummies (restricted) ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)):"
+      },
+      {
+       "t": "math",
+       "tex": "F = \\frac{(SSE_R - SSE_U)/J}{SSE_U/df_U} ."
+      },
+      {
+       "t": "prose",
+       "md": "This test treats all 40 errors as one homogeneous set. It is valid only if the two firms' errors have **the same variance** and are **uncorrelated** with each other (questions 2 and 3)."
+      }
+     ],
+     "words": 68,
+     "symbols": [
+      "$J$",
+      "$SSE_R$, $SSE_U$",
+      "$F$",
+      "$\\delta_1$, $\\delta_2$, $\\gamma$"
+     ]
+    },
+    {
+     "id": "1-separate-equations-and-the-chow-test-3",
      "blocks": [
       {
        "t": "check",
@@ -340,32 +374,46 @@
    ]
   },
   {
-   "id": "2-contemporaneous-correlation-and-sur",
-   "heading": "2. Contemporaneous correlation and SUR",
+   "id": "2-correlated-errors-and-sur",
+   "heading": "2. Correlated errors and SUR",
    "role": "depth",
    "steps": [
     {
-     "id": "2-contemporaneous-correlation-and-sur-1",
+     "id": "2-correlated-errors-and-sur-1",
      "blocks": [
       {
        "t": "prose",
-       "md": "The firms face the same economy, so their errors in the same year are likely related:"
+       "md": "Both firms face the same economy, so a shock that pushes up GE's investment in a given year probably also pushes up Westinghouse's. Their errors in the same year are then correlated:"
       },
       {
        "t": "math",
-       "tex": "\\mathrm{Cov}(e_{GE,t}, e_{WE,t}) = \\sigma_{GE,WE} \\ne 0 ,"
+       "tex": "\\mathrm{Cov}(e_{GE,t}, e_{WE,t}) = \\sigma_{GE,WE} \\ne 0 ."
       },
       {
        "t": "prose",
-       "md": "*contemporaneous correlation*. The stacked dummy-variable model ignores it (and the different variances). **Seemingly unrelated regressions** estimates the equations jointly, allowing different variances and the correlation ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions)):"
+       "md": "This is called **contemporaneous correlation** (correlation at the same time). The stacked dummy-variable model ignores it, and ignores the different variances too. **Seemingly unrelated regressions** estimates the two equations together, allowing for both ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions)):"
       },
       {
        "t": "prose",
-       "md": "1. Estimate each equation by OLS.\n2. Use the residuals to estimate $\\sigma_{GE}^2$, $\\sigma_{WE}^2$ and $\\sigma_{GE,WE} = \\frac{1}{\\sqrt{T - K_{GE}}\\sqrt{T - K_{WE}}}\\sum_t\\hat e_{GE,t}\\hat e_{WE,t} = \\frac{1}{T - 3}\\sum_t\\hat e_{GE,t}\\hat e_{WE,t}$.\n3. Estimate the two equations jointly by generalized least squares ([Generalized Least Squares](note:generalized-least-squares))."
-      },
+       "md": "1. Estimate each firm's equation by OLS and save the residuals.\n2. Use the residuals to estimate each firm's error variance, $\\hat\\sigma_{GE}^2$ and $\\hat\\sigma_{WE}^2$, and their covariance. With $K = 3$ coefficients per equation, $\\hat\\sigma_{GE,WE} = \\frac{1}{T - 3}\\sum_t\\hat e_{GE,t}\\hat e_{WE,t}$.\n3. Re-estimate both equations together by generalized least squares, which uses those variances and the covariance ([Generalized Least Squares](note:generalized-least-squares))."
+      }
+     ],
+     "words": 116,
+     "symbols": [
+      "$e_{it}$",
+      "$\\sigma_i^2$",
+      "$T$",
+      "$K_i$",
+      "$\\sigma_i^2$, $\\widehat{\\sigma}_i^2$",
+      "$\\widehat{e}_i$"
+     ]
+    },
+    {
+     "id": "2-correlated-errors-and-sur-2",
+     "blocks": [
       {
        "t": "prose",
-       "md": "Estimated covariance matrix: $\\hat\\sigma_{GE}^2 = 777.45$, $\\hat\\sigma_{WE}^2 = 104.31$, $\\hat\\sigma_{GE,WE} = 207.59$. SUR estimates:"
+       "md": "The estimated variances and covariance are $\\hat\\sigma_{GE}^2 = 777.45$, $\\hat\\sigma_{WE}^2 = 104.31$ and $\\hat\\sigma_{GE,WE} = 207.59$. The SUR estimates are"
       },
       {
        "t": "math",
@@ -373,23 +421,8 @@
       },
       {
        "t": "prose",
-       "md": "SUR is optimal under contemporaneous correlation, so no standard-error adjustment is needed. Separate OLS is just as good in two cases: the errors are not contemporaneously correlated (nothing links the equations), or the same explanatory variables appear in each equation."
-      }
-     ],
-     "words": 115,
-     "symbols": [
-      "$e_{it}$",
-      "$\\sigma_i^2$",
-      "$T$",
-      "$K_i$",
-      "$N$",
-      "$\\sigma_i^2$, $\\widehat{\\sigma}_i^2$",
-      "$\\widehat{e}_i$"
-     ]
-    },
-    {
-     "id": "2-contemporaneous-correlation-and-sur-2",
-     "blocks": [
+       "md": "When errors are correlated across equations, SUR is the most precise estimator, so its standard errors need no adjustment. Running OLS on each equation separately is just as good in two cases: when the errors are not correlated across equations (nothing links them), or when every equation has exactly the same regressors."
+      },
       {
        "t": "callout",
        "kind": "warning",
@@ -398,9 +431,11 @@
        "folded": false
       }
      ],
-     "words": 49,
+     "words": 112,
      "symbols": [
-      "$K_i$"
+      "$K_i$",
+      "$N$",
+      "$\\sigma_i^2$, $\\widehat{\\sigma}_i^2$"
      ]
     }
    ]
@@ -415,18 +450,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "If the regressors differ across equations, test $H_0\\!: \\sigma_{GE,WE} = 0$ with"
+       "md": "Is the correlation real? Test $H_0\\!: \\sigma_{GE,WE} = 0$. First turn the covariance into a squared correlation, then scale by $T$:"
       },
       {
        "t": "math",
-       "tex": "r^2_{GE,WE} = \\frac{\\hat\\sigma_{GE,WE}^2}{\\hat\\sigma_{GE}^2\\hat\\sigma_{WE}^2}, \\qquad LM = T\\,r^2_{GE,WE} \\sim \\chi^2_{(1)} ."
+       "tex": "r^2_{GE,WE} = \\frac{\\hat\\sigma_{GE,WE}^2}{\\hat\\sigma_{GE}^2\\hat\\sigma_{WE}^2}, \\qquad LM = T\\,r^2_{GE,WE} \\sim \\chi^2_{(1)} \\text{ under } H_0 ."
       },
       {
        "t": "prose",
-       "md": "With $M$ equations, $LM = T\\sum_{i=2}^{M}\\sum_{j=1}^{i-1}r_{ij}^2$ on $M(M-1)/2$ degrees of freedom; for three, $LM = T(r_{12}^2 + r_{13}^2 + r_{23}^2) \\sim \\chi^2_{(3)}$."
+       "md": "Reject at 5% if $LM > 3.84$. With $M$ equations, add up the squared correlations of every pair: $LM = T\\sum_{i=2}^{M}\\sum_{j=1}^{i-1}r_{ij}^2$, on $M(M-1)/2$ degrees of freedom. For three equations, $LM = T(r_{12}^2 + r_{13}^2 + r_{23}^2) \\sim \\chi^2_{(3)}$."
       }
      ],
-     "words": 16,
+     "words": 37,
      "symbols": [
       "$\\sigma_i^2$",
       "$r_{ij}$",
@@ -480,10 +515,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Hypotheses that involve coefficients of **different** equations, such as $\\beta_{k,GE} = \\beta_{k,WE}$ for every $k$, must be tested within the SUR framework when contemporaneous correlation exists, with an $F$ or Wald $\\chi^2$ test, both large-sample approximations. Tests within a single equation are valid either way."
+       "md": "**Testing across equations.** A hypothesis that links coefficients of *different* equations, such as $\\beta_{k,GE} = \\beta_{k,WE}$ for every $k$, must be tested inside SUR when the errors are correlated, using an $F$ or Wald $\\chi^2$ test (both valid in large samples). A hypothesis about a single equation's coefficients can be tested either way."
       }
      ],
-     "words": 39,
+     "words": 47,
      "symbols": [
       "$\\beta_{ki}$",
       "$\\chi^2$",

@@ -1,0 +1,194 @@
+{
+ "slug": "classification-metrics",
+ "notation": [
+  {
+   "tex": "$TP$, $TN$, $FP$, $FN$",
+   "meaning": "Counts of true and false positives and negatives",
+   "kind": "Statistic",
+   "typical": "346, 211, 114, 82",
+   "keys": [
+    "~TP",
+    "~TN",
+    "~FP",
+    "~FN"
+   ]
+  },
+  {
+   "tex": "$\\hat p$",
+   "meaning": "Predicted probability",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(p)"
+   ]
+  },
+  {
+   "tex": "$\\hat y$",
+   "meaning": "Predicted class",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(y)"
+   ]
+  },
+  {
+   "tex": "$c$",
+   "meaning": "Classification cutoff",
+   "kind": "Constant",
+   "typical": "0.5",
+   "keys": [
+    "c"
+   ]
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Observations classified",
+   "kind": "Data",
+   "typical": "753",
+   "keys": [
+    "N"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A model for a yes-or-no outcome can be judged by how often it guesses right. But a single success rate hides which mistakes it makes. A medical test that calls everyone healthy is right most of the time when the disease is rare, yet it misses every sick patient. So the guesses are laid out in a two-by-two table, the confusion matrix: real yeses caught, real yeses missed, real noes correctly cleared and real noes wrongly flagged. Sensitivity is the share of real yeses the model catches; specificity the share of real noes it clears. Moving the cutoff for calling a yes trades one against the other."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "It turns a probability model into a decision rule and shows its costs, which accuracy alone hides.",
+       "folded": false
+      }
+     ],
+     "words": 127,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Predict $\\hat y = 1$ if $\\hat p \\ge c$ (usually $c = 0.5$). With TP = true positives, TN = true negatives, FP = false positives, FN = false negatives:"
+      },
+      {
+       "t": "math",
+       "tex": "\\text{Sensitivity} = \\frac{TP}{TP + FN}, \\quad \\text{Specificity} = \\frac{TN}{TN + FP}, \\quad PPV = \\frac{TP}{TP + FP}, \\quad NPV = \\frac{TN}{TN + FN}, \\quad \\text{Accuracy} = \\frac{TP + TN}{N}."
+      }
+     ],
+     "words": 16,
+     "symbols": [
+      "$TP$, $TN$, $FP$, $FN$",
+      "$\\hat p$",
+      "$\\hat y$",
+      "$c$",
+      "$N$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "other-measures",
+   "heading": "Other measures",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "other-measures-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **No-information rate**: accuracy of always predicting the larger class; a model must beat it.\n- **Balanced accuracy**: average of sensitivity and specificity.\n- **AUC (ROC)**: probability that a random positive gets a higher $\\hat p$ than a random negative, across all cutoffs; 0.5 is chance.\n- **F1**: harmonic mean of PPV and sensitivity.\n- **Kappa**: agreement beyond chance."
+      },
+      {
+       "t": "prose",
+       "md": "Evaluate on a **test set** not used for estimation, or with [Cross-Validation](note:cross-validation), to avoid flattering in-sample numbers."
+      }
+     ],
+     "words": 75,
+     "symbols": [
+      "$\\hat p$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-example",
+   "heading": "Worked example",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-example-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Labour force participation of 753 married women, logistic regression, cutoff 0.5:"
+      },
+      {
+       "t": "table",
+       "md": "| | Predicted 0 | Predicted 1 |\n| --- | --- | --- |\n| True 0 (325) | 211 | 114 |\n| True 1 (428) | 82 | 346 |"
+      },
+      {
+       "t": "prose",
+       "md": "Accuracy $(211 + 346)/753 = 0.740$; sensitivity $346/428 = 0.808$; specificity $211/325 = 0.649$. The no-information rate is $428/753 = 0.568$."
+      }
+     ],
+     "words": 36,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Judging a model by accuracy alone when the classes are unbalanced.\n- Mixing up the direction: sensitivity conditions on the *true* class, PPV on the *predicted* class."
+      }
+     ],
+     "words": 28,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Probit and Logit Models](note:probit-and-logit-models) · [Cross-Validation](note:cross-validation)"
+      }
+     ],
+     "words": 6,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,599 @@
+{
+ "slug": "econ-430-l33-multinomial-and-conditional-logit",
+ "notation": [
+  {
+   "tex": "$i$, $j$, $k$, $\\ell$",
+   "meaning": "Individual and alternatives",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "j",
+    "k",
+    "ell"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$p_{ij}$",
+   "meaning": "Probability $i$ chooses $j$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$V_{ij}$",
+   "meaning": "Systematic utility (score)",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "V"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Individual-specific variable",
+   "kind": "Data",
+   "typical": "Grades",
+   "keys": [
+    "x"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$\\beta_{1j}$, $\\beta_{2j}$",
+   "meaning": "Alternative-specific intercepts and slopes",
+   "kind": "Parameter",
+   "typical": "$\\beta_{23} = -0.706$",
+   "keys": [
+    "beta"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$PR_{ij}$",
+   "meaning": "Alternative-specific attribute (price)",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "~PR_ij"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$\\bar\\beta_2$",
+   "meaning": "Probability-weighted average $\\sum_k p_{ik}\\beta_{2k}$",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "bar(beta)"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$\\hat\\beta_C$",
+   "meaning": "Estimator consistent under both hypotheses (IV, fixed effects)",
+   "kind": "Estimator",
+   "typical": "—",
+   "keys": [
+    "hat(beta)"
+   ],
+   "from": "hausman-test"
+  },
+  {
+   "tex": "$H$",
+   "meaning": "Hausman statistic",
+   "kind": "Statistic",
+   "typical": "36.2 in the wage example",
+   "keys": [
+    "H"
+   ],
+   "from": "hausman-test"
+  },
+  {
+   "tex": "$e$",
+   "meaning": "Structural error",
+   "kind": "Exogenous under $H_0$",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "hausman-test"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Some choices have more than two options and no natural order: no college, a two-year college or a four-year college; Pepsi, 7-Up or Coke. Logit extends to these by giving each option a score and making each option's probability its share of the exponentiated scores. There are two versions. Multinomial logit explains the choice with traits of the chooser, such as high-school grades. Conditional logit explains it with traits of the options, such as their prices. For a student with median grades, the probability of a four-year college is 0.53, and worse grades shift probability toward no college. Both models rest on a strong assumption called the independence of irrelevant alternatives.**"
+      }
+     ],
+     "words": 112,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "info",
+       "title": "Source",
+       "md": "Section 4 of `Regression_Lecture6.ipynb` and sections 3 and 4 of the mathematical appendix (see [Econ 430 L31 Binary Choice - Linear Probability and Probit Models](note:econ-430-l31-binary-choice-linear-probability-and-probit-models) for how the notebook maps to lectures). The college data are the 1,000-student `nels_small` file from *Principles of Econometrics*: $PSECHOICE$ = 1 (no college), 2 (two-year), 3 (four-year), and $GRADES$ on a 13-point scale with 1 the best.",
+       "folded": false
+      }
+     ],
+     "words": 65,
+     "symbols": [
+      "$H$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "1-multinomial-logit",
+   "heading": "1. Multinomial logit",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "1-multinomial-logit-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Give each alternative $j$ a score $V_{ij}$ for person $i$. Logit makes each alternative's probability its share of $e^{V}$:"
+      },
+      {
+       "t": "math",
+       "tex": "p_{ij} = \\frac{e^{V_{ij}}}{e^{V_{i1}} + e^{V_{i2}} + e^{V_{i3}}} ."
+      },
+      {
+       "t": "prose",
+       "md": "The probabilities are positive and add up to 1. Only *differences* between scores matter (adding the same number to every score cancels), so one alternative is chosen as the **base** and its score is set to 0. With no college (alternative 1) as the base, $e^{V_{i1}} = e^0 = 1$, and the scores of the other two depend on one trait of the person, $x$ ([Multinomial and Conditional Logit](note:multinomial-and-conditional-logit)):"
+      },
+      {
+       "t": "math",
+       "tex": "V_{i2} = \\beta_{12} + \\beta_{22}x_i, \\qquad V_{i3} = \\beta_{13} + \\beta_{23}x_i ."
+      },
+      {
+       "t": "prose",
+       "md": "So"
+      },
+      {
+       "t": "math",
+       "tex": "p_{i1} = \\frac{1}{1 + e^{V_{i2}} + e^{V_{i3}}}, \\qquad p_{ij} = \\frac{e^{V_{ij}}}{1 + e^{V_{i2}} + e^{V_{i3}}}, \\ j = 2, 3 ."
+      },
+      {
+       "t": "prose",
+       "md": "The trait $x$ describes the person, not the options, so each alternative needs its own coefficients to let $x$ affect the options differently. Estimation is by maximum likelihood: three students who chose 1, 2 and 3 contribute $p_{11}p_{22}p_{33}$ to the likelihood ([Maximum Likelihood Estimation](note:maximum-likelihood-estimation))."
+      }
+     ],
+     "words": 120,
+     "symbols": [
+      "$i$, $j$, $k$, $\\ell$",
+      "$p_{ij}$",
+      "$V_{ij}$",
+      "$x_i$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$e$"
+     ]
+    },
+    {
+     "id": "1-multinomial-logit-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**College choice.** With no college as the base:"
+      },
+      {
+       "t": "prose",
+       "md": "- two-year college: $\\hat\\beta_{12} = 2.506$, $\\hat\\beta_{22} = -0.309$;\n- four-year college: $\\hat\\beta_{13} = 5.770$, $\\hat\\beta_{23} = -0.706$."
+      },
+      {
+       "t": "prose",
+       "md": "These $\\beta$'s are not slopes of probabilities; they say how each option's score compares with no college. Worse grades (a higher $GRADES$ number) lower the score of both kinds of college relative to no college, and lower the four-year score more."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/College choice - multinomial logit probabilities by grades.png",
+       "alt": "College choice - multinomial logit probabilities by grades"
+      }
+     ],
+     "words": 54,
+     "symbols": [
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$\\hat\\beta_C$"
+     ]
+    },
+    {
+     "id": "1-multinomial-logit-3",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "Using the estimates, what is the probability that a student with median grades ($GRADES = 6.64$) attends a four-year college?",
+       "answer": 0.533,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.181,
+         "tol": 0.002,
+         "md": "that is the probability of no college, $1/(1 + e^{V_2} + e^{V_3})$"
+        },
+        {
+         "answer": 0.651,
+         "tol": 0.002,
+         "md": "that leaves the base alternative's 1 out of the denominator"
+        }
+       ],
+       "why": "$V_2 = 2.506 - 0.3087 \\times 6.64 = 0.456$ and $V_3 = 5.7696 - 0.7062 \\times 6.64 = 1.080$, so $p_3 = e^{1.080}/(1 + e^{0.456} + e^{1.080}) = 2.946/5.524 = 0.533$. For a student at the 5th percentile of grades (2.635) it is 0.886.",
+       "objectives": [
+        1
+       ]
+      }
+     ],
+     "words": 17,
+     "symbols": [
+      "$p_{ij}$",
+      "$V_{ij}$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-interpreting-the-estimates",
+   "heading": "2. Interpreting the estimates",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "2-interpreting-the-estimates-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Three ways to turn the estimates into something readable:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Marginal effects.** The effect of $x$ on the probability of alternative $m$ is"
+      },
+      {
+       "t": "math",
+       "tex": "\\frac{\\partial p_{im}}{\\partial x_i} = p_{im}\\Big[\\beta_{2m} - \\bar\\beta_2\\Big], \\qquad \\bar\\beta_2 = \\sum_j\\beta_{2j}p_{ij} ,"
+      },
+      {
+       "t": "prose",
+       "md": "where $\\bar\\beta_2$ is the probability-weighted average of the $x$-coefficients (the base's is 0). So the sign depends on whether the option's coefficient is above or below that average, not on the coefficient's own sign. At grades 6.64, one point worse changes the three probabilities by $+0.084$ (none), $+0.045$ (two-year) and $-0.129$ (four-year)."
+      },
+      {
+       "t": "prose",
+       "md": "- **Differences in probabilities** between two values of $x$, often the clearest: moving from grades 2.635 to 6.64 lowers the four-year probability by 0.352.\n- **Probability ratios** against the base, $p_{ij}/p_{i1} = \\exp(\\beta_{1j} + \\beta_{2j}x)$: how many times more likely option $j$ is than no college."
+      }
+     ],
+     "words": 112,
+     "symbols": [
+      "$i$, $j$, $k$, $\\ell$",
+      "$p_{ij}$",
+      "$x_i$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$\\bar\\beta_2$"
+     ]
+    },
+    {
+     "id": "2-interpreting-the-estimates-2",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "The two-year college coefficient on grades is $\\hat\\beta_{22} = -0.309$, yet at grades 6.64 a worse grade *raises* the probability of a two-year college (+0.045). How?",
+       "options": [
+        {
+         "md": "The marginal effect is $p_2(\\beta_{22} - \\bar\\beta_2)$, and $\\beta_{22} = -0.309$ is above the probability-weighted average $\\bar\\beta_2$ (pulled down by four-year's $-0.706$), so students move into two-year colleges from four-year ones",
+         "correct": true
+        },
+        {
+         "md": "The estimate has the wrong sign",
+         "correct": false,
+         "feedback": "Nothing is wrong: in multinomial logit a coefficient's sign is relative to the base alternative, not the sign of its marginal effect."
+        },
+        {
+         "md": "Because two-year college is the base alternative",
+         "correct": false,
+         "feedback": "The base is no college, alternative 1."
+        },
+        {
+         "md": "Because marginal effects in logit models are always positive",
+         "correct": false,
+         "feedback": "They can take either sign; the no-college and four-year effects here have opposite signs."
+        }
+       ],
+       "why": "$\\bar\\beta_2 = 0.181 \\times 0 + 0.286 \\times (-0.309) + 0.533 \\times (-0.706) = -0.465$, so $\\beta_{22} - \\bar\\beta_2 = 0.156 > 0$. Probability lost by four-year colleges flows partly to two-year colleges.",
+       "objectives": [
+        2
+       ]
+      }
+     ],
+     "words": 70,
+     "symbols": [
+      "$p_{ij}$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$\\bar\\beta_2$",
+      "$\\hat\\beta_C$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-independence-of-irrelevant-alternatives",
+   "heading": "3. Independence of irrelevant alternatives",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "3-independence-of-irrelevant-alternatives-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Take the ratio of any two options' probabilities: the shared denominator cancels, leaving $p_{ij}/p_{ik} = \\exp(V_{ij} - V_{ik})$. It depends only on those two options, whatever else is on the menu. This property is the **independence of irrelevant alternatives (IIA)**. It is a strong assumption, and it is especially likely to fail when two options are close substitutes. It can be tested by dropping one alternative, re-estimating, and comparing the two sets of estimates with a Hausman-type test ([Hausman Test](note:hausman-test))."
+      }
+     ],
+     "words": 75,
+     "symbols": [
+      "$p_{ij}$",
+      "$V_{ij}$"
+     ]
+    },
+    {
+     "id": "3-independence-of-irrelevant-alternatives-2",
+     "blocks": [
+      {
+       "t": "derive",
+       "title": "Show that the probability ratio of two alternatives involves only their own scores",
+       "goal": "In logit, $p_{ij} = e^{a}/D$ and $p_{ik} = e^{b}/D$, where $a$ and $b$ are the two alternatives' scores and $D = \\sum_\\ell e^{V_{i\\ell}}$ sums over every alternative. Writing $P$ and $Q$ for the two probabilities and $R$ for their ratio, express $R$ in $a$ and $b$. That the answer does not involve $D$ is the IIA property.",
+       "objectives": [
+        3
+       ],
+       "symbols": [
+        "a",
+        "b",
+        "D"
+       ],
+       "inherited": [],
+       "unknowns": [
+        "$P$",
+        "$Q$",
+        "$R$"
+       ],
+       "dims": [],
+       "data": [],
+       "matrices": [],
+       "define": [],
+       "given": [
+        "P = \\frac{\\exp(a)}{D}",
+        "Q = \\frac{\\exp(b)}{D}",
+        "R = \\frac{P}{Q}"
+       ],
+       "steps": [
+        {
+         "md": "Divide: the sum over all alternatives cancels: $R = \\exp(a-b)$",
+         "tex": "R = \\exp(a-b)",
+         "hint": "$\\frac{e^{a}/D}{e^{b}/D} = \\frac{e^{a}}{e^{b}}$."
+        }
+       ],
+       "accept": [
+        "R = \\frac{\\exp(a)}{\\exp(b)}"
+       ],
+       "reject": [
+        {
+         "tex": "R = \\frac{\\exp(a)}{D}",
+         "md": "that is $P$ alone; the ratio divides by $Q$ too"
+        },
+        {
+         "tex": "R = \\frac{a}{b}",
+         "md": "the probabilities are exponentials of the scores, so the ratio is $\\exp(a - b)$, not $a/b$"
+        },
+        {
+         "tex": "R = \\exp(a+b)",
+         "md": "dividing exponentials subtracts the exponents"
+        }
+       ]
+      }
+     ],
+     "words": 20,
+     "symbols": [
+      "$e$"
+     ]
+    },
+    {
+     "id": "3-independence-of-irrelevant-alternatives-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Why IIA matters.** If a new option is added, logit takes its share proportionally from every existing option, keeping their ratios fixed, even when the new option is really a near-copy of just one of them."
+      }
+     ],
+     "words": 36,
+     "symbols": []
+    },
+    {
+     "id": "3-independence-of-irrelevant-alternatives-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "A commuter chooses between a car and a red bus with equal probability, 1/2 each. A blue bus identical to the red one is added. What does multinomial logit predict for the car, and what is more plausible?",
+       "options": [
+        {
+         "md": "Logit: 1/3 for the car (the car–red bus ratio stays 1 : 1, and the blue bus takes an equal share); more plausible: the car stays at 1/2 and the buses split 1/4 each",
+         "correct": true
+        },
+        {
+         "md": "Logit: 1/2 for the car, as it should be",
+         "correct": false,
+         "feedback": "IIA forces car : red bus : blue bus = 1 : 1 : 1, so the car falls to 1/3."
+        },
+        {
+         "md": "Logit: 1/4 for the car",
+         "correct": false,
+         "feedback": "The three identical-score options split the probability equally, 1/3 each."
+        },
+        {
+         "md": "Logit cannot handle three alternatives",
+         "correct": false,
+         "feedback": "It handles any number; the problem is the restriction IIA puts on their ratios."
+        }
+       ],
+       "why": "The blue bus is a perfect substitute for the red one, so it should take its riders from the red bus, not from the car. Logit's IIA cannot capture that substitution pattern; nested, mixed logit or multinomial probit can.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 97,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "4-conditional-logit",
+   "heading": "4. Conditional logit",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "4-conditional-logit-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "When the explanatory variable describes the **options** rather than the person, such as each soda's price (which differs across sodas and across shoppers), use **conditional logit**. It has a single coefficient on the option trait, plus an intercept for each option (one set to 0):"
+      },
+      {
+       "t": "math",
+       "tex": "p_{ij} = \\frac{\\exp(\\beta_{1j} + \\beta_2PR_{ij})}{\\sum_k\\exp(\\beta_{1k} + \\beta_2PR_{ik})} ."
+      },
+      {
+       "t": "prose",
+       "md": "- **Own-price effect:** $\\partial p_{ij}/\\partial PR_{ij} = p_{ij}(1 - p_{ij})\\beta_2$, negative when $\\beta_2 < 0$.\n- **Cross-price effect:** $\\partial p_{ij}/\\partial PR_{ik} = -p_{ij}p_{ik}\\beta_2$, positive when $\\beta_2 < 0$: a dearer rival helps.\n- **Probability ratio:** $\\exp[(\\beta_{1j} - \\beta_{1k}) + \\beta_2(PR_{ij} - PR_{ik})]$ depends only on the two options' price *difference*, so IIA holds here too. In particular, if all prices are equal, the price terms cancel and only the intercepts matter."
+      }
+     ],
+     "words": 91,
+     "symbols": [
+      "$p_{ij}$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$PR_{ij}$"
+     ]
+    },
+    {
+     "id": "4-conditional-logit-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Pepsi, 7-Up, Coke.** With prices \\$1.00, \\$1.25 and \\$1.10, the predicted probability of buying Pepsi is 0.483 (se 0.015). Raising Pepsi's price to \\$1.10 lowers it to 0.426; raising Coke's price by 15 cents raises it by 0.044. The estimates behind these predictions, from *Principles of Econometrics* (beyond the lecture), are $\\hat\\beta_{11} = 0.2832$ (Pepsi), $\\hat\\beta_{12} = 0.1038$ (7-Up) and $\\hat\\beta_2 = -2.2964$, with Coke's intercept set to 0."
+      }
+     ],
+     "words": 68,
+     "symbols": [
+      "$\\hat\\beta_C$"
+     ]
+    },
+    {
+     "id": "4-conditional-logit-3",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "With those estimates, what is the probability of buying Pepsi when all three sodas cost \\$1.10?",
+       "answer": 0.386,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.333,
+         "tol": 0.002,
+         "md": "equal prices do not mean equal probabilities: the brand intercepts differ"
+        },
+        {
+         "answer": 0.483,
+         "tol": 0.002,
+         "md": "that is the probability at Pepsi \\$1.00, 7-Up \\$1.25"
+        }
+       ],
+       "why": "With equal prices the price term $\\beta_2 \\times 1.10$ is common to every alternative and cancels, leaving $p_{Pepsi} = e^{0.2832}/(e^{0.2832} + e^{0.1038} + e^{0}) = 1.327/3.437 = 0.386$. Pepsi's lead comes from its larger intercept alone.",
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 17,
+     "symbols": [
+      "$p_{ij}$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$e$"
+     ]
+    },
+    {
+     "id": "4-conditional-logit-4",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Correction to the lecture notebook",
+       "md": "The code example fits a conditional logit to a 30-observation transport data set three ways, and the results disagree completely: `conditional_mnlogit` returns coefficients with standard errors in the thousands; `conditional_poisson` (a different model, labelled in the comments as a conditional logit) gives $-1.44$ and $-0.98$; R's `mclogit` gives 0.034 and 0.029, both insignificant. None of these estimates should be interpreted; the notebook's own comments note the instability. The plots built from the conditional-Poisson coefficients inherit the problem and are not reproduced here.",
+       "folded": false
+      }
+     ],
+     "words": 89,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "what-to-be-able-to-do",
+   "heading": "What to be able to do",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "what-to-be-able-to-do-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Write multinomial logit probabilities with a base alternative and compute them from estimates.\n2. Compute and interpret marginal effects, probability differences and probability ratios, and explain why a coefficient's sign is not the sign of its marginal effect.\n3. State and derive the IIA property and explain when it fails.\n4. Distinguish individual-specific from alternative-specific variables, and compute conditional logit probabilities and price effects."
+      }
+     ],
+     "words": 65,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "concepts-in-this-lecture",
+   "heading": "Concepts in this lecture",
+   "role": "coverage",
+   "steps": [
+    {
+     "id": "concepts-in-this-lecture-1",
+     "blocks": [
+      {
+       "t": "links",
+       "role": "concepts",
+       "items": [
+        "multinomial-and-conditional-logit",
+        "probit-and-logit-models",
+        "maximum-likelihood-estimation",
+        "hausman-test"
+       ]
+      }
+     ],
+     "words": 0,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

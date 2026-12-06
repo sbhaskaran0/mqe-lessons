@@ -1,0 +1,242 @@
+{
+ "slug": "linear-probability-model",
+ "notation": [
+  {
+   "tex": "$y$",
+   "meaning": "Binary outcome (1 = yes)",
+   "kind": "Data",
+   "typical": "Drives to work",
+   "keys": [
+    "y"
+   ]
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1)$",
+   "kind": "Parameter (varies with $x$)",
+   "typical": "—",
+   "keys": [
+    "p"
+   ]
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Bus minus car time, 10-minute units",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Intercept and constant marginal effect",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$b_1$, $b_2$",
+   "meaning": "OLS estimates",
+   "kind": "Estimator",
+   "typical": "—",
+   "keys": [
+    "b"
+   ]
+  },
+  {
+   "tex": "$e$",
+   "meaning": "Error, $y - p$",
+   "kind": "Exogenous",
+   "typical": "Takes the values $1 - p$ or $-p$",
+   "keys": [
+    "e"
+   ]
+  },
+  {
+   "tex": "$\\sigma_i^2$",
+   "meaning": "Error variance of observation $i$",
+   "kind": "Parameter",
+   "typical": "$p_i(1 - p_i)$",
+   "keys": [
+    "sigma"
+   ]
+  },
+  {
+   "tex": "$\\hat\\sigma_i$",
+   "meaning": "Its estimate from the fitted values",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(sigma)"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Many outcomes are yes-or-no: a commuter drives or takes the bus, a married woman works for pay or does not. Code yes as 1 and no as 0 and run an ordinary regression, and the fitted value can be read as the chance of a yes. The appeal is simplicity: each coefficient says how many percentage points the chance rises when a variable goes up by one. The weakness is that a straight line keeps going: for a commuter whose bus ride is far longer than the drive, the line can predict a chance above 100%, and for the opposite case below zero. The spread of the errors also depends on the chance itself, largest near a coin flip and smallest near certainty."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "It is the quick first look at a binary outcome and a useful benchmark, but its flaws motivate probit and logit.",
+       "folded": false
+      }
+     ],
+     "words": 147,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For a binary $y$ with $\\Pr(y = 1) = p$, $f(y) = p^y(1 - p)^{1-y}$, $E(y) = p$ and $\\mathrm{Var}(y) = p(1 - p)$. The LPM assumes $p$ is linear in $x$:"
+      },
+      {
+       "t": "math",
+       "tex": "y = E(y) + e = \\beta_1 + \\beta_2x + e, \\qquad \\frac{dp}{dx} = \\beta_2 ."
+      }
+     ],
+     "words": 11,
+     "symbols": [
+      "$y$",
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heteroskedasticity",
+   "heading": "Heteroskedasticity",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "heteroskedasticity-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The error takes only two values: $1 - p$ with probability $p$ and $-p$ with probability $1 - p$. So $E(e) = 0$ and"
+      },
+      {
+       "t": "math",
+       "tex": "\\mathrm{Var}(e) = (1 - p)^2p + p^2(1 - p) = p(1 - p) = (\\beta_1 + \\beta_2x)(1 - \\beta_1 - \\beta_2x) ."
+      },
+      {
+       "t": "prose",
+       "md": "The variance changes with $x$: largest at $p = 0.5$ (0.25), near zero as $p \\to 0$ or 1. Feasible GLS divides each observation by $\\hat\\sigma_i = \\sqrt{\\hat p_i(1 - \\hat p_i)}$ ([Generalized Least Squares](note:generalized-least-squares)), which fails if any $\\hat p_i$ is outside $(0, 1)$; heteroskedasticity-robust standard errors are the usual fix ([Heteroskedasticity-Consistent Standard Errors](note:heteroskedasticity-consistent-standard-errors)). Both OLS and FGLS are consistent."
+      }
+     ],
+     "words": 57,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$",
+      "$\\hat\\sigma_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problems",
+   "heading": "Problems",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "problems-1",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| Problem | Why |\n| --- | --- |\n| Predictions outside $[0, 1]$ | A line is unbounded |\n| Constant marginal effect | A probability cannot keep rising at the same rate as it nears 1 |\n| Heteroskedastic errors | $\\mathrm{Var}(e) = p(1 - p)$ |"
+      }
+     ],
+     "words": 28,
+     "symbols": [
+      "$p$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-example",
+   "heading": "Worked example",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-example-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Commute choice, 21 workers, $y = 1$ if the worker drives, $x$ = bus time minus car time in 10-minute units: $\\hat p = 0.4848 + 0.0703x$. A bus 30 minutes slower ($x = 3$) gives $\\hat p = 0.696$; 30 minutes faster gives 0.274. Five of the 21 fitted values lie outside $[0, 1]$ (three below 0, two above 1). For married women's labour force participation (753 women), the LPM predicts $-0.41$ for a 20-year-old with two young children and little education and $1.04$ for a highly educated 52-year-old with 30 years' experience."
+      }
+     ],
+     "words": 73,
+     "symbols": [
+      "$y$",
+      "$x$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Reading an LPM fitted value of 1.04 as a probability.\n- Forgetting robust standard errors: the homoskedastic ones are wrong by construction."
+      }
+     ],
+     "words": 24,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Probit and Logit Models](note:probit-and-logit-models) · [Marginal Effects](note:marginal-effects) · [Heteroskedasticity-Consistent Standard Errors](note:heteroskedasticity-consistent-standard-errors) · [Generalized Least Squares](note:generalized-least-squares)"
+      }
+     ],
+     "words": 13,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

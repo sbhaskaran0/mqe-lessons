@@ -136,10 +136,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**Least squares on a structural equation is not just imprecise but wrong in a predictable direction: on the demand curve its slope is pulled toward zero by an amount that depends on how much demand shocks dominate supply shocks. Whether a structural equation can be estimated at all is a separate question, settled by counting: in a system of $M$ equations, an equation must leave out at least $M - 1$ of the system's variables. The supply curve passes; the demand curve, which excludes nothing, does not.**"
+       "md": "**This lecture answers two questions about a supply-and-demand system.**"
+      },
+      {
+       "t": "prose",
+       "md": "- **How wrong is least squares?** Wrong in a predictable direction. On the demand curve, the OLS slope is pulled toward zero, and the pull is larger the more demand shocks outweigh supply shocks.\n- **Can an equation be estimated at all?** That is the identification question, and a counting rule answers it. In a system of $M$ equations, an equation must leave out at least $M - 1$ of the system's variables. In the market model, supply passes this test; demand, which leaves nothing out, fails."
       }
      ],
-     "words": 83,
+     "words": 92,
      "symbols": [
       "$M$"
      ]
@@ -170,14 +174,26 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "In the demand equation $Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d$, the OLS slope on $P$ is a regression on the part of $P$ not explained by $X$, $\\tilde P$, which is approximately the reduced-form error $v_1 = (e_s - e_d)/(\\alpha_2 - \\beta_2)$ ([Econ 430 L18 Reduced-Form Equations](note:econ-430-l18-reduced-form-equations)). So"
+       "md": "Take the market of [Econ 430 L17 Simultaneous Equations and Supply and Demand](note:econ-430-l17-simultaneous-equations-and-supply-and-demand): demand $Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d$ and supply $Q = \\beta_1 + \\beta_2P + e_s$, with shock variances $\\sigma_d^2$ and $\\sigma_s^2$ and uncorrelated shocks."
+      },
+      {
+       "t": "prose",
+       "md": "When OLS estimates the demand equation, the slope on $P$ uses only the part of price that income $X$ does not explain. Call that part $\\tilde P$. From the reduced form ([Econ 430 L18 Reduced-Form Equations](note:econ-430-l18-reduced-form-equations)), it is the error $v_1 = (e_s - e_d)/(\\alpha_2 - \\beta_2)$. As in any regression with a regressor correlated with the error, OLS converges to the true slope plus a bias term, covariance over variance:"
       },
       {
        "t": "math",
-       "tex": "\\operatorname{plim}\\hat\\alpha_2 = \\alpha_2 + \\frac{\\mathrm{Cov}(\\tilde P, e_d)}{\\mathrm{Var}(\\tilde P)}, \\qquad \\mathrm{Cov}(\\tilde P, e_d) = \\frac{-\\sigma_d^2}{\\alpha_2 - \\beta_2}, \\quad \\mathrm{Var}(\\tilde P) = \\frac{\\sigma_s^2 + \\sigma_d^2}{(\\alpha_2 - \\beta_2)^2} ."
+       "tex": "\\operatorname{plim}\\hat\\alpha_2 = \\alpha_2 + \\frac{\\mathrm{Cov}(\\tilde P, e_d)}{\\mathrm{Var}(\\tilde P)} ."
+      },
+      {
+       "t": "prose",
+       "md": "Both pieces follow from $\\tilde P = (e_s - e_d)/(\\alpha_2 - \\beta_2)$:"
+      },
+      {
+       "t": "prose",
+       "md": "- $\\mathrm{Cov}(\\tilde P, e_d) = \\dfrac{-\\sigma_d^2}{\\alpha_2 - \\beta_2}$, as in L17;\n- $\\mathrm{Var}(\\tilde P) = \\dfrac{\\sigma_s^2 + \\sigma_d^2}{(\\alpha_2 - \\beta_2)^2}$, because the variance of a sum of uncorrelated shocks is the sum of their variances, divided by the squared denominator."
       }
      ],
-     "words": 30,
+     "words": 112,
      "symbols": [
       "$Q$, $P$",
       "$X$",
@@ -296,12 +312,23 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "OLS **underestimates the magnitude** of the demand slope, and the bias does not shrink with the sample: least squares is inconsistent ([Consistency and Probability Limits](note:consistency-and-probability-limits)). The bias is small only when supply shocks dominate ($\\sigma_s^2 \\gg \\sigma_d^2$), since then the observed points mostly trace the demand curve."
+       "md": "So the OLS limit is"
+      },
+      {
+       "t": "math",
+       "tex": "\\operatorname{plim}\\hat\\alpha_2 = \\alpha_2 - \\frac{\\sigma_d^2(\\alpha_2 - \\beta_2)}{\\sigma_s^2 + \\sigma_d^2} ."
+      },
+      {
+       "t": "prose",
+       "md": "The bias is positive, so OLS **makes demand look flatter than it is**, and the bias does not shrink as the sample grows: OLS is inconsistent ([Consistency and Probability Limits](note:consistency-and-probability-limits)). The bias is small only when supply shocks are much larger than demand shocks ($\\sigma_s^2 \\gg \\sigma_d^2$). Then supply does most of the moving while demand stays put, so the observed points trace out the demand curve."
       }
      ],
-     "words": 44,
+     "words": 69,
      "symbols": [
-      "$\\sigma_d^2$, $\\sigma_s^2$"
+      "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma_d^2$, $\\sigma_s^2$",
+      "$\\hat\\alpha_2$"
      ]
     },
     {
@@ -356,22 +383,31 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "An equation is **identified** if its structural parameters can be uniquely determined from the reduced-form parameters ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations))."
+       "md": "An equation is **identified** if its structural parameters (the slopes and intercepts we care about) can be worked out uniquely from the reduced-form parameters, which OLS can estimate ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)). If they cannot, no amount of data will estimate the equation."
       },
       {
        "t": "prose",
-       "md": "**Order condition (necessary).** In a system of $M$ simultaneous equations, an equation is identified only if at least $M - 1$ variables that appear in the system are excluded from it. The excluded variables serve as instruments for the endogenous right-hand-side variables."
+       "md": "**Order condition (necessary).** In a system of $M$ equations, an equation can be identified only if it leaves out at least $M - 1$ of the variables that appear elsewhere in the system. The left-out exogenous variables are the instruments for the equation's endogenous right-hand variables, so it needs at least one per endogenous regressor."
       },
       {
        "t": "table",
-       "md": "| Exclusions | Status |\n| --- | --- |\n| Fewer than $M - 1$ | Unidentified: the parameters cannot be estimated |\n| Exactly $M - 1$ | Exactly identified |\n| More than $M - 1$ | Overidentified |"
-      },
-      {
-       "t": "prose",
-       "md": "In the market, $M = 2$. Demand contains $Q$, $P$ and $X$ and excludes nothing: **not identified**. Supply contains $Q$ and $P$ and excludes $X$: **exactly identified**, matching $\\beta_2 = \\pi_{21}/\\pi_{11}$."
+       "md": "| Variables left out of the equation | Status |\n| --- | --- |\n| Fewer than $M - 1$ | Not identified: the parameters cannot be estimated |\n| Exactly $M - 1$ | Exactly identified |\n| More than $M - 1$ | Overidentified (spare instruments) |"
       }
      ],
-     "words": 95,
+     "words": 120,
+     "symbols": [
+      "$M$"
+     ]
+    },
+    {
+     "id": "2-the-identification-problem-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "In the market, $M = 2$, so each equation must leave out at least one variable. Demand contains $Q$, $P$ and $X$ and leaves out nothing: **not identified**. Supply contains $Q$ and $P$ and leaves out $X$: **exactly identified**. That matches L18, where $\\beta_2 = \\pi_{21}/\\pi_{11}$ could be recovered and the demand slope could not."
+      }
+     ],
+     "words": 43,
      "symbols": [
       "$Q$, $P$",
       "$X$",
@@ -381,7 +417,7 @@
      ]
     },
     {
-     "id": "2-the-identification-problem-2",
+     "id": "2-the-identification-problem-3",
      "blocks": [
       {
        "t": "check",
@@ -425,20 +461,24 @@
      ]
     },
     {
-     "id": "2-the-identification-problem-3",
+     "id": "2-the-identification-problem-4",
      "blocks": [
       {
        "t": "prose",
-       "md": "**Rank condition (necessary and sufficient).** The excluded exogenous variables must also move the included right-hand endogenous variables in independent ways: the matrix of their reduced-form coefficients must have rank $M_1 - 1$, where $M_1$ is the number of endogenous variables in the equation. If the order condition holds and the excluded variables are not perfectly collinear (and actually enter the reduced forms), the rank condition usually holds ([Full Rank and Identification](note:full-rank-and-identification))."
+       "md": "**Rank condition (necessary and sufficient).** Counting is not enough: the left-out variables must actually work as instruments. Each must really move the endogenous regressors it is meant to instrument, and with several endogenous regressors they must move them in different ways (no instrument can be redundant). Formally, the matrix of reduced-form coefficients of the excluded variables must have rank $M_1 - 1$, where $M_1$ is the number of endogenous variables in the equation ([Full Rank and Identification](note:full-rank-and-identification))."
+      },
+      {
+       "t": "prose",
+       "md": "A simple way it fails: a variable is left out of an equation, so it counts for the order condition, but its true coefficient in the system is zero. Then it never moves anything, and it instruments nothing."
       }
      ],
-     "words": 67,
+     "words": 111,
      "symbols": [
       "$M$"
      ]
     },
     {
-     "id": "2-the-identification-problem-4",
+     "id": "2-the-identification-problem-5",
      "blocks": [
       {
        "t": "check",

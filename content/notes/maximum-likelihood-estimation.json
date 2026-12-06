@@ -1,0 +1,349 @@
+{
+ "slug": "maximum-likelihood-estimation",
+ "notation": [
+  {
+   "tex": "$\\theta$",
+   "meaning": "Parameter vector",
+   "kind": "Parameter",
+   "typical": "$(\\beta_1, \\beta_2)$",
+   "keys": [
+    "theta"
+   ]
+  },
+  {
+   "tex": "$\\hat\\theta$",
+   "meaning": "Maximum likelihood estimate",
+   "kind": "Estimator",
+   "typical": "—",
+   "keys": [
+    "hat(theta)"
+   ]
+  },
+  {
+   "tex": "$f(y_i; \\theta)$",
+   "meaning": "Probability or density of observation $i$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "f"
+   ]
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ]
+  },
+  {
+   "tex": "$\\ln L_U$, $\\ln L_R$",
+   "meaning": "Maximized log-likelihood, unrestricted and restricted",
+   "kind": "Statistic",
+   "typical": "$-710.95$, $-713.66$",
+   "keys": [
+    "L"
+   ]
+  },
+  {
+   "tex": "$\\ln L_0$",
+   "meaning": "Log-likelihood with only an intercept",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "L"
+   ]
+  },
+  {
+   "tex": "$LR$",
+   "meaning": "Likelihood ratio statistic",
+   "kind": "Statistic",
+   "typical": "5.42",
+   "keys": [
+    "~LR"
+   ]
+  },
+  {
+   "tex": "$J$",
+   "meaning": "Number of restrictions",
+   "kind": "Index",
+   "typical": "1",
+   "keys": [
+    "J"
+   ]
+  },
+  {
+   "tex": "$\\chi^2_{(J)}$",
+   "meaning": "Chi-square distribution",
+   "kind": "Distribution",
+   "typical": "—",
+   "keys": [
+    "chi"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Probit coefficients in the example",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\Phi$",
+   "meaning": "Standard normal CDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi"
+   ]
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ]
+  },
+  {
+   "tex": "$c$",
+   "meaning": "Value claimed by the null",
+   "kind": "Constant",
+   "typical": "0 by default",
+   "keys": [
+    "c"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$t$",
+   "meaning": "Test statistic",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "t"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$y$",
+   "meaning": "Binary outcome",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "y"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Suppose three commuters made their choices: two drove, one took the bus. For any guess of how bus time affects driving, you can work out the chance of seeing exactly those three choices. Maximum likelihood picks the guess that makes what actually happened most likely. It is the natural way to estimate models where least squares makes no sense, such as yes-or-no choices, counts and outcomes stuck at zero. In practice the chance of the whole sample is a product of many small numbers, so one works with its logarithm, a sum, which peaks at the same place. With large samples the estimates are close to the truth and approximately normal, so the usual tests carry over."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "Probit, logit, multinomial, ordered, Poisson, Tobit and selection models are all estimated, and tested, this way.",
+       "folded": false
+      }
+     ],
+     "words": 136,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For independent observations with probability (or density) $f(y_i; \\theta)$, the likelihood and log-likelihood are"
+      },
+      {
+       "t": "math",
+       "tex": "L(\\theta) = \\prod_{i=1}^N f(y_i; \\theta), \\qquad \\ln L(\\theta) = \\sum_{i=1}^N \\ln f(y_i; \\theta),"
+      },
+      {
+       "t": "prose",
+       "md": "and $\\hat\\theta$ maximizes $\\ln L$ (the same maximizer, since the log is increasing), usually by Newton-Raphson or similar numerical methods."
+      }
+     ],
+     "words": 29,
+     "symbols": [
+      "$\\theta$",
+      "$\\hat\\theta$",
+      "$f(y_i; \\theta)$",
+      "$L$, $\\ln L$",
+      "$\\ln L_U$, $\\ln L_R$",
+      "$\\ln L_0$",
+      "$N$",
+      "$y$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "probit-likelihood",
+   "heading": "Probit likelihood",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "probit-likelihood-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "With $\\Pr(y_i = 1) = \\Phi(\\beta_1 + \\beta_2x_i)$,"
+      },
+      {
+       "t": "math",
+       "tex": "\\ln L(\\beta_1, \\beta_2) = \\sum_{i=1}^N \\Big[y_i\\ln\\Phi(\\beta_1 + \\beta_2x_i) + (1 - y_i)\\ln\\big(1 - \\Phi(\\beta_1 + \\beta_2x_i)\\big)\\Big]."
+      },
+      {
+       "t": "prose",
+       "md": "For three commuters with $x = 15, 6, 7$ who drove, drove and took the bus, $L = \\Phi(\\beta_1 + 15\\beta_2)\\,\\Phi(\\beta_1 + 6\\beta_2)\\,[1 - \\Phi(\\beta_1 + 7\\beta_2)]$."
+      }
+     ],
+     "words": 12,
+     "symbols": [
+      "$L$, $\\ln L$",
+      "$\\ln L_U$, $\\ln L_R$",
+      "$\\ln L_0$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$",
+      "$N$",
+      "$y$",
+      "$x$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "properties",
+   "heading": "Properties",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "properties-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "In large samples the MLE is consistent, approximately normal and efficient (smallest asymptotic variance); small-sample properties are generally unknown. Standard errors come from the curvature of $\\ln L$ at its peak."
+      }
+     ],
+     "words": 29,
+     "symbols": [
+      "$L$, $\\ln L$",
+      "$\\ln L_U$, $\\ln L_R$",
+      "$\\ln L_0$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "heading": "Tests",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "tests-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Wald**: $t = (\\hat\\beta_k - c)/se(\\hat\\beta_k)$ for one restriction, a $\\chi^2$ Wald statistic for several.\n- **Likelihood ratio**: estimate with and without the restrictions; $LR = 2(\\ln L_U - \\ln L_R) \\sim \\chi^2_{(J)}$. Generally preferred with ML estimators.\n- **Overall significance**: $LR = 2(\\ln L_U - \\ln L_0)$; **McFadden's pseudo-$R^2$** $= 1 - \\ln L_U/\\ln L_0$."
+      },
+      {
+       "t": "prose",
+       "md": "**Example.** Coke choice probit, restriction that the Coke and Pepsi display effects are equal and opposite: $LR = 2(-710.9486 + 713.6595) = 5.42 > 3.84$, reject. Married women's labour force participation probit: $\\ln L = -401.30$, pseudo-$R^2 = 0.221$, overall $LR = 227.1$; dropping experience, its square and age gives $LR = 127.0$ on 3 degrees of freedom (Wald 110.9): strongly rejected."
+      }
+     ],
+     "words": 71,
+     "symbols": [
+      "$L$, $\\ln L$",
+      "$\\ln L_U$, $\\ln L_R$",
+      "$\\ln L_0$",
+      "$LR$",
+      "$\\chi^2_{(J)}$",
+      "$c$",
+      "$t$",
+      "$e_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Using LR with models fitted to different samples (both must use the same observations).\n- Reading pseudo-$R^2$ like an OLS $R^2$; its values are typically much lower."
+      }
+     ],
+     "words": 27,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Probit and Logit Models](note:probit-and-logit-models) · [Poisson Regression](note:poisson-regression) · [Tobit Model](note:tobit-model) · [Heckman Selection Model](note:heckman-selection-model) · [F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses) · [Poisson Pseudo-Maximum Likelihood](note:poisson-pseudo-maximum-likelihood)"
+      }
+     ],
+     "words": 20,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

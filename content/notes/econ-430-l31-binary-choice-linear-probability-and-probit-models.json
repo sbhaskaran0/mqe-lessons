@@ -1,0 +1,745 @@
+{
+ "slug": "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+ "notation": [
+  {
+   "tex": "$y$",
+   "meaning": "Binary outcome (1 = yes)",
+   "kind": "Data",
+   "typical": "Drives to work",
+   "keys": [
+    "y"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1)$",
+   "kind": "Parameter (varies with $x$)",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$x$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Bus minus car time, 10-minute units",
+   "keys": [
+    "x"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Intercept and constant marginal effect",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703",
+   "keys": [
+    "beta"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$e$",
+   "meaning": "Error, $y - p$",
+   "kind": "Exogenous",
+   "typical": "Takes the values $1 - p$ or $-p$",
+   "keys": [
+    "e"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$\\hat\\sigma_i$",
+   "meaning": "Its estimate from the fitted values",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "hat(sigma)"
+   ],
+   "from": "linear-probability-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\phi(0) = 0.399$",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\pi$",
+   "meaning": "The constant 3.14159 (logistic variance $\\pi^2/3$)",
+   "kind": "Constant",
+   "typical": "—",
+   "keys": [
+    "pi"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\gamma_k$",
+   "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$f(y_i; \\theta)$",
+   "meaning": "Probability or density of observation $i$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "f"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$AME$",
+   "meaning": "Average of $ME$ over the sample",
+   "kind": "Statistic",
+   "typical": "1.943 for advertising",
+   "keys": [
+    "~AME"
+   ],
+   "from": "marginal-effects"
+  },
+  {
+   "tex": "$A$",
+   "meaning": "Advertising level where the marginal effect equals the marginal cost",
+   "kind": "Constant",
+   "typical": "2.014",
+   "keys": [
+    "A"
+   ],
+   "from": "marginal-effects"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Many economic choices are yes-or-no, so the dependent variable is 1 or 0. Running least squares on such data (the linear probability model) is easy to interpret, but it can predict \"probabilities\" below 0 or above 1, and its errors are heteroskedastic by construction. The probit model fixes this by passing the regression line through the S-shaped normal CDF, which always stays between 0 and 1; it is estimated by maximum likelihood. For 21 commuters, probit says that when the bus takes 30 minutes longer than the car, the probability of driving is 80%, and that the effect of extra bus time depends on how big the gap already is.**"
+      }
+     ],
+     "words": 110,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "info",
+       "title": "Source",
+       "md": "Sections 1 and 2 of `Regression_Lecture6.ipynb` (Qualitative and Limited Dependent Variable Models), the \"Linear Probability Model\" and \"Probit Model\" additional examples, and section 1 of its mathematical appendix. The notebook becomes six lectures, one per major heading (the short introduction is combined with section 2 here): this one, [Econ 430 L32 The Logit Model for Binary Choice](note:econ-430-l32-the-logit-model-for-binary-choice), [Econ 430 L33 Multinomial and Conditional Logit](note:econ-430-l33-multinomial-and-conditional-logit), [Econ 430 L34 Ordered Choice Models](note:econ-430-l34-ordered-choice-models), [Econ 430 L35 Models for Count Data](note:econ-430-l35-models-for-count-data) and [Econ 430 L36 Limited Dependent Variables - Tobit and Sample Selection](note:econ-430-l36-limited-dependent-variables-tobit-and-sample-selection). The commute data are the 21-worker `transport` file from *Principles of Econometrics*; the notebook's two theory figures were image files that were not supplied.",
+       "folded": false
+      }
+     ],
+     "words": 116,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "1-qualitative-and-limited-dependent-variables",
+   "heading": "1. Qualitative and limited dependent variables",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "1-qualitative-and-limited-dependent-variables-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The last part of the course deals with dependent variables that are not ordinary continuous measurements:"
+      },
+      {
+       "t": "prose",
+       "md": "- **choices:** drive or take the bus; which college; how strongly you agree;\n- **counts:** doctor visits, arrests, days in hospital;\n- **limited variables:** continuous but cut off or only partly observed, such as hours worked, which are zero for many people."
+      },
+      {
+       "t": "prose",
+       "md": "For these, least squares is often biased and inconsistent. The models are usually estimated by [Maximum Likelihood Estimation](note:maximum-likelihood-estimation) instead."
+      }
+     ],
+     "words": 77,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "2-the-linear-probability-model",
+   "heading": "2. The linear probability model",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "2-the-linear-probability-model-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Code the choice as $y = 1$ (drives to work) or $y = 0$ (takes the bus), and let $p = \\Pr(y = 1)$. A 0/1 variable has"
+      },
+      {
+       "t": "prose",
+       "md": "- probability function $f(y) = p^y(1 - p)^{1-y}$, which gives $p$ when $y = 1$ and $1 - p$ when $y = 0$;\n- mean $E(y) = p$;\n- variance $\\mathrm{Var}(y) = p(1 - p)$."
+      },
+      {
+       "t": "prose",
+       "md": "The **[Linear Probability Model](note:linear-probability-model) (LPM)** makes the probability a straight line in $x$: $p = \\beta_1 + \\beta_2x$, so $y = \\beta_1 + \\beta_2x + e$, estimated by OLS. In the commute data, $x$ is $DTIME$: bus time minus car time, measured in 10-minute units ($DTIME = 3$ means the bus takes 30 minutes longer)."
+      },
+      {
+       "t": "prose",
+       "md": "The LPM has three problems:"
+      },
+      {
+       "t": "prose",
+       "md": "1. **Constant marginal effect.** Each unit of $x$ always changes the probability by $\\beta_2$, which cannot go on forever for a probability.\n2. **Impossible predictions.** Fitted values can fall below 0 or above 1.\n3. **Heteroskedastic errors**, shown next."
+      }
+     ],
+     "words": 109,
+     "symbols": [
+      "$y$",
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$",
+      "$f(y_i; \\theta)$"
+     ]
+    },
+    {
+     "id": "2-the-linear-probability-model-2",
+     "blocks": [
+      {
+       "t": "derive",
+       "title": "Show that the LPM error variance is p(1 − p)",
+       "goal": "The LPM error is $e = 1 - p$ with probability $p$ (when $y = 1$) and $e = -p$ with probability $1 - p$ (when $y = 0$), and its mean is zero. Writing $V$ for $\\mathrm{Var}(e) = E(e^2)$, simplify $V$ to a function of $p$ alone. Since $p$ depends on $x$, this shows the errors are heteroskedastic.",
+       "objectives": [
+        1
+       ],
+       "symbols": [
+        "p \\in (0.05, 0.95)"
+       ],
+       "inherited": [
+        {
+         "tex": "$p$",
+         "typical": "—",
+         "from": "linear-probability-model"
+        }
+       ],
+       "unknowns": [
+        "$V$"
+       ],
+       "dims": [],
+       "data": [],
+       "matrices": [],
+       "define": [],
+       "given": [
+        "V = (1-p)^{2}p + p^{2}(1-p)"
+       ],
+       "steps": [
+        {
+         "md": "Factor out $p(1 - p)$; what is left adds to one: $V = p(1-p)$",
+         "tex": "V = p(1-p)",
+         "hint": "$p(1-p)[(1-p) + p]$."
+        }
+       ],
+       "accept": [],
+       "reject": [
+        {
+         "tex": "V = p",
+         "md": "that is $E(y)$, not the variance of the error"
+        },
+        {
+         "tex": "V = (1-p)^{2}",
+         "md": "that is only the squared error when $y = 1$; it must be weighted by $p$ and added to the case $y = 0$"
+        },
+        {
+         "tex": "V = p^{2}(1-p)^{2}",
+         "md": "the two terms add, they do not multiply"
+        }
+       ]
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$y$",
+      "$p$"
+     ]
+    },
+    {
+     "id": "2-the-linear-probability-model-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "So $\\mathrm{Var}(e) = (\\beta_1 + \\beta_2x)(1 - \\beta_1 - \\beta_2x)$: it changes with $x$ and is largest where $p = 0.5$. One fix is feasible GLS: estimate $\\hat\\sigma_i^2 = \\hat p_i(1 - \\hat p_i)$ for each observation and weight it by $1/\\hat\\sigma_i$ ([Generalized Least Squares](note:generalized-least-squares)). Both OLS and FGLS are consistent."
+      },
+      {
+       "t": "prose",
+       "md": "**Commute data.** OLS gives $\\hat p = 0.4848 + 0.0703\\,DTIME$. Five of the 21 fitted values are outside $[0, 1]$: three below 0 and two above 1. If the bus is 30 minutes slower ($DTIME = 3$), $\\hat p = 0.696$; if it is 30 minutes faster ($DTIME = -3$), 0.274."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Commute choice - linear probability model fit.png",
+       "alt": "Commute choice - linear probability model fit"
+      }
+     ],
+     "words": 64,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$",
+      "$\\hat\\sigma_i$"
+     ]
+    },
+    {
+     "id": "2-the-linear-probability-model-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "In the LPM for commuting, $\\hat p = 0.4848 + 0.0703\\,DTIME$. What fitted \"probability\" does it give a worker whose bus takes 80 minutes longer than driving ($DTIME = 8$)?",
+       "answer": 1.047,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.541,
+         "tol": 0.002,
+         "md": "that uses $DTIME = 0.8$; $DTIME$ is measured in 10-minute units, so 80 minutes is 8"
+        },
+        {
+         "answer": 1.0,
+         "tol": 0.0,
+         "md": "the line does not stop at 1; that is exactly the problem"
+        }
+       ],
+       "why": "$0.4848 + 0.0703 \\times 8 = 1.047$, above 1: the linear model does not keep probabilities in $[0, 1]$, which is why two of the 21 fitted values exceed 1.",
+       "objectives": [
+        2
+       ]
+      }
+     ],
+     "words": 21,
+     "symbols": []
+    },
+    {
+     "id": "2-the-linear-probability-model-5",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A second example: for 753 married women deciding whether to work, the LPM (with robust standard errors) gives 0.038 per year of education and $-0.262$ per young child. It predicts $-0.41$ for a 20-year-old with 5 years of schooling and two young children, and $1.04$ for a 52-year-old with 17 years of schooling and 30 years of experience: two impossible probabilities."
+      }
+     ],
+     "words": 59,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "3-the-probit-model",
+   "heading": "3. The probit model",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "3-the-probit-model-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "To keep $p$ between 0 and 1, replace the straight line with an S-shaped curve that flattens out at 0 and 1. Probit uses the **standard normal CDF** $\\Phi$: $\\Phi(z)$ is the probability that a standard normal variable is at most $z$ ([Probit and Logit Models](note:probit-and-logit-models)). The straight line $\\beta_1 + \\beta_2x$, called the **index**, goes inside:"
+      },
+      {
+       "t": "math",
+       "tex": "p = \\Phi(\\beta_1 + \\beta_2x) ."
+      },
+      {
+       "t": "prose",
+       "md": "$\\Phi$ has no simple formula; read it from a normal table or software (`scipy.stats.norm.cdf`, Excel's `NORM.S.DIST(z, TRUE)`). Useful values: $\\Phi(0) = 0.5$, and $\\Phi(-z) = 1 - \\Phi(z)$."
+      },
+      {
+       "t": "prose",
+       "md": "**Marginal effect.** The slope of the S-curve is the normal *density* $\\phi$ (the bell curve) at the index, times $\\beta_2$:"
+      },
+      {
+       "t": "math",
+       "tex": "\\frac{dp}{dx} = \\phi(\\beta_1 + \\beta_2x)\\,\\beta_2, \\qquad \\phi(z) = \\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2} ."
+      }
+     ],
+     "words": 93,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$",
+      "$\\Phi$, $\\phi$",
+      "$l$, $t$, $z$",
+      "$\\pi$"
+     ]
+    },
+    {
+     "id": "3-the-probit-model-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- It has the same sign as $\\beta_2$, since $\\phi$ is always positive.\n- It is largest where the index is 0 (where $p = 0.5$), because $\\phi$ peaks at 0, with $\\phi(0) = 0.399$.\n- It shrinks toward zero where $p$ is near 0 or 1, the flat ends of the S."
+      },
+      {
+       "t": "prose",
+       "md": "To turn a probability into a prediction, predict $\\hat y = 1$ when $\\hat p \\ge 0.5$."
+      },
+      {
+       "t": "prose",
+       "md": "**Maximum likelihood.** Choose the $\\beta$s that make the observed choices most probable. Each person who drives ($y_i = 1$) contributes $\\Phi(\\beta_1 + \\beta_2x_i)$, and each who takes the bus contributes $1 - \\Phi(\\beta_1 + \\beta_2x_i)$. For three independent commuters with $x = 15, 6, 7$ who choose car, car, bus, the likelihood is"
+      },
+      {
+       "t": "math",
+       "tex": "L(\\beta_1, \\beta_2) = \\Phi(\\beta_1 + 15\\beta_2)\\,\\Phi(\\beta_1 + 6\\beta_2)\\,[1 - \\Phi(\\beta_1 + 7\\beta_2)] ."
+      },
+      {
+       "t": "prose",
+       "md": "The estimates maximize $\\ln L$, and in large samples they are approximately normal ([Maximum Likelihood Estimation](note:maximum-likelihood-estimation))."
+      },
+      {
+       "t": "prose",
+       "md": "**Commute data.** $\\hat p = \\Phi(-0.0644 + 0.3000\\,DTIME)$, with standard errors 0.399 and 0.103."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Commute choice - probit fit.png",
+       "alt": "Commute choice - probit fit"
+      }
+     ],
+     "words": 113,
+     "symbols": [
+      "$y$",
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$L$, $\\ln L$"
+     ]
+    },
+    {
+     "id": "3-the-probit-model-3",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "binary-choice-probability-curves",
+       "state": {
+        "b1": -0.0644,
+        "b2": 0.3,
+        "x0": 8
+       },
+       "lock": [
+        "b1",
+        "b2"
+       ],
+       "prompt": "Drag DTIME along the three fits and watch the marginal effect change",
+       "predict": {
+        "hide": [
+         "probit_curve",
+         "here",
+         "p_out",
+         "me_out",
+         "here_me"
+        ],
+        "ask": "At $DTIME = 8$ (the bus 80 minutes slower) the linear probability model predicts 1.047, an impossible probability. What does the probit $\\Phi(-0.0644 + 0.3 \\times 8)$ predict?",
+        "options": [
+         "About 0.99: close to 1 but below it, since the normal CDF never reaches 1",
+         "Also about 1.05",
+         "Exactly 1",
+         "About 0.5"
+        ],
+        "answer": 0,
+        "feedback": [
+         null,
+         "Probit passes the index through $\\Phi$, which maps any index into $(0, 1)$; here $\\Phi(2.34) = 0.990$.",
+         "$\\Phi$ approaches 1 only as the index goes to infinity; at an index of 2.34 it is 0.990.",
+         "Probability 0.5 is where the index is zero, at $DTIME = 0.21$; at 8 the index is 2.34."
+        ]
+       },
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 12,
+     "symbols": [
+      "$p$",
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$\\Lambda$, $\\lambda$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$\\gamma_k$"
+     ]
+    },
+    {
+     "id": "3-the-probit-model-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "With $\\hat p = \\Phi(-0.0644 + 0.3000\\,DTIME)$, what is the probability of driving when the bus takes 30 minutes longer ($DTIME = 3$)?",
+       "answer": 0.798,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.836,
+         "tol": 0.002,
+         "md": "that is the index $-0.0644 + 0.9$ itself; the probability is $\\Phi$ of it"
+        },
+        {
+         "answer": 0.696,
+         "tol": 0.002,
+         "md": "that is the linear probability model's prediction"
+        }
+       ],
+       "why": "$\\Phi(0.8356) = 0.798 > 0.5$, so the model predicts this worker drives. With the bus 30 minutes faster, $\\Phi(-0.964) = 0.167$.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 14,
+     "symbols": [
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "3-the-probit-model-5",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "With the same probit, what is the marginal effect of $DTIME$ when the bus currently takes 20 minutes longer ($DTIME = 2$)?",
+       "answer": 0.1037,
+       "tol": 0.0005,
+       "wrong": [
+        {
+         "answer": 0.3,
+         "tol": 0.0,
+         "md": "that is the coefficient $\\hat\\beta_2$; the marginal effect scales it by $\\phi$ of the index"
+        },
+        {
+         "answer": 0.2112,
+         "tol": 0.0005,
+         "md": "that uses $\\Phi(0.5356) = 0.704$ instead of the density $\\phi(0.5356) = 0.346$"
+        }
+       ],
+       "why": "$\\phi(-0.0644 + 0.6) \\times 0.3 = \\phi(0.5356) \\times 0.3 = 0.3456 \\times 0.3 = 0.104$: ten more minutes of bus time raises the probability of driving by about 10 percentage points at this point.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$\\Phi$, $\\phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4-average-marginal-effects",
+   "heading": "4. Average marginal effects",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "4-average-marginal-effects-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Because the marginal effect is different for every value of $x$, a single number needs a choice of where to measure it. A common summary is the **average marginal effect (AME)**: compute each person's marginal effect at their own $x$, then average ([Marginal Effects](note:marginal-effects)):"
+      },
+      {
+       "t": "math",
+       "tex": "\\widehat{AME} = \\hat\\beta_2\\,\\frac{1}{N}\\sum_i\\phi(\\hat\\beta_1 + \\hat\\beta_2DTIME_i) ."
+      },
+      {
+       "t": "prose",
+       "md": "For the commuters $\\widehat{AME} = 0.0484$. The individual effects range from 0.0025 to 0.1153 (standard deviation 0.0365): small for commuters whose time gap is so large that their choice is nearly certain, large for those near a coin flip. The marginal effect is a nonlinear function of the estimates, so its standard error comes from the [Delta Method](note:delta-method)."
+      }
+     ],
+     "words": 100,
+     "symbols": [
+      "$x$",
+      "$\\Phi$, $\\phi$",
+      "$N$",
+      "$AME$",
+      "$A$"
+     ]
+    },
+    {
+     "id": "4-average-marginal-effects-2",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "For the commuters, the probit marginal effect at $DTIME = 2$ is 0.104 but the average marginal effect is 0.048. Why can they differ this much?",
+       "options": [
+        {
+         "md": "Most commuters have time gaps far from zero, where $\\phi$ is small, so averaging the individual effects gives less than the effect at a gap near the middle of the S",
+         "correct": true
+        },
+        {
+         "md": "Because the AME uses the linear probability model",
+         "correct": false,
+         "feedback": "Both are probit quantities: $\\hat\\beta_2$ times $\\phi$ of the index, at one point or averaged."
+        },
+        {
+         "md": "Because one of them is computed with the wrong sign",
+         "correct": false,
+         "feedback": "Both are positive, since $\\hat\\beta_2 > 0$ and $\\phi > 0$."
+        },
+        {
+         "md": "They cannot differ: the AME equals the effect at the mean",
+         "correct": false,
+         "feedback": "$\\phi$ is nonlinear, so the average of $\\phi(\\cdot)$ is not $\\phi$ of the average."
+        }
+       ],
+       "why": "Individual effects run from 0.0025 (commuters near certainty) to 0.115 (near a coin flip). The AME averages over the actual spread of $DTIME$; an effect at one $x$ describes only that commuter.",
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 84,
+     "symbols": [
+      "$x$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "4-average-marginal-effects-3",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Corrections to the lecture notebook",
+       "md": "- After the marginal-effect formula, the notebook says \"since $\\Phi(\\beta_1 + \\beta_2x)$ is a probability density function, its value is always positive\". The density is $\\phi$; $\\Phi$ is the CDF. The marginal effect is positive because $\\phi > 0$.\n- The three-commuter likelihood is described with $x_2 = 6$ but written with $\\Phi(\\beta_1 + \\beta_2 \\cdot 5)$; the value should match, $\\Phi(\\beta_1 + 6\\beta_2)$.",
+       "folded": false
+      }
+     ],
+     "words": 50,
+     "symbols": [
+      "$x$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-to-be-able-to-do",
+   "heading": "What to be able to do",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "what-to-be-able-to-do-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Derive the mean and variance of a binary variable and the heteroskedastic LPM error variance.\n2. Use an LPM and spot its failures (probabilities outside $[0, 1]$, constant marginal effects).\n3. Write the probit model and its likelihood, and compute predicted probabilities and marginal effects.\n4. Distinguish the marginal effect at a point from the average marginal effect."
+      }
+     ],
+     "words": 57,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "concepts-in-this-lecture",
+   "heading": "Concepts in this lecture",
+   "role": "coverage",
+   "steps": [
+    {
+     "id": "concepts-in-this-lecture-1",
+     "blocks": [
+      {
+       "t": "links",
+       "role": "concepts",
+       "items": [
+        "linear-probability-model",
+        "probit-and-logit-models",
+        "maximum-likelihood-estimation",
+        "marginal-effects",
+        "generalized-least-squares",
+        "delta-method"
+       ]
+      }
+     ],
+     "words": 0,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

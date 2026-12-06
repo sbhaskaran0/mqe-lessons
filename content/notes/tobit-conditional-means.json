@@ -1,0 +1,148 @@
+{
+ "slug": "tobit-conditional-means",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent outcome",
+   "kind": "Latent",
+   "typical": "Desired hours",
+   "keys": [
+    "y*"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "tobit-conditional-means"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Purpose.** See why least squares on censored data, or on the positive observations alone, flattens the slope: both conditional means are curves that are flatter than the latent line over most of the range, and the slope of the observed mean is the latent slope scaled by the probability of being positive.\n- **Model.** A view of [Tobit Censored Mean Model](note:tobit-censored-mean-model).\n- **Elements.** Panel `means`: curves `latent_curve`, `ey_curve`, `eypos_curve`, `tangent_curve`; point `here` (draggable, bound to `x0`); line `zero`. Readouts `F_out`, `me_out`, `int_out`, `ext_out`, `ey_out`.\n- **Defaults.** The lecture's Monte Carlo design, $y^{*} = -9 + x + e$, $\\sigma = 4$, at $x = 9$ where half the observations are zero.\n- **Tests.** Closed forms at $z = 0$ and $z = 0.75$."
+      }
+     ],
+     "words": 114,
+     "symbols": [
+      "$y_i^{*}$",
+      "$x_i$",
+      "$\\sigma$",
+      "$e_i$",
+      "$z$"
+     ]
+    }
+   ]
+  }
+ ]
+}

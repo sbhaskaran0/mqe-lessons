@@ -1,0 +1,268 @@
+{
+ "slug": "ordered-probit",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent propensity",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "y*"
+   ]
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed category $1, \\dots, J$",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "y"
+   ]
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Grades (1 best, 13 worst)",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta$",
+   "meaning": "Effect of $x$ on the latent index",
+   "kind": "Parameter",
+   "typical": "$-0.3066$",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\mu_j$",
+   "meaning": "Thresholds",
+   "kind": "Parameter",
+   "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+   "keys": [
+    "mu"
+   ]
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "e"
+   ]
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ]
+  },
+  {
+   "tex": "$P_j$",
+   "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "0.426 for no college at grades 9",
+   "keys": [
+    "P"
+   ]
+  },
+  {
+   "tex": "$J$",
+   "meaning": "Number of categories",
+   "kind": "Index",
+   "typical": "3",
+   "keys": [
+    "J"
+   ]
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$i$, $j$, $k$, $\\ell$",
+   "meaning": "Individual and alternatives",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "j",
+    "k",
+    "ell"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Some outcomes are ranked but not measured: strongly disagree to strongly agree, bond ratings from AAA down, no college, two-year or four-year college. Coding them 1, 2, 3 and running a regression pretends the gaps between categories are equal, which nobody believes. The ordered probit instead imagines a hidden propensity, say a student's inclination toward more schooling, that rises with good grades. We never see the propensity, only which band it falls in, with cutoffs separating the bands. Higher propensity pushes people from the bottom category toward the top. The cutoffs are estimated along with the effect of grades."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "It respects the ranking without inventing distances, and gives probabilities for every category.",
+       "folded": false
+      }
+     ],
+     "words": 115,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "y_i^{*} = \\beta x_i + e_i, \\quad e_i \\sim N(0, 1), \\qquad y_i = j \\text{ if } \\mu_{j-1} < y_i^{*} \\le \\mu_j ,"
+      },
+      {
+       "t": "prose",
+       "md": "with $\\mu_0 = -\\infty$, $\\mu_J = \\infty$. So"
+      },
+      {
+       "t": "math",
+       "tex": "\\Pr(y_i = j) = \\Phi(\\mu_j - \\beta x_i) - \\Phi(\\mu_{j-1} - \\beta x_i) ,"
+      },
+      {
+       "t": "prose",
+       "md": "which sum to 1 (the terms telescope). With three categories: $\\Pr(y = 1) = \\Phi(\\mu_1 - \\beta x)$, $\\Pr(y = 2) = \\Phi(\\mu_2 - \\beta x) - \\Phi(\\mu_1 - \\beta x)$, $\\Pr(y = 3) = 1 - \\Phi(\\mu_2 - \\beta x)$. The model has no separate intercept: it is absorbed in the thresholds. Logistic errors give the ordered logit; results differ little."
+      }
+     ],
+     "words": 33,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$N$",
+      "$i$, $j$, $k$, $\\ell$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marginal-effects",
+   "heading": "Marginal effects",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "marginal-effects-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "\\frac{\\partial \\Pr(y = 1)}{\\partial x} = -\\phi(\\mu_1 - \\beta x)\\beta, \\quad \\frac{\\partial \\Pr(y = 2)}{\\partial x} = [\\phi(\\mu_1 - \\beta x) - \\phi(\\mu_2 - \\beta x)]\\beta, \\quad \\frac{\\partial \\Pr(y = 3)}{\\partial x} = \\phi(\\mu_2 - \\beta x)\\beta ."
+      },
+      {
+       "t": "prose",
+       "md": "The lowest and highest categories move in opposite directions with signs fixed by $\\beta$; the middle category's sign depends on $x$."
+      }
+     ],
+     "words": 19,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-example",
+   "heading": "Worked example",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-example-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "College choice for 1,000 students: $\\hat\\beta = -0.3066$ (worse grades lower the propensity), $\\hat\\mu_1 = -2.946$, $\\hat\\mu_2 = -2.090$. At grades 9: probabilities 0.426, 0.322, 0.252. At grades 2.5 the four-year probability is 0.907, at 4.5 it is 0.761. At grades 6.64, a one-point worse grade changes the three probabilities by $+0.081$, $+0.041$, $-0.122$."
+      },
+      {
+       "t": "prose",
+       "md": "**Software note.** Some packages report the second threshold as the log of the gap $\\mu_2 - \\mu_1$: an output of $-0.1559$ means $\\mu_2 = -2.9456 + e^{-0.1559} = -2.0900$."
+      }
+     ],
+     "words": 69,
+     "symbols": [
+      "$\\mu_j$",
+      "$e_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Treating $\\beta$ as a marginal effect on any probability.\n- Assuming the middle category moves in the same direction as $\\beta$.\n- Using OLS on the category codes, which treats the gaps as equal."
+      }
+     ],
+     "words": 33,
+     "symbols": [
+      "$\\beta$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Probit and Logit Models](note:probit-and-logit-models) · [Multinomial and Conditional Logit](note:multinomial-and-conditional-logit) · [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)"
+      }
+     ],
+     "words": 12,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

@@ -55,6 +55,16 @@
    "from": "hausman-test"
   },
   {
+   "tex": "$J$",
+   "meaning": "Number of coefficients compared",
+   "kind": "Index",
+   "typical": "6 in the wage example",
+   "keys": [
+    "J"
+   ],
+   "from": "hausman-test"
+  },
+  {
    "tex": "$F$",
    "meaning": "Test statistic",
    "kind": "Statistic",
@@ -76,10 +86,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**A cost function for six US airlines over 15 years runs the whole panel toolkit. $F$ tests compare the pooled model with models that add firm effects, year effects or both: firm effects matter enormously, and year effects matter once firms are controlled for. Comparing fixed and random firm effects with a Hausman test does not reject random effects, unlike the wage panel, so here the more efficient estimator is acceptable.**"
+       "md": "**A cost function for six US airlines over 15 years puts the whole panel toolkit to work. $F$ tests compare the pooled model with models that add airline (firm) effects, year effects, or both. Firm effects matter enormously; year effects matter too, but only show up once firm differences are controlled for. A Hausman test comparing fixed and random firm effects does not reject random effects, unlike in the wage panel, so here the more precise random effects estimator can be used.**"
       }
      ],
-     "words": 70,
+     "words": 81,
      "symbols": [
       "$F$"
      ]
@@ -91,11 +101,11 @@
        "t": "callout",
        "kind": "info",
        "title": "Source",
-       "md": "Section 7 of `Regression_Lecture5.ipynb` (see [Econ 430 L23 Panel Data and Microeconomic Panels](note:econ-430-l23-panel-data-and-microeconomic-panels) for how the notebook maps to lectures). The data are the `USAirlines` panel (Greene): 6 firms, 1970–1984, 90 observations, with cost, output (revenue passenger miles, as an index), fuel price and load factor (average capacity utilisation).",
+       "md": "Section 7 of `Regression_Lecture5.ipynb` (see [Econ 430 L23 Panel Data and Microeconomic Panels](note:econ-430-l23-panel-data-and-microeconomic-panels) for how the notebook maps to lectures). The data are the `USAirlines` panel (Greene): 6 firms, 1970–1984, 90 observations, with cost, output (revenue passenger miles, as an index), fuel price and load factor (the average share of seats filled).",
        "folded": false
       }
      ],
-     "words": 53,
+     "words": 56,
      "symbols": []
     }
    ]
@@ -110,7 +120,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The response is $\\ln(COST)$; the inputs are $\\ln(OUTPUT)$, its square, $\\ln(PRICE)$ and the load factor $LOAD$. Four models differ in their effects ([Fixed Effects Regression](note:fixed-effects-regression)):"
+       "md": "The dependent variable is $\\ln(COST)$. The regressors are $\\ln(OUTPUT)$, its square, $\\ln(PRICE)$ (fuel price) and the load factor $LOAD$. The four models differ only in which dummies they add ([Fixed Effects Regression](note:fixed-effects-regression)):"
       },
       {
        "t": "table",
@@ -118,18 +128,13 @@
       },
       {
        "t": "prose",
-       "md": "Each restricted model is tested against the full one with an $F$ test ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)):"
-      },
-      {
-       "t": "table",
-       "md": "| Comparison | Tests | $F$ | $p$ |\n| --- | --- | --- | --- |\n| Full vs pooled | Year and firm effects jointly (19 restrictions) | 22.19 | $\\approx 0$ |\n| Full vs time only | Firm effects, given year effects (5) | 65.95 | $\\approx 0$ |\n| Full vs firm only | Year effects, given firm effects (14) | 2.61 | 0.0046 |"
+       "md": "(Residual degrees of freedom are 90 observations minus the number of coefficients: the pooled model has 5, so 85; each dummy uses up one more.)"
       }
      ],
-     "words": 117,
+     "words": 88,
      "symbols": [
       "$D_{ji}$",
-      "$N$, $T$, $K$",
-      "$F$"
+      "$N$, $T$, $K$"
      ]
     },
     {
@@ -137,11 +142,31 @@
      "blocks": [
       {
        "t": "prose",
+       "md": "To test whether a set of dummies belongs, compare a model without them (restricted) to the full model (unrestricted) with the $F$ test of [Econ 430 L25 The Fixed Effects Model](note:econ-430-l25-the-fixed-effects-model) ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)):"
+      },
+      {
+       "t": "math",
+       "tex": "F = \\frac{(SSE_R - SSE_U)/J}{SSE_U/df_U} ,"
+      },
+      {
+       "t": "prose",
+       "md": "where $J$ is the number of dummies dropped and $df_U$ the full model's residual degrees of freedom."
+      },
+      {
+       "t": "table",
+       "md": "| Comparison | Tests | $F$ | $p$ |\n| --- | --- | --- | --- |\n| Full vs pooled | Year and firm effects together ($J = 19$) | 22.19 | $\\approx 0$ |\n| Full vs time only | Firm effects, given year effects ($J = 5$) | 65.95 | $\\approx 0$ |\n| Full vs firm only | Year effects, given firm effects ($J = 14$) | 2.61 | 0.0046 |"
+      },
+      {
+       "t": "prose",
        "md": "Both sets of effects belong in the model."
       }
      ],
-     "words": 8,
-     "symbols": []
+     "words": 98,
+     "symbols": [
+      "$SSE_R$, $SSE_U$",
+      "$J$",
+      "$F$"
+     ]
     },
     {
      "id": "1-four-fixed-effects-models-3",
@@ -181,10 +206,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The notebook repeats the tests with the panel package's \"pooled $F$\" for each model, which tests that model's effects against no effects at all: year effects alone (without firm controls) give $F(14, 71) = 1.18$, $p = 0.31$, and firm effects alone $F(5, 80) = 60.07$. Year effects look unimportant until firm differences are removed, because the large firm differences swamp the common year pattern."
+       "md": "**A puzzle.** The notebook also tests each kind of effect *without* the other, against no effects at all:"
+      },
+      {
+       "t": "prose",
+       "md": "- year effects alone: $F(14, 71) = 1.18$, $p = 0.31$, not significant;\n- firm effects alone: $F(5, 80) = 60.07$, highly significant."
+      },
+      {
+       "t": "prose",
+       "md": "So year effects look unimportant on their own but matter once firm effects are in. The $F$ statistic divides by the leftover (residual) variance. Without firm dummies, the big permanent cost differences between airlines stay in the residuals: SSE is 1.03 in the time-only model against 0.17 in the full model. That large leftover noise hides the smaller year pattern."
       }
      ],
-     "words": 53,
+     "words": 91,
      "symbols": [
       "$F$"
      ]
@@ -240,7 +273,11 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The estimates with both effects show year effects rising steadily from 0.055 in 1971 to about 0.73 by 1981–1984, relative to 1970: costs rose about 73 log points over the period for reasons common to all airlines, beyond output, fuel prices and load. The firm effects, relative to firm 1, range from $-0.24$ (firm 3) to $+0.11$ (firm 4), most with intervals that include zero."
+       "md": "In the full model, all effects are measured relative to a base year (1970) and a base firm (firm 1):"
+      },
+      {
+       "t": "prose",
+       "md": "- **Year effects** rise steadily, from 0.055 in 1971 to about 0.73 in 1981–1984. Costs rose about 73 log points over the period for reasons shared by all airlines, beyond what output, fuel prices and load explain.\n- **Firm effects** range from $-0.24$ (firm 3) to $+0.11$ (firm 4); most of their confidence intervals include zero."
       },
       {
        "t": "figure",
@@ -248,7 +285,7 @@
        "alt": "Airline costs - year effects with 95 percent intervals"
       }
      ],
-     "words": 66,
+     "words": 77,
      "symbols": []
     },
     {
@@ -268,7 +305,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Plots of the data show why firm effects matter so much: the firms differ greatly in size, and each firm's cost-output points lie on its own band."
+       "md": "The raw data show why firm effects matter so much: the airlines differ greatly in size, and each one's cost-output points form its own band."
       },
       {
        "t": "figure",
@@ -277,10 +314,10 @@
       },
       {
        "t": "prose",
-       "md": "Across models the coefficient on fuel price is unstable: 0.40 with firm effects only, 0.13 (insignificant) with both effects, $-0.46$ with year effects only. Fuel prices move mostly over time and are common to all airlines, so year dummies absorb most of their variation."
+       "md": "**The fuel-price coefficient is unstable across models:** 0.40 with firm effects only, 0.13 (insignificant) with both, and $-0.46$ with year effects only. Fuel prices change mainly over time and are the same for every airline, so year dummies soak up most of their variation, leaving little to estimate the fuel effect from."
       }
      ],
-     "words": 72,
+     "words": 78,
      "symbols": []
     }
    ]
@@ -295,7 +332,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "With firm effects only, fixed and random effects estimates are close:"
+       "md": "With firm effects only, the fixed and random effects estimates are close:"
       },
       {
        "t": "table",
@@ -308,10 +345,10 @@
       },
       {
        "t": "prose",
-       "md": "The Hausman test ([Hausman Test](note:hausman-test)) gives $\\chi^2_{(4)} = 5.62$, $p = 0.23$: random effects is not rejected and, being more efficient, is used ([Random Effects Model](note:random-effects-model))."
+       "md": "The Hausman test ([Hausman Test](note:hausman-test), [Econ 430 L27 Comparing Fixed and Random Effects](note:econ-430-l27-comparing-fixed-and-random-effects)) on these four coefficients gives $\\chi^2_{(4)} = 5.62$, $p = 0.23$. Recall that its null hypothesis is that the firm effects are uncorrelated with the regressors, in which case random effects is consistent and more precise ([Random Effects Model](note:random-effects-model))."
       }
      ],
-     "words": 50,
+     "words": 77,
      "symbols": [
       "$D_{ji}$",
       "$N$, $T$, $K$",

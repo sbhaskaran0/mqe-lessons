@@ -22,6 +22,18 @@
    "from": "panel-data"
   },
   {
+   "tex": "$i$, $t$, $s$",
+   "meaning": "Unit and period indices",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "t",
+    "s"
+   ],
+   "from": "panel-data"
+  },
+  {
    "tex": "$y_{it}$",
    "meaning": "Outcome of unit $i$ in period $t$",
    "kind": "Data",
@@ -53,10 +65,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**A panel follows the same people, firms or countries over time, which lets a regression compare each unit with itself. Panels differ in shape (many units over a few years, or a few units over many years) and in completeness: in micro surveys people miss interviews, leaving an unbalanced panel. The shape decides which of the methods in the next lectures is practical.**"
+       "md": "**A panel follows the same people, firms or countries over time. That lets a regression compare each unit with itself at different dates. Panels differ in shape (many units over a few years, or a few units over many years) and in completeness: in household surveys people miss interviews, which leaves an unbalanced panel. The shape decides which of the methods in the next lectures are practical.**"
       }
      ],
-     "words": 63,
+     "words": 67,
      "symbols": []
     },
     {
@@ -85,27 +97,43 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "A panel consists of a group of cross-sectional units (people, households, firms, states, countries) observed over time ([Panel Data](note:panel-data)). Write $N$ for the number of units and $T$ for the number of periods; an observation is $(y_{it}, x_{it})$. Panels come in three shapes:"
-      },
-      {
-       "t": "table",
-       "md": "| Shape | $N$ and $T$ | Example |\n| --- | --- | --- |\n| Long and narrow | Long time dimension, few units | Two firms' investment over 20 years |\n| Short and wide | Many units, few periods | 716 women interviewed 5 times |\n| Long and wide | Both large | Many countries over many decades |"
+       "md": "A panel is a set of units (people, households, firms, states, countries) each observed in several time periods ([Panel Data](note:panel-data)). Notation:"
       },
       {
        "t": "prose",
-       "md": "Data can combine cross sections and time without being a panel: a survey that samples a fresh set of people each year is a set of **repeated cross sections**, because the individuals are not the same in each period."
+       "md": "- $N$ is the number of units and $T$ the number of periods;\n- $(y_{it}, x_{it})$ is the observation on unit $i$ in period $t$."
+      },
+      {
+       "t": "prose",
+       "md": "Panels come in three shapes:"
+      },
+      {
+       "t": "table",
+       "md": "| Shape | $N$ and $T$ | Example |\n| --- | --- | --- |\n| Long and narrow | Few units, many periods | Two firms' investment over 20 years |\n| Short and wide | Many units, few periods | 716 women interviewed 5 times |\n| Long and wide | Both large | Many countries over many decades |"
       }
      ],
-     "words": 120,
+     "words": 86,
      "symbols": [
       "$N$",
       "$T$",
+      "$i$, $t$, $s$",
       "$y_{it}$",
       "$x_{2it}$, $x_{3it}$"
      ]
     },
     {
      "id": "1-what-a-panel-is-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Not every data set with years and people is a panel.** A survey that draws a fresh sample of people each year gives **repeated cross sections**: the people are different each time, so no one can be followed."
+      }
+     ],
+     "words": 38,
+     "symbols": []
+    },
+    {
+     "id": "1-what-a-panel-is-3",
      "blocks": [
       {
        "t": "check",
@@ -156,10 +184,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "In microeconomic panels individuals are not always interviewed the same number of times, which gives an **unbalanced panel**, with different numbers of time-series observations across individuals. In a **balanced panel** each individual has the same number of observations, $NT$ in total. The wage panel used in the following lectures is balanced: 716 women, each observed in 1982, 1983, 1985, 1987 and 1988, for 3,580 observations."
+       "md": "- In a **balanced panel**, every unit is observed in every period, so there are $N \\times T$ observations in total.\n- In an **unbalanced panel**, some units are observed in fewer periods (a person misses an interview, a firm closes). The total is then the sum of each unit's count, not $N \\times T$."
+      },
+      {
+       "t": "prose",
+       "md": "The wage panel used in the next lectures is balanced: 716 women, each interviewed in 1982, 1983, 1985, 1987 and 1988, for $716 \\times 5 = 3{,}580$ observations."
       }
      ],
-     "words": 65,
+     "words": 72,
      "symbols": [
       "$N$",
       "$T$"

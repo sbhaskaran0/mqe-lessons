@@ -1,0 +1,329 @@
+{
+ "slug": "heckman-selection-model",
+ "notation": [
+  {
+   "tex": "$z_i^{*}$, $z_i$",
+   "meaning": "Latent and observed selection (works or not)",
+   "kind": "Latent, data",
+   "typical": "—",
+   "keys": [
+    "z*",
+    "z"
+   ]
+  },
+  {
+   "tex": "$w_i$",
+   "meaning": "Selection variables",
+   "kind": "Data",
+   "typical": "Age, education, children, tax rate",
+   "keys": [
+    "w"
+   ]
+  },
+  {
+   "tex": "$\\gamma_1$, $\\gamma_2$",
+   "meaning": "Selection (probit) coefficients",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ]
+  },
+  {
+   "tex": "$u_i$",
+   "meaning": "Selection error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "u"
+   ]
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Outcome, observed if $z_i = 1$",
+   "kind": "Data",
+   "typical": "Log wage",
+   "keys": [
+    "y"
+   ]
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Outcome regressors",
+   "kind": "Data",
+   "typical": "Education, experience",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Outcome coefficients",
+   "kind": "Parameter",
+   "typical": "0.0672 on education",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Outcome error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ]
+  },
+  {
+   "tex": "$\\rho$",
+   "meaning": "Correlation of $u$ and $e$",
+   "kind": "Parameter",
+   "typical": "$-0.83$",
+   "keys": [
+    "rho"
+   ]
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Standard deviation of $e$",
+   "kind": "Parameter",
+   "typical": "0.85",
+   "keys": [
+    "sigma"
+   ]
+  },
+  {
+   "tex": "$\\lambda_i$",
+   "meaning": "Inverse Mills ratio",
+   "kind": "Statistic",
+   "typical": "0.23 to 1.24",
+   "keys": [
+    "lambda"
+   ]
+  },
+  {
+   "tex": "$\\beta_\\lambda$",
+   "meaning": "Coefficient on $\\lambda$, $\\rho\\sigma$",
+   "kind": "Parameter",
+   "typical": "$-0.70$",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\phi$, $\\Phi$",
+   "meaning": "Standard normal PDF and CDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "phi",
+    "Phi"
+   ]
+  },
+  {
+   "tex": "$N$, $n$",
+   "meaning": "All and selected observations",
+   "kind": "Data",
+   "typical": "753, 428",
+   "keys": [
+    "N",
+    "n"
+   ]
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$R_k^2$",
+   "meaning": "$R^2$ from regressing $x_k$ on the other regressors",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "R"
+   ],
+   "from": "omitted-variable-bias"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "We see wages only for women who work. If the women who choose to work are those who would earn more for reasons we cannot measure, the working sample is not representative, and a wage regression on it is misleading. Heckman's fix has two steps. First, model who works, with a probit that uses variables affecting the decision to work. Second, add to the wage regression a correction term, the inverse Mills ratio, which measures how strongly each woman was selected: it is large for women who were unlikely to work but did, and near zero for women who were almost certain to work. If the correction term matters, selection was biasing the regression."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "Any outcome seen only for a self-selected group (wages of workers, prices of sold houses, loans of approved applicants) can suffer selection bias, and this is the standard test and correction.",
+       "folded": false
+      }
+     ],
+     "words": 148,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Selection: $z_i^{*} = \\gamma_1 + \\gamma_2w_i + u_i$, $z_i = 1$ if $z_i^{*} > 0$. Outcome: $y_i = \\beta_1 + \\beta_2x_i + e_i$, observed only when $z_i = 1$. With $(u_i, e_i)$ bivariate normal, $\\mathrm{Var}(u) = 1$, $\\mathrm{Var}(e) = \\sigma^2$, correlation $\\rho$:"
+      },
+      {
+       "t": "math",
+       "tex": "E(y_i \\mid z_i^{*} > 0) = \\beta_1 + \\beta_2x_i + \\beta_\\lambda\\lambda_i, \\qquad \\lambda_i = \\frac{\\phi(\\gamma_1 + \\gamma_2w_i)}{\\Phi(\\gamma_1 + \\gamma_2w_i)}, \\qquad \\beta_\\lambda = \\rho\\sigma ."
+      },
+      {
+       "t": "prose",
+       "md": "Derivation: $E(e \\mid u) = \\rho\\sigma u$, and $E(u \\mid u > -\\gamma_1 - \\gamma_2w) = \\lambda$ for a standard normal $u$."
+      },
+      {
+       "t": "prose",
+       "md": "**Two steps.** (1) Probit of $z$ on $w$ for all $N$ observations; compute $\\hat\\lambda_i$. (2) OLS of $y$ on $x$ and $\\hat\\lambda_i$ for the $n$ selected observations. A significant $\\hat\\beta_\\lambda$ signals selection bias. Second-step standard errors need adjusting; full maximum likelihood estimates both equations jointly and is more efficient. Identification is much stronger with at least one variable in $w$ excluded from $x$."
+      }
+     ],
+     "words": 68,
+     "symbols": [
+      "$z_i^{*}$, $z_i$",
+      "$w_i$",
+      "$\\gamma_1$, $\\gamma_2$",
+      "$u_i$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\rho$",
+      "$\\sigma$",
+      "$\\lambda_i$",
+      "$\\beta_\\lambda$",
+      "$\\phi$, $\\Phi$",
+      "$N$, $n$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-inverse-mills-ratio",
+   "heading": "The inverse Mills ratio",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "the-inverse-mills-ratio-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "$\\lambda(z) = \\phi(z)/\\Phi(z) > 0$; $\\lambda \\to 0$ as $z \\to \\infty$ (selection almost certain, little bias); $\\lambda \\approx -z \\to \\infty$ as $z \\to -\\infty$; $d\\lambda/dz = -\\lambda(z)[z + \\lambda(z)] < 0$."
+      }
+     ],
+     "words": 7,
+     "symbols": [
+      "$z_i^{*}$, $z_i$",
+      "$\\lambda_i$",
+      "$\\phi$, $\\Phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-example",
+   "heading": "Worked example",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-example-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Log wages of 753 married women, 428 working. OLS on workers: education 0.1095. Heckit: probit of working on age, education, number of children and marginal tax rate; then"
+      },
+      {
+       "t": "math",
+       "tex": "\\widehat{\\ln(WAGE)} = 0.597 + 0.0672\\,EDUC + 0.0159\\,EXPER - 0.705\\,\\hat\\lambda ,"
+      },
+      {
+       "t": "prose",
+       "md": "with $t = -2.18$ on $\\hat\\lambda$ (adjusted), $\\hat\\rho = -0.83$, $\\hat\\sigma = 0.85$ ($\\hat\\rho\\hat\\sigma = -0.705$). Selection is significant, and correcting for it cuts the estimated return to education from about 11% to about 7%."
+      }
+     ],
+     "words": 51,
+     "symbols": [
+      "$l$, $t$, $z$",
+      "$R_k^2$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Using the same variables in both equations and relying on the nonlinearity of $\\lambda$ alone for identification.\n- Reporting second-step OLS standard errors without the adjustment.\n- Confusing selection (the outcome is missing for some) with censoring (the outcome is observed at a limit)."
+      }
+     ],
+     "words": 44,
+     "symbols": [
+      "$\\lambda_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Tobit Model](note:tobit-model) · [Probit and Logit Models](note:probit-and-logit-models) · [Omitted Variable Bias](note:omitted-variable-bias) · [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)"
+      }
+     ],
+     "words": 13,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

@@ -171,10 +171,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**An identified equation of a system is estimated by two-stage least squares: first regress each endogenous right-hand variable on every exogenous variable in the system, then replace it by its fitted value and run least squares. The fitted values are exogenous by construction, so the estimates are consistent; standard errors must come from the original equation's residuals. Three-stage least squares goes one step further and uses the correlation between the equations' errors. In a labour-supply system for married women, 2SLS puts the wage effect on hours at about 1,640 hours per log point, where OLS cannot be trusted.**"
+       "md": "**An identified equation in a system is estimated by two-stage least squares (2SLS). First, regress each endogenous right-hand variable on every exogenous variable in the system. Second, replace it by its fitted value and run least squares. The fitted values are built only from exogenous variables, so the estimates are consistent. The standard errors, though, must come from the original equation's residuals. Three-stage least squares (3SLS) goes one step further and also uses the correlation between the different equations' errors. In a labour-supply system for married women, 2SLS finds that a one-log-point higher wage raises hours worked by about 1,640 a year.**"
       }
      ],
-     "words": 99,
+     "words": 103,
      "symbols": []
     },
     {
@@ -203,41 +203,75 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Take the identified structural equation $y_1 = \\alpha_2y_2 + \\alpha_3y_3 + \\beta_1x_1 + \\beta_2x_2 + e_1$, with $y_2$ and $y_3$ endogenous and $x_1, \\dots, x_K$ the exogenous variables of the whole system."
-      },
-      {
-       "t": "prose",
-       "md": "1. **Stage 1 (reduced forms).** Regress $y_2$ and $y_3$ each on **all** $K$ exogenous variables and keep $\\hat y_2$, $\\hat y_3$. They are linear combinations of exogenous variables, so exogenous by construction.\n2. **Stage 2.** Regress $y_1$ on $\\hat y_2$, $\\hat y_3$, $x_1$, $x_2$ by OLS. The error of this regression is $e_1 + \\alpha_2\\hat v_2 + \\alpha_3\\hat v_3$, and every regressor is uncorrelated with it ($\\hat y$ with $e_1$ by exogeneity, with $\\hat v$ by OLS orthogonality), so the estimates are consistent."
-      },
-      {
-       "t": "prose",
-       "md": "In matrix form, with $\\mathbf{W} = [\\mathbf{Y}\\ \\mathbf{X}_1]$ the included variables and $\\mathbf{P}_X = \\mathbf{X}(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'$ the projection on all exogenous variables,"
+       "md": "Take an identified structural equation,"
       },
       {
        "t": "math",
-       "tex": "\\hat{\\boldsymbol\\delta}_{2SLS} = (\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}\\mathbf{W}'\\mathbf{P}_X\\mathbf{y}_1 = \\boldsymbol\\delta + (\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}\\mathbf{W}'\\mathbf{P}_X\\mathbf{e}_1 ,"
+       "tex": "y_1 = \\alpha_2y_2 + \\alpha_3y_3 + \\beta_1x_1 + \\beta_2x_2 + e_1 ,"
       },
       {
        "t": "prose",
-       "md": "and since $\\operatorname{plim}\\frac{1}{N}\\mathbf{X}'\\mathbf{e}_1 = \\mathbf{0}$ the second term vanishes: **2SLS is consistent**. It is the IV estimator with all the system's exogenous variables as instruments ([Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls), [Projection Matrix and Residual Maker](note:projection-matrix-and-residual-maker))."
+       "md": "where $y_2$ and $y_3$ are endogenous and $x_1, \\dots, x_K$ are all the exogenous variables in the whole system (not just the two in this equation)."
+      },
+      {
+       "t": "prose",
+       "md": "1. **Stage 1: the reduced forms.** Regress $y_2$ on **all** $K$ exogenous variables and save the fitted values $\\hat y_2$; do the same for $y_3$. Each fitted value is a weighted sum of exogenous variables, so it is exogenous too.\n2. **Stage 2.** Regress $y_1$ on $\\hat y_2$, $\\hat y_3$, $x_1$ and $x_2$ by OLS."
       }
      ],
-     "words": 118,
+     "words": 69,
      "symbols": [
       "$y$",
       "$x$",
       "$\\beta_1$, $\\beta_2$",
       "$e$",
+      "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
+      "$K_i$"
+     ]
+    },
+    {
+     "id": "1-the-procedure-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Why stage 2 works.** Each endogenous variable splits into its fitted value and a first-stage residual: $y_2 = \\hat y_2 + \\hat v_2$ and $y_3 = \\hat y_3 + \\hat v_3$. Substituting into the equation, the stage-2 error is $e_1 + \\alpha_2\\hat v_2 + \\alpha_3\\hat v_3$. Every stage-2 regressor is uncorrelated with that error: $\\hat y_2$ and $\\hat y_3$ are exogenous, so they are uncorrelated with $e_1$; and OLS residuals are uncorrelated with the variables in their own regression, so the $\\hat v$'s are uncorrelated with $\\hat y_2$, $\\hat y_3$, $x_1$ and $x_2$. With no correlation between regressors and error, the estimates are consistent."
+      },
+      {
+       "t": "prose",
+       "md": "**The same in matrices** (for reference). Put the equation's right-hand variables in $\\mathbf{W} = [\\mathbf{Y}\\ \\mathbf{X}_1]$, and let $\\mathbf{P}_X = \\mathbf{X}(\\mathbf{X}'\\mathbf{X})^{-1}\\mathbf{X}'$ be the matrix that turns any variable into its fitted value from a regression on all the exogenous variables $\\mathbf{X}$ ([Projection Matrix and Residual Maker](note:projection-matrix-and-residual-maker)). Then"
+      },
+      {
+       "t": "math",
+       "tex": "\\hat{\\boldsymbol\\delta}_{2SLS} = (\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}\\mathbf{W}'\\mathbf{P}_X\\mathbf{y}_1 = \\boldsymbol\\delta + (\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}\\mathbf{W}'\\mathbf{P}_X\\mathbf{e}_1 ."
+      }
+     ],
+     "words": 110,
+     "symbols": [
+      "$y$",
+      "$x$",
+      "$e$",
       "$\\mathbf{W}$, $\\mathbf{X}$, $\\mathbf{P}_X$, $\\boldsymbol\\delta$",
       "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
-      "$K_i$",
       "$\\mathbf{y}$, $\\hat{\\mathbf{y}}$",
       "$\\mathbf{e}$",
       "$v$, $\\hat v$"
      ]
     },
     {
-     "id": "1-the-procedure-2",
+     "id": "1-the-procedure-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The last term goes to zero in large samples because the exogenous variables are uncorrelated with the error, $\\operatorname{plim}\\frac{1}{N}\\mathbf{X}'\\mathbf{e}_1 = \\mathbf{0}$. So **2SLS is consistent**. It is the IV estimator with every exogenous variable in the system as an instrument ([Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls))."
+      }
+     ],
+     "words": 41,
+     "symbols": [
+      "$\\mathbf{W}$, $\\mathbf{X}$, $\\mathbf{P}_X$, $\\boldsymbol\\delta$",
+      "$\\mathbf{e}$"
+     ]
+    },
+    {
+     "id": "1-the-procedure-4",
      "blocks": [
       {
        "t": "check",
@@ -276,23 +310,31 @@
    ]
   },
   {
-   "id": "2-standard-errors-and-the-case-for-2sls",
-   "heading": "2. Standard errors and the case for 2SLS",
+   "id": "2-standard-errors-and-when-to-use-2sls",
+   "heading": "2. Standard errors, and when to use 2SLS",
    "role": "depth",
    "steps": [
     {
-     "id": "2-standard-errors-and-the-case-for-2sls-1",
+     "id": "2-standard-errors-and-when-to-use-2sls-1",
      "blocks": [
       {
        "t": "prose",
-       "md": "$\\sqrt N(\\hat{\\boldsymbol\\delta}_{2SLS} - \\boldsymbol\\delta)$ is asymptotically normal with estimated variance $\\hat\\sigma^2(\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}$, where $\\hat\\sigma^2$ comes from the residuals of the **original** equation, using the actual $y_2$ and $y_3$. Running the second stage by hand reports standard errors that treat $\\hat y_2$, $\\hat y_3$ as data and use the wrong residuals; they are invalid, so use a 2SLS routine."
+       "md": "**Standard errors.** The estimated variance of the 2SLS estimates is $\\hat\\sigma^2(\\mathbf{W}'\\mathbf{P}_X\\mathbf{W})^{-1}$, where $\\hat\\sigma^2$ comes from the residuals of the **original** equation, computed with the actual $y_2$ and $y_3$. If you run stage 2 yourself with ordinary OLS software, it computes residuals with $\\hat y_2$ and $\\hat y_3$ instead, so its standard errors are wrong. Use a 2SLS routine."
       },
       {
        "t": "prose",
-       "md": "Why not always use 2SLS? If the right-hand variables are in fact exogenous, OLS is consistent and more efficient, while 2SLS throws away the variation in $y_2$ not explained by the instruments and has a larger variance. If they are endogenous, only 2SLS is consistent. Test first ([Hausman Test](note:hausman-test)); consistency comes before efficiency."
+       "md": "**OLS or 2SLS?**"
+      },
+      {
+       "t": "prose",
+       "md": "- If the right-hand variables are actually exogenous, OLS is consistent and more precise. 2SLS throws away the part of $y_2$ the instruments cannot explain, so its variance is larger.\n- If they are endogenous, only 2SLS is consistent."
+      },
+      {
+       "t": "prose",
+       "md": "So test for endogeneity first ([Hausman Test](note:hausman-test)). When in doubt, a consistent estimate beats a precise but wrong one."
       }
      ],
-     "words": 97,
+     "words": 110,
      "symbols": [
       "$y$",
       "$\\hat{\\sigma}$",
@@ -311,10 +353,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "2SLS estimates each equation separately and ignores correlation between the equations' errors, $E(e_{di}e_{si}) \\ne 0$. **3SLS** adds a third stage: estimate the cross-equation covariances from the 2SLS residuals, $\\hat\\sigma_{ij} = \\frac{1}{N}\\sum_t \\hat e_{it}\\hat e_{jt}$, and re-estimate the whole system by generalized least squares ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions)). It is consistent and asymptotically more efficient when the errors are correlated, but less robust: a misspecified equation contaminates every equation's estimates, and it can be unstable in small samples. Prefer 3SLS when confident of the whole specification and the sample is large; 2SLS otherwise."
+       "md": "2SLS estimates each equation on its own. It ignores the fact that one equation's error can be correlated with another's (a shock that raises hours might also move wages), $E(e_{di}e_{si}) \\ne 0$. **3SLS** adds a third stage:"
+      },
+      {
+       "t": "prose",
+       "md": "1. Estimate every equation by 2SLS.\n2. Use the 2SLS residuals to estimate how the equations' errors co-move, $\\hat\\sigma_{ij} = \\frac{1}{N}\\sum_t \\hat e_{it}\\hat e_{jt}$.\n3. Re-estimate all the equations together by generalized least squares, which uses those covariances ([Seemingly Unrelated Regressions](note:seemingly-unrelated-regressions))."
       }
      ],
-     "words": 82,
+     "words": 69,
      "symbols": [
       "$\\hat{\\sigma}$",
       "$e$"
@@ -322,6 +368,17 @@
     },
     {
      "id": "3-three-stage-least-squares-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "When the errors are correlated, 3SLS is consistent and more precise in large samples. The cost is robustness: because it estimates all the equations together, a mistake in one equation spreads to every equation's estimates. It can also be unstable in small samples. Use 3SLS when you trust the whole system and the sample is large; otherwise use 2SLS."
+      }
+     ],
+     "words": 59,
+     "symbols": []
+    },
+    {
+     "id": "3-three-stage-least-squares-3",
      "blocks": [
       {
        "t": "check",
@@ -369,7 +426,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "For the 428 working women, hours and the log wage are determined jointly:"
+       "md": "For 428 working married women, hours worked and the wage are decided together: the wage affects how much she works, and how much she works affects her wage. The system is"
       },
       {
        "t": "math",
@@ -377,11 +434,15 @@
       },
       {
        "t": "math",
-       "tex": "\\ln(WAGE) = \\beta_1 + \\beta_2HOURS + \\beta_3EDUC + \\beta_4EXPER + \\beta_5EXPER^2 + e_2 ."
+       "tex": "\\ln(WAGE) = \\beta_1 + \\beta_2HOURS + \\beta_3EDUC + \\beta_4EXPER + \\beta_5EXPER^2 + e_2 ,"
       },
       {
        "t": "prose",
-       "md": "The hours equation excludes experience and its square (two instruments for one endogenous variable: overidentified); the wage equation excludes age, young children and other income (three instruments: overidentified)."
+       "md": "where $KIDSL6$ counts children under 6 and $NWIFEINC$ is household income other than hers."
+      },
+      {
+       "t": "prose",
+       "md": "- The **hours equation** leaves out experience and experience squared: two instruments for one endogenous variable, so it is overidentified.\n- The **wage equation** leaves out age, young children and other income: three instruments for one, also overidentified."
       },
       {
        "t": "table",
@@ -389,10 +450,10 @@
       },
       {
        "t": "prose",
-       "md": "The 2SLS residuals of the two equations correlate at $-0.904$, which is why 3SLS moves the estimates. A 10% higher wage (0.1 log points) raises annual hours by about 164; at the sample mean of about 1,303 hours that is an elasticity of roughly $1{,}640/1{,}303 = 1.26$."
+       "md": "The 2SLS residuals of the two equations are strongly correlated ($-0.904$), which is why 3SLS moves the estimates."
       }
      ],
-     "words": 101,
+     "words": 113,
      "symbols": [
       "$\\beta_1$, $\\beta_2$",
       "$e$",
@@ -406,6 +467,19 @@
     },
     {
      "id": "4-example-labour-supply-of-married-women-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Reading the wage coefficient.** Hours are in levels and the wage is in logs, so the coefficient is the change in hours per one-unit change in $\\ln(WAGE)$. A change of 0.1 in a log is about a 10% change, so a 10% higher wage raises annual hours by about $1{,}640 \\times 0.1 = 164$. Mean hours are about 1,303, so the elasticity of hours with respect to the wage is roughly $1{,}640/1{,}303 = 1.26$."
+      }
+     ],
+     "words": 67,
+     "symbols": [
+      "$G$, $B$, $L$"
+     ]
+    },
+    {
+     "id": "4-example-labour-supply-of-married-women-3",
      "blocks": [
       {
        "t": "check",

@@ -168,6 +168,18 @@
    "from": "generalized-least-squares"
   },
   {
+   "tex": "$i$, $t$, $s$",
+   "meaning": "Unit and period indices",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "t",
+    "s"
+   ],
+   "from": "panel-data"
+  },
+  {
    "tex": "$\\psi_{ts}$",
    "meaning": "Covariance of a unit's errors in periods $t$ and $s$",
    "kind": "Parameter",
@@ -189,10 +201,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**If the individuals in a panel are a random sample from a population, their intercepts can be treated as random draws too. Each person's intercept becomes an average plus a personal random effect, which joins the regression error. The combined error is correlated over time for the same person, by a constant amount that does not fade with distance, and generalized least squares accounts for that by subtracting only part of each person's average from her data. In the wage panel that fraction is 0.74, so random effects sits closer to fixed effects than to pooled OLS.**"
+       "md": "**If the people in a panel are a random sample from a population, their personal intercepts can be treated as random draws too. Each person's intercept becomes an overall average plus a personal random effect, and that random effect becomes part of the regression error. Because the same personal effect sits in every one of her years, a person's errors are correlated over time, and the correlation does not fade however far apart the years are. Generalized least squares allows for this by subtracting only part of each person's average from her data. In the wage panel it subtracts 74%, so random effects lands closer to fixed effects (which subtracts all of it) than to pooled OLS (which subtracts none).**"
       }
      ],
-     "words": 98,
+     "words": 120,
      "symbols": []
     },
     {
@@ -221,15 +233,19 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "As in fixed effects, all individual differences are captured by the intercept, but the individuals were randomly selected, so the differences are treated as random ([Random Effects Model](note:random-effects-model)):"
+       "md": "As in fixed effects, each person has her own intercept $\\beta_{1i}$. The difference is that the people were randomly sampled, so their intercepts are treated as random ([Random Effects Model](note:random-effects-model)):"
       },
       {
        "t": "math",
-       "tex": "\\beta_{1i} = \\bar\\beta_1 + u_i, \\qquad E(u_i) = 0,\\ \\mathrm{Cov}(u_i, u_j) = 0,\\ \\mathrm{Var}(u_i) = \\sigma_u^2 ."
+       "tex": "\\beta_{1i} = \\bar\\beta_1 + u_i ."
       },
       {
        "t": "prose",
-       "md": "Substituting into the fixed effects model and rearranging,"
+       "md": "- $\\bar\\beta_1$ is the average intercept in the population.\n- $u_i$ is person $i$'s **random effect**: how far her intercept is from the average. It has mean zero and variance $\\sigma_u^2$, and different people's effects are uncorrelated."
+      },
+      {
+       "t": "prose",
+       "md": "Substitute this into the fixed effects model and move $u_i$ next to the error:"
       },
       {
        "t": "math",
@@ -237,10 +253,10 @@
       },
       {
        "t": "prose",
-       "md": "The combined error has an individual component $u_i$ and a regression component $e_{it}$, hence the name **error components model**. It has mean zero and constant variance $\\sigma_v^2 = \\sigma_u^2 + \\sigma_e^2$ (the covariance term vanishes because $u_i$ and $e_{it}$ are uncorrelated)."
+       "md": "The combined error $v_{it}$ has two parts: the permanent personal part $u_i$ and the year-to-year part $e_{it}$ (variance $\\sigma_e^2$). Hence the name **error components model**. The two parts are uncorrelated, so the combined error has mean zero and variance $\\sigma_v^2 = \\sigma_u^2 + \\sigma_e^2$."
       }
      ],
-     "words": 68,
+     "words": 111,
      "symbols": [
       "$y_{it}$, $x_{kit}$",
       "$\\beta_{1i}$",
@@ -248,7 +264,8 @@
       "$u_i$",
       "$e_{it}$",
       "$v_{it}$",
-      "$\\sigma_u^2$, $\\sigma_e^2$"
+      "$\\sigma_u^2$, $\\sigma_e^2$",
+      "$i$, $t$, $s$"
      ]
     }
    ]
@@ -263,7 +280,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Expanding the products of $u_i + e_{it}$:"
+       "md": "Multiply out $(u_i + e_{it})(u_j + e_{js})$ and take expectations. Every cross term is zero except $u_i \\times u_i$, which appears only when both errors belong to the same person:"
       },
       {
        "t": "table",
@@ -271,10 +288,10 @@
       },
       {
        "t": "prose",
-       "md": "So errors are correlated over time for a given individual and otherwise uncorrelated. The correlation comes from $u_i$, common to all her periods, and unlike AR(1) errors it does not decline as the observations get further apart."
+       "md": "So a person's errors are correlated across her years, and nothing else is correlated. The correlation comes from $u_i$, which is the same in all her years. Unlike AR(1) errors, it does not get weaker as the years get further apart: 1982 and 1988 are as correlated as 1982 and 1983."
       }
      ],
-     "words": 61,
+     "words": 93,
      "symbols": [
       "$u_i$",
       "$e_{it}$",
@@ -357,10 +374,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "In the notation of cluster-robust standard errors, $\\psi_{tt} = \\sigma_u^2 + \\sigma_e^2$ and $\\psi_{ts} = \\sigma_u^2$: random effects imposes a specific, equicorrelated structure on what clustering leaves free. The full set of assumptions adds that both $e_{it}$ and $u_i$ are uncorrelated with the regressors; the second is the crucial one ([Econ 430 L27 Comparing Fixed and Random Effects](note:econ-430-l27-comparing-fixed-and-random-effects))."
+       "md": "**Link to clustering.** Cluster-robust standard errors ([Econ 430 L24 The Pooled Panel Model](note:econ-430-l24-the-pooled-panel-model)) allow *any* pattern of correlation within a person, $\\psi_{ts}$. Random effects assumes one specific pattern: the same correlation for every pair of years, with $\\psi_{tt} = \\sigma_u^2 + \\sigma_e^2$ and $\\psi_{ts} = \\sigma_u^2$."
+      },
+      {
+       "t": "prose",
+       "md": "**The key assumption.** Random effects also assumes that both parts of the error, $e_{it}$ and $u_i$, are uncorrelated with the regressors. The assumption about $u_i$ is the one that matters most, and it is tested in [Econ 430 L27 Comparing Fixed and Random Effects](note:econ-430-l27-comparing-fixed-and-random-effects)."
       }
      ],
-     "words": 48,
+     "words": 78,
      "symbols": [
       "$u_i$",
       "$e_{it}$",
@@ -414,20 +435,41 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "$H_0\\!: \\sigma_u^2 = 0$ (no random individual differences) against $H_1\\!: \\sigma_u^2 > 0$. Under $H_0$ the model reduces to the pooled one, so the test uses the pooled OLS residuals $\\hat e_{it}$. For a balanced panel the Lagrange multiplier statistic is"
-      },
-      {
-       "t": "math",
-       "tex": "LM = \\sqrt{\\frac{NT}{2(T-1)}}\\left(\\frac{\\sum_{i=1}^N\\left(\\sum_{t=1}^T\\hat e_{it}\\right)^2}{\\sum_{i=1}^N\\sum_{t=1}^T\\hat e_{it}^2} - 1\\right) \\sim N(0, 1) ,"
+       "md": "Are there random effects at all? Test $H_0\\!: \\sigma_u^2 = 0$ (no personal effects) against $H_1\\!: \\sigma_u^2 > 0$. If $H_0$ is true the model is just the pooled model, so the test uses the pooled OLS residuals $\\hat e_{it}$."
       },
       {
        "t": "prose",
-       "md": "a one-tail test: reject at 5% if $LM > 1.645$. The appendix gives the equivalent squared form, compared with $\\chi^2_{(1)}$ (3.84). Rejection means random effects are present, so pooled OLS is inefficient and its standard errors are wrong."
+       "md": "**The idea.** For each person, compare two numbers: the square of the *sum* of her residuals, $(\\sum_t\\hat e_{it})^2$, and the *sum of their squares*, $\\sum_t\\hat e_{it}^2$. The square of a sum equals the sum of squares plus all the cross-products $2\\hat e_{it}\\hat e_{is}$."
       }
      ],
      "words": 65,
      "symbols": [
       "$\\sigma_u^2$, $\\sigma_e^2$",
+      "$\\widehat{e}_i$"
+     ]
+    },
+    {
+     "id": "3-testing-for-random-effects-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- With no personal effect, a person's residuals are unrelated, the cross-products average out to about zero, and the two numbers are about equal.\n- With a personal effect, her residuals tend to have the same sign (all above or all below the line), the cross-products are mostly positive, and the square of the sum is clearly bigger."
+      },
+      {
+       "t": "prose",
+       "md": "The Lagrange multiplier statistic turns this ratio, added up over people, into a test. For a balanced panel,"
+      },
+      {
+       "t": "math",
+       "tex": "LM = \\sqrt{\\frac{NT}{2(T-1)}}\\left(\\frac{\\sum_{i=1}^N\\left(\\sum_{t=1}^T\\hat e_{it}\\right)^2}{\\sum_{i=1}^N\\sum_{t=1}^T\\hat e_{it}^2} - 1\\right) \\sim N(0, 1) \\text{ under } H_0 ."
+      },
+      {
+       "t": "prose",
+       "md": "It is a one-tail test: reject at 5% if $LM > 1.645$. (The appendix uses the squared version, compared with the $\\chi^2_{(1)}$ critical value 3.84.) Rejecting means personal effects are present, so pooled OLS is inefficient and its usual standard errors are wrong."
+      }
+     ],
+     "words": 116,
+     "symbols": [
       "$N$, $T$",
       "$\\chi^2_{(1)}$",
       "$LM$",
@@ -435,7 +477,7 @@
      ]
     },
     {
-     "id": "3-testing-for-random-effects-2",
+     "id": "3-testing-for-random-effects-3",
      "blocks": [
       {
        "t": "check",
@@ -488,15 +530,27 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Generalized least squares applies OLS to the transformed model ([Generalized Least Squares](note:generalized-least-squares))"
+       "md": "Generalized least squares ([Generalized Least Squares](note:generalized-least-squares)) handles the correlated errors with a simple recipe: subtract a fraction $\\alpha$ of each person's averages from her data, then run OLS."
       },
       {
        "t": "math",
-       "tex": "y_{it}^{*} = y_{it} - \\alpha\\bar y_i, \\quad x_{1it}^{*} = 1 - \\alpha, \\quad x_{kit}^{*} = x_{kit} - \\alpha\\bar x_{ki}, \\qquad \\alpha = 1 - \\frac{\\sigma_e}{\\sqrt{T\\sigma_u^2 + \\sigma_e^2}} ."
+       "tex": "y_{it}^{*} = y_{it} - \\alpha\\bar y_i, \\qquad x_{kit}^{*} = x_{kit} - \\alpha\\bar x_{ki}, \\qquad \\text{intercept column } 1 - \\alpha ,"
+      },
+      {
+       "t": "math",
+       "tex": "\\alpha = 1 - \\frac{\\sigma_e}{\\sqrt{T\\sigma_u^2 + \\sigma_e^2}} ."
       },
       {
        "t": "prose",
-       "md": "- $\\alpha = 0$: random effects is identical to pooled OLS.\n- $\\alpha = 1$: it is identical to fixed effects.\n- $0 < \\hat\\alpha < 1$: it is a matrix-weighted average of the fixed effects and the between estimators."
+       "md": "Compare with the other estimators:"
+      },
+      {
+       "t": "prose",
+       "md": "- **$\\alpha = 0$** subtracts nothing: random effects is identical to pooled OLS. This happens when $\\sigma_u^2 = 0$ (no personal effects).\n- **$\\alpha = 1$** subtracts each person's whole average: it is identical to fixed effects (the within estimator of L25).\n- **$0 < \\alpha < 1$**, the usual case, lands in between. Technically, random effects is then a weighted average of the fixed effects estimator and the *between* estimator (OLS on each person's averages)."
+      },
+      {
+       "t": "prose",
+       "md": "$\\alpha$ rises with $T$: with more years per person, her average is a more reliable measure of her personal effect, so GLS removes more of it."
       },
       {
        "t": "interactive",
@@ -534,7 +588,7 @@
        ]
       }
      ],
-     "words": 58,
+     "words": 135,
      "symbols": [
       "$y_{it}$, $x_{kit}$",
       "$\\sigma_u^2$, $\\sigma_e^2$",

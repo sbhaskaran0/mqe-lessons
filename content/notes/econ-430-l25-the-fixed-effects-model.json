@@ -149,8 +149,17 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**Fixed effects lets every individual have her own intercept while the slopes stay common, so all permanent, unmeasured differences between people are controlled for. It can be estimated by adding a dummy for each person, or, more practically, by subtracting each person's own averages from her data, which removes the intercepts altogether. Both give the same slopes. An $F$ test of equal intercepts strongly rejects pooling in the wage panel.**"
-      },
+       "md": "**Fixed effects gives every individual her own intercept while keeping the slopes the same for everyone. Her intercept soaks up everything about her that does not change over time, measured or not, so those differences can no longer bias the slopes. There are two ways to estimate it: add a dummy variable for each person, or subtract each person's own averages from her data, which wipes out the intercepts. Both give exactly the same slopes. In the wage panel, an $F$ test strongly rejects the idea that all women share one intercept.**"
+      }
+     ],
+     "words": 91,
+     "symbols": [
+      "$F$"
+     ]
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
       {
        "t": "callout",
        "kind": "info",
@@ -159,10 +168,8 @@
        "folded": false
       }
      ],
-     "words": 112,
-     "symbols": [
-      "$F$"
-     ]
+     "words": 43,
+     "symbols": []
     }
    ]
   },
@@ -176,7 +183,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The most general model lets every coefficient differ by individual, $y_{it} = \\beta_{1i} + \\beta_{2i}x_{2it} + \\beta_{3i}x_{3it} + e_{it}$. The popular simplification keeps the slopes common and lets only the intercepts differ:"
+       "md": "The most flexible model would let every coefficient differ by person: $y_{it} = \\beta_{1i} + \\beta_{2i}x_{2it} + \\beta_{3i}x_{3it} + e_{it}$. That is too many parameters. The usual simplification keeps the slopes common and lets only the intercept differ:"
       },
       {
        "t": "math",
@@ -184,10 +191,10 @@
       },
       {
        "t": "prose",
-       "md": "All behavioural differences between individuals, *individual heterogeneity*, are captured by the intercept, which controls for individual-specific, time-invariant characteristics. This is the **fixed effects model**, and the $\\beta_{1i}$ are the fixed effects ([Fixed Effects Regression](note:fixed-effects-regression))."
+       "md": "The intercept $\\beta_{1i}$ captures every difference between individuals that stays the same over time (ability, background, motivation), together called *individual heterogeneity*. This is the **fixed effects model**, and the $\\beta_{1i}$ are the **fixed effects** ([Fixed Effects Regression](note:fixed-effects-regression))."
       }
      ],
-     "words": 56,
+     "words": 64,
      "symbols": [
       "$y_{it}$",
       "$\\beta$",
@@ -207,26 +214,30 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Define a dummy $D_{ji} = 1$ if $i = j$ for each of the $N$ individuals and estimate, with no common intercept,"
+       "md": "The direct approach: create one dummy per person, $D_{ji} = 1$ if observation $i$ belongs to person $j$ and 0 otherwise, and run OLS with these $N$ dummies instead of a common intercept:"
       },
       {
        "t": "math",
-       "tex": "y_{it} = \\beta_{11}D_{1i} + \\beta_{12}D_{2i} + \\cdots + \\beta_{1N}D_{Ni} + \\beta_2x_{2it} + \\beta_3x_{3it} + e_{it}"
+       "tex": "y_{it} = \\beta_{11}D_{1i} + \\beta_{12}D_{2i} + \\cdots + \\beta_{1N}D_{Ni} + \\beta_2x_{2it} + \\beta_3x_{3it} + e_{it} ."
       },
       {
        "t": "prose",
-       "md": "by OLS: the **least squares dummy variable (LSDV)** estimator. Whether the intercepts differ is the joint test $H_0\\!: \\beta_{11} = \\cdots = \\beta_{1N}$, $N - 1$ restrictions; the restricted model is the pooled one ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)):"
+       "md": "This is the **least squares dummy variable (LSDV)** estimator."
+      },
+      {
+       "t": "prose",
+       "md": "**Do the intercepts really differ?** Test $H_0\\!: \\beta_{11} = \\cdots = \\beta_{1N}$ (all intercepts equal). That is $J = N - 1$ restrictions, and the restricted model is the pooled model with one intercept. Use the $F$ test comparing sums of squared errors ([F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)):"
       },
       {
        "t": "math",
-       "tex": "F = \\frac{(SSE_R - SSE_U)/J}{SSE_U/(NT - K)} ."
+       "tex": "F = \\frac{(SSE_R - SSE_U)/J}{SSE_U/(NT - K)} ,"
       },
       {
        "t": "prose",
-       "md": "For the first 10 women ($NT = 50$), $\\ln(WAGE)$ on experience, tenure (each with its square) and union: $SSE_R = 5.5025$, $SSE_U = 2.6672$, $J = 9$ and $NT - K = 50 - 15 = 35$."
+       "md": "where $SSE_R$ and $SSE_U$ come from the restricted (pooled) and unrestricted (dummies) models, and $K$ counts the coefficients in the unrestricted model."
       }
      ],
-     "words": 60,
+     "words": 91,
      "symbols": [
       "$y_{it}$",
       "$\\beta$",
@@ -243,6 +254,21 @@
     },
     {
      "id": "2-the-least-squares-dummy-variable-estimator-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Example: the first 10 women.** $NT = 10 \\times 5 = 50$ observations. The regression is $\\ln(WAGE)$ on five variables: experience and its square, tenure and its square, and union membership. The unrestricted model has 10 intercepts plus 5 slopes, so $K = 15$ and $NT - K = 35$. Equal intercepts for 10 women is $J = 9$ restrictions. The sums of squared errors are $SSE_R = 5.5025$ (pooled) and $SSE_U = 2.6672$ (dummies)."
+      }
+     ],
+     "words": 50,
+     "symbols": [
+      "$SSE_R$, $SSE_U$",
+      "$N$, $T$, $K$",
+      "$J$"
+     ]
+    },
+    {
+     "id": "2-the-least-squares-dummy-variable-estimator-3",
      "blocks": [
       {
        "t": "check",
@@ -276,11 +302,11 @@
      ]
     },
     {
-     "id": "2-the-least-squares-dummy-variable-estimator-3",
+     "id": "2-the-least-squares-dummy-variable-estimator-4",
      "blocks": [
       {
        "t": "prose",
-       "md": "To see the dummies at work, the notebook fits the simpler $\\ln(WAGE) = \\beta_{1i} + \\beta_2EXPER + e$ for the same 10 women: a common slope of 0.049 per year of experience, and intercepts from 1.25 to 1.98. Each woman gets a parallel line; the single pooled line (black) cuts across them."
+       "md": "To see the dummies at work, the notebook fits an even simpler model for the same 10 women, $\\ln(WAGE) = \\beta_{1i} + \\beta_2EXPER + e$. Each woman gets her own intercept (from 1.25 to 1.98) and they all share one slope (0.049 per year of experience), so the chart shows ten parallel lines. The single pooled line (black) cuts across them."
       },
       {
        "t": "figure",
@@ -295,7 +321,7 @@
        "folded": false
       }
      ],
-     "words": 82,
+     "words": 91,
      "symbols": [
       "$\\beta$",
       "$D_{ji}$",
@@ -315,7 +341,11 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "With thousands of individuals, LSDV needs thousands of dummies. Instead, average individual $i$'s equation over her $T$ periods (the parameters do not change over time):"
+       "md": "With 716 women, LSDV would need 716 dummies. There is a shortcut: remove the intercepts instead of estimating them."
+      },
+      {
+       "t": "prose",
+       "md": "1. **Average each person's equation over her $T$ years.** The coefficients do not change over time, so"
       },
       {
        "t": "math",
@@ -323,26 +353,34 @@
       },
       {
        "t": "prose",
-       "md": "and subtract it from the original, term by term. The intercept cancels:"
-      },
-      {
-       "t": "math",
-       "tex": "\\tilde y_{it} = y_{it} - \\bar y_i = \\beta_2\\tilde x_{2it} + \\beta_3\\tilde x_{3it} + \\tilde e_{it} ."
+       "md": "where a bar means person $i$'s own average."
       },
       {
        "t": "prose",
-       "md": "OLS on these deviations from individual means is the **fixed effects (within) estimator**; it gives the same slopes as LSDV. The intercepts are recovered afterwards, because the fitted regression passes through each individual's means:"
+       "md": "2. **Subtract this from the original equation.** $\\beta_{1i}$ appears in both, so it cancels:"
+      },
+      {
+       "t": "math",
+       "tex": "\\tilde y_{it} = y_{it} - \\bar y_i = \\beta_2\\tilde x_{2it} + \\beta_3\\tilde x_{3it} + \\tilde e_{it} ,"
+      },
+      {
+       "t": "prose",
+       "md": "where a tilde means \"deviation from person $i$'s own average\"."
+      },
+      {
+       "t": "prose",
+       "md": "3. **Run OLS on the deviations.** This is the **fixed effects estimator**, also called the **within estimator** because it uses only variation *within* each person over time. It gives exactly the same slopes as LSDV."
+      },
+      {
+       "t": "prose",
+       "md": "The intercepts can be recovered afterwards, because the fitted line passes through each person's averages:"
       },
       {
        "t": "math",
        "tex": "b_{1i} = \\bar y_i - b_2\\bar x_{2i} - b_3\\bar x_{3i}, \\qquad i = 1, \\dots, N ."
-      },
-      {
-       "t": "prose",
-       "md": "For the 10 women the within estimator reproduces the LSDV slopes exactly (experience 0.238, tenure $-0.012$, union 0.114) and the estimated effects equal the dummy coefficients (0.152 for woman 1, 0.187 for woman 2, $-0.063$ for woman 3)."
       }
      ],
-     "words": 110,
+     "words": 116,
      "symbols": [
       "$y_{it}$",
       "$\\beta$",
@@ -356,17 +394,26 @@
      "id": "3-the-fixed-effects-within-estimator-2",
      "blocks": [
       {
+       "t": "prose",
+       "md": "For the 10 women the within estimator reproduces the LSDV slopes exactly (experience 0.238, tenure $-0.012$, union 0.114), and the recovered intercepts equal the dummy coefficients (0.152 for woman 1, 0.187 for woman 2, $-0.063$ for woman 3)."
+      },
+      {
        "t": "callout",
        "kind": "warning",
        "title": "Correction to the lecture notebook",
        "md": "The recovered effect is written $b_{1i} = \\bar y - b_2\\bar x_{2i} - b_3\\bar x_{3i}$; the first term is the individual's own mean $\\bar y_i$, not the overall mean.",
        "folded": false
+      },
+      {
+       "t": "prose",
+       "md": "**A consequence of step 2.** Look at what demeaning does to a variable that never changes for a person, such as her race: in every year it equals her average, so its deviation $x_{kit} - \\bar x_{ki}$ is zero."
       }
      ],
-     "words": 22,
+     "words": 97,
      "symbols": [
       "$\\bar{y}_i$",
-      "$\\beta_{1i}$, $b_{1i}$"
+      "$\\beta_{1i}$, $b_{1i}$",
+      "$x_{2it}$, $x_{3it}$"
      ]
     },
     {
@@ -421,10 +468,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "On all 716 women, the test of equal intercepts (the \"pooled $F$\" of the within regression) gives $F = 20.87$ on $F(715, 2859)$, $p \\approx 0$: fixed effects add a great deal beyond pooled OLS."
+       "md": "The same $F$ test on all 716 women: the fixed effects model has 716 intercepts and five slope coefficients, estimated from $716 \\times 5 = 3{,}580$ observations. The software reports $F = 20.87$ on $F(715, 2859)$, with $p \\approx 0$. Fixed effects add a great deal beyond pooled OLS."
       }
      ],
-     "words": 26,
+     "words": 35,
      "symbols": [
       "$F$"
      ]

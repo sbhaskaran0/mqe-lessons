@@ -1,0 +1,126 @@
+{
+ "slug": "poisson-counts-and-overdispersion",
+ "notation": [
+  {
+   "tex": "$Y$, $y_i$",
+   "meaning": "Count",
+   "kind": "Data",
+   "typical": "Arrests, days",
+   "keys": [
+    "Y",
+    "y"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\lambda$, $\\lambda_i$",
+   "meaning": "Mean count (= variance under Poisson)",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$D_i$",
+   "meaning": "Indicator variable",
+   "kind": "Data",
+   "typical": "Urgent admission",
+   "keys": [
+    "D"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Coefficients on the log scale",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\delta$",
+   "meaning": "Coefficient on an indicator",
+   "kind": "Parameter",
+   "typical": "0.333",
+   "keys": [
+    "delta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\phi$",
+   "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+   "kind": "Parameter",
+   "typical": "1.52",
+   "keys": [
+    "phi"
+   ],
+   "from": "poisson-regression"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "poisson-counts-and-overdispersion"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$\\phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Purpose.** Two lessons of the Poisson model in one place: an indicator's effect is multiplicative (the gap between the curves grows, the ratio $e^{\\delta}$ does not), and real counts often have more spread than the Poisson allows, with more zeros and a longer tail for the same mean.\n- **Model.** A view of [Poisson Count Model](note:poisson-count-model).\n- **Elements.** Panel `means`: curves `lam0_curve`, `lam1_curve`; region `gap`; points `here0` (draggable, bound to `b1`), `here1`. Panel `bars`: points `key_pois`, `key_nb`; lines `pois_0` … `pois_20` (Poisson probabilities) and `nb_0` … `nb_20` (negative binomial with the same mean and variance $\\phi\\lambda$). Readouts `lam_out`, `irr_out`, `pct_out`, `approx_out`, `pz_out`, `nbz_out`."
+      }
+     ],
+     "words": 114,
+     "symbols": [
+      "$\\lambda$, $\\lambda_i$",
+      "$\\delta$",
+      "$\\phi$"
+     ]
+    },
+    {
+     "id": "notes-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Defaults.** The hospital-stay model, elective female PTCA patient (4.44 days), CABG coefficient 0.9574.\n- **Tests.** Exact arithmetic; the second uses the male coefficient $-0.1302$ ($-12.2$%)."
+      }
+     ],
+     "words": 26,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

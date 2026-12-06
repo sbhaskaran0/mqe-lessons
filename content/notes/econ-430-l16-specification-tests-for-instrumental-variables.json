@@ -227,16 +227,6 @@
     "R"
    ],
    "from": "overidentifying-restrictions-test"
-  },
-  {
-   "tex": "$\\alpha$",
-   "meaning": "Significance level (not a regression coefficient here)",
-   "kind": "Constant",
-   "typical": "0.05",
-   "keys": [
-    "alpha"
-   ],
-   "from": "overidentifying-restrictions-test"
   }
  ],
  "sections": [
@@ -250,10 +240,18 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**An instrumental variables estimate is only as good as its instruments, so three tests come with it. Are the instruments strong (first-stage $F$ above 10)? Is the regressor really endogenous, or could least squares be used after all (Hausman)? And, when there are spare instruments, are they consistent with each other (the overidentification test)? For the wage equation with both parents' schooling as instruments, the answers are: strong ($F = 55$), endogeneity suggested only at 10% ($p = 0.095$), and no evidence against the instruments ($p = 0.54$).**"
+       "md": "**An instrumental variables (IV) estimate is only as good as its instruments. Three tests answer three questions:**"
+      },
+      {
+       "t": "prose",
+       "md": "- **Are the instruments strong?** Check that the first-stage $F$ statistic is above 10.\n- **Is the regressor really endogenous?** If not, ordinary least squares is fine and more precise. This is the Hausman test.\n- **Do the spare instruments agree with each other?** When there are more instruments than needed, test the extras. This is the overidentification test."
+      },
+      {
+       "t": "prose",
+       "md": "**For the wage equation, with both parents' schooling as instruments for education, the answers are: strong ($F = 55$); endogenous only at the 10% level ($p = 0.095$); and no evidence against the instruments ($p = 0.54$).**"
       }
      ],
-     "words": 78,
+     "words": 103,
      "symbols": [
       "$F$"
      ]
@@ -284,11 +282,36 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The first test checks that the instruments move the endogenous variable once the other exogenous variables are controlled for: test the instruments' coefficients in the **first-stage** regression with an $F$ test. By the rule of thumb, the instruments are weak if $F < 10$, and estimation should not proceed ([Weak Instruments](note:weak-instruments)). With weak instruments IV is not only imprecise: in finite samples it is biased toward OLS, roughly by the OLS bias divided by $F$."
+       "md": "An instrument is useful only if it actually moves the endogenous variable. To check, run the **first-stage regression**: the endogenous variable on the instruments and the other exogenous variables. Then test whether the instruments' coefficients are all zero with an $F$ test ([Weak Instruments](note:weak-instruments))."
       },
       {
        "t": "prose",
-       "md": "For the wage equation the first stage (education on experience, its square, and both parents' schooling) gives coefficients 0.158 ($t = 4.42$) on the mother's and 0.190 ($t = 5.65$) on the father's schooling, partial $R^2 = 0.208$, and partial $F = 56.1$ on $F(2, 423)$ (55.4 with the small-sample degrees-of-freedom convention). Far above 10: the instruments are strong."
+       "md": "- **Rule of thumb:** if $F < 10$, the instruments are weak, and IV should not be used.\n- **Why it matters:** with weak instruments IV is not just imprecise. In finite samples it is also biased toward the OLS estimate, by roughly the OLS bias divided by $F$."
+      }
+     ],
+     "words": 88,
+     "symbols": [
+      "$F$"
+     ]
+    },
+    {
+     "id": "1-weak-instruments-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**The wage equation.** The first stage regresses education on experience, experience squared, and both parents' years of schooling:"
+      },
+      {
+       "t": "prose",
+       "md": "- mother's schooling: coefficient 0.158 ($t = 4.42$);\n- father's schooling: coefficient 0.190 ($t = 5.65$);\n- the two instruments explain 20.8% of the variation in education left after experience (partial $R^2 = 0.208$);\n- partial $F = 56.1$ on $F(2, 423)$ (55.4 with the small-sample degrees-of-freedom convention)."
+      },
+      {
+       "t": "prose",
+       "md": "That is far above 10, so the instruments are strong."
+      },
+      {
+       "t": "prose",
+       "md": "The widget below simulates many samples. In each one $x$ is endogenous, the true slope is 1, and the instrument $z$ moves $x$ through $x = \\pi z + v$: a smaller $\\pi$ means a weaker instrument."
       },
       {
        "t": "interactive",
@@ -331,10 +354,11 @@
        ]
       }
      ],
-     "words": 129,
+     "words": 104,
      "symbols": [
       "$x_K$",
       "$z_1, \\dots, z_L$",
+      "$v_K$",
       "$F$",
       "$\\rho_{zx}$",
       "$\\beta_2$, $\\hat\\beta_2$, $b_2$",
@@ -345,7 +369,7 @@
      ]
     },
     {
-     "id": "1-weak-instruments-2",
+     "id": "1-weak-instruments-3",
      "blocks": [
       {
        "t": "check",
@@ -397,18 +421,22 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "$H_0\\!: \\mathrm{Cov}(x, e) = 0$ against $H_1\\!: \\mathrm{Cov}(x, e) \\ne 0$. Under $H_0$ both OLS and IV are consistent and OLS is more efficient, so use it; under $H_1$ only IV is consistent ([Hausman Test](note:hausman-test)). The regression version for $y = \\beta_1 + \\beta_2x + e$ with instruments $z_1$, $z_2$:"
+       "md": "The question is whether $x$ is correlated with the error: $H_0\\!: \\mathrm{Cov}(x, e) = 0$ against $H_1\\!: \\mathrm{Cov}(x, e) \\ne 0$ ([Hausman Test](note:hausman-test))."
       },
       {
        "t": "prose",
-       "md": "1. Estimate the first stage $x = \\gamma_1 + \\theta_1z_1 + \\theta_2z_2 + v$ by least squares and keep the residuals $\\hat v$ (one regression per suspect variable, each with all instruments).\n2. Add $\\hat v$ to the original equation, $y = \\beta_1 + \\beta_2x + \\delta\\hat v + e$, estimate by least squares, and test $\\delta = 0$ with a $t$ test.\n3. With several suspect variables, test their residuals jointly with an $F$ test."
+       "md": "- **If $H_0$ is true**, both OLS and IV are consistent, and OLS is more precise, so use OLS.\n- **If $H_1$ is true**, only IV is consistent, so use IV."
       },
       {
        "t": "prose",
-       "md": "For the wage equation, $\\hat\\delta = 0.0582$ (se 0.0348), $t = 1.67$, $p = 0.095$ (the routine's Wu-Hausman statistic is $F(1, 423) = 2.80$, $p = 0.095$). The coefficient on education in this artificial regression is 0.0614, the IV estimate."
+       "md": "The easiest version is a regression. For $y = \\beta_1 + \\beta_2x + e$ with instruments $z_1$ and $z_2$:"
+      },
+      {
+       "t": "prose",
+       "md": "1. Estimate the first stage, $x = \\gamma_1 + \\theta_1z_1 + \\theta_2z_2 + v$, by least squares and save the residuals $\\hat v$. The residuals are the part of $x$ the instruments cannot explain. (With several suspect variables, run one such regression for each, always with all the instruments.)\n2. Add $\\hat v$ to the original equation, $y = \\beta_1 + \\beta_2x + \\delta\\hat v + e$, estimate it by least squares, and test $\\delta = 0$ with a $t$ test.\n3. With several suspect variables, test all their residuals together with an $F$ test."
       }
      ],
-     "words": 103,
+     "words": 117,
      "symbols": [
       "$x_K$",
       "$z_1, \\dots, z_L$",
@@ -427,6 +455,27 @@
     },
     {
      "id": "2-testing-for-endogeneity-the-hausman-test-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "If $\\delta \\ne 0$, the unexplained part of $x$ helps predict $y$: that part is tied up with the error, so $x$ is endogenous."
+      },
+      {
+       "t": "prose",
+       "md": "**The wage equation:** $\\hat\\delta = 0.0582$ (se 0.0348), so $t = 1.67$ and $p = 0.095$. (The software's Wu-Hausman statistic, $F(1, 423) = 2.80$, has the same $p$-value.) In this artificial regression the coefficient on education is 0.0614, exactly the IV estimate. The OLS estimate is 0.1075."
+      }
+     ],
+     "words": 55,
+     "symbols": [
+      "$x_K$",
+      "$F$",
+      "$t$",
+      "$\\delta$",
+      "$y$"
+     ]
+    },
+    {
+     "id": "2-testing-for-endogeneity-the-hausman-test-3",
      "blocks": [
       {
        "t": "check",
@@ -477,18 +526,35 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "When $L > B$, the surplus moment conditions can be tested ([Overidentifying Restrictions Test](note:overidentifying-restrictions-test)):"
+       "md": "Count two things:"
       },
       {
        "t": "prose",
-       "md": "1. Compute the IV estimates using all instruments, including the $G$ exogenous variables.\n2. Obtain the residuals $\\hat e = y - \\hat\\beta_1 - \\hat\\beta_2x_2 - \\cdots - \\hat\\beta_Kx_K$.\n3. Regress $\\hat e$ on all exogenous variables and all instruments.\n4. Compute $NR^2$.\n5. If all surplus moment conditions are valid, $NR^2 \\sim \\chi^2_{(L-B)}$; a value above the $100(1-\\alpha)$ percentile means at least one is invalid."
+       "md": "- $B$, the number of endogenous regressors (here 1: education);\n- $L$, the number of instruments (here 2: mother's and father's schooling)."
       },
       {
        "t": "prose",
-       "md": "Wage equation: $R^2 = 0.000883$, $N = 428$, so $NR^2 = 0.378$; with $L - B = 1$, $p = 0.539$. No evidence against the parents' schooling as instruments (the routine's Sargan statistic is the same 0.378)."
+       "md": "You need at least one instrument per endogenous regressor, so $L \\ge B$. When $L > B$ the equation is **overidentified**: the $L - B$ extra instruments are not needed to compute the estimate, so we can use them to test whether the instruments are valid ([Overidentifying Restrictions Test](note:overidentifying-restrictions-test)). The idea: if every instrument is uncorrelated with the error, the IV residuals should be unrelated to all of them."
       }
      ],
-     "words": 78,
+     "words": 83,
+     "symbols": [
+      "$G$, $B$, $L$, $K$"
+     ]
+    },
+    {
+     "id": "3-testing-the-surplus-instruments-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Compute the IV estimates using all the instruments (and the exogenous regressors).\n2. Save the IV residuals, $\\hat e = y - \\hat\\beta_1 - \\hat\\beta_2x_2 - \\cdots - \\hat\\beta_Kx_K$.\n3. Regress $\\hat e$ on all the exogenous regressors and all the instruments, and note its $R^2$.\n4. Compute $NR^2$, the sample size times that $R^2$.\n5. If the instruments are all valid, $NR^2$ has a $\\chi^2$ distribution with $L - B$ degrees of freedom. A value above the critical value means at least one instrument is invalid."
+      },
+      {
+       "t": "prose",
+       "md": "**The wage equation:** the auxiliary regression has $R^2 = 0.000883$ with $N = 428$. The software's Sargan statistic, $p = 0.539$, agrees with the hand computation below: there is no evidence against parents' schooling as instruments."
+      }
+     ],
+     "words": 93,
      "symbols": [
       "$x_K$",
       "$\\beta_2$, $\\hat\\beta_2$, $b_2$",
@@ -497,12 +563,11 @@
       "$y$",
       "$G$, $B$, $L$, $K$",
       "$e$, $\\hat e$",
-      "$R^2$",
-      "$\\alpha$"
+      "$R^2$"
      ]
     },
     {
-     "id": "3-testing-the-surplus-instruments-2",
+     "id": "3-testing-the-surplus-instruments-3",
      "blocks": [
       {
        "t": "check",
@@ -537,7 +602,7 @@
      ]
     },
     {
-     "id": "3-testing-the-surplus-instruments-3",
+     "id": "3-testing-the-surplus-instruments-4",
      "blocks": [
       {
        "t": "callout",
@@ -564,7 +629,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The notebook estimates the price elasticity of cigarette demand across 48 US states in 1995: $\\ln(packs)$ on $\\ln(\\text{real price})$ and $\\ln(\\text{real income})$, with price endogenous and the real general sales tax ($salestax$) and the real cigarette-specific tax ($cigtax$) as instruments."
+       "md": "How much do smokers cut back when cigarettes cost more? The notebook uses data on 48 US states in 1995. It regresses $\\ln(packs)$, packs smoked per person, on $\\ln(\\text{real price})$ and $\\ln(\\text{real income})$. Price is endogenous, because price and quantity are set together by supply and demand. Two taxes serve as instruments: the general sales tax ($salestax$) and the cigarette-specific tax ($cigtax$), both in real terms. Taxes push prices up but should affect smoking only through price."
       },
       {
        "t": "table",
@@ -575,7 +640,7 @@
        "md": "Demand is elastic: a 10% price rise cuts packs per person by about 11–13%."
       }
      ],
-     "words": 66,
+     "words": 103,
      "symbols": [
       "$x_K$",
       "$t$",

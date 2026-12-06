@@ -126,10 +126,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**The simplest panel regression ignores the panel: it stacks every person-year and fits one equation. That is consistent if the regressors are uncorrelated with the errors, but it treats five interviews of the same woman as five independent pieces of information. Her errors are correlated across years, so the usual standard errors are too small; clustering by person fixes them. In the wage panel the standard error on education doubles. Plots of mean wages by year and by person show the heterogeneity that pooling ignores.**"
+       "md": "**The simplest panel regression ignores the panel. It stacks every person-year into one data set and fits a single equation. That works (it is consistent) if the regressors are uncorrelated with the errors. But it treats five interviews of the same woman as five independent pieces of information. Her errors are correlated from year to year, so the usual standard errors are too small. Clustering the standard errors by person fixes this; in the wage panel, the standard error on education doubles. Plots of average wages by year and by person show the differences between people that pooling ignores.**"
       }
      ],
-     "words": 85,
+     "words": 99,
      "symbols": []
     },
     {
@@ -158,26 +158,22 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "A **pooled model** puts the data on different individuals together with no provision for individual differences:"
+       "md": "A **pooled model** treats all the observations alike, with nothing that allows for differences between individuals:"
       },
       {
        "t": "math",
-       "tex": "y_{it} = \\beta_1 + \\beta_2x_{2it} + \\beta_3x_{3it} + e_{it} ,"
+       "tex": "y_{it} = \\beta_1 + \\beta_2x_{2it} + \\beta_3x_{3it} + e_{it} ."
       },
       {
        "t": "prose",
-       "md": "with no $i$ or $t$ subscripts on the coefficients. Estimating it by OLS is **pooled least squares** ([Panel Data](note:panel-data)). For it to be consistent, and for the usual $t$ and $F$ statistics to be valid, the errors must satisfy"
-      },
-      {
-       "t": "math",
-       "tex": "E(e_{it}) = 0, \\quad \\mathrm{Var}(e_{it}) = \\sigma_e^2, \\quad \\mathrm{Cov}(e_{it}, e_{js}) = 0 \\text{ for } i \\ne j \\text{ or } t \\ne s, \\quad \\mathrm{Cov}(e_{it}, x_{kit}) = 0 ."
+       "md": "The coefficients have no $i$ or $t$ subscript: the same intercept and slopes apply to every person in every year. Estimating it by OLS is **pooled least squares** ([Panel Data](note:panel-data)). For pooled OLS to be consistent *and* for its usual $t$ and $F$ statistics to be right, the errors must satisfy four conditions:"
       },
       {
        "t": "prose",
-       "md": "Pooling also imposes a relationship between $x$ and $y$ that is the same in every period and for every unit."
+       "md": "1. they average zero, $E(e_{it}) = 0$;\n2. they have the same variance everywhere, $\\mathrm{Var}(e_{it}) = \\sigma_e^2$;\n3. any two different observations have uncorrelated errors, $\\mathrm{Cov}(e_{it}, e_{js}) = 0$ unless $i = j$ and $t = s$;\n4. errors are uncorrelated with the regressors, $\\mathrm{Cov}(e_{it}, x_{kit}) = 0$."
       }
      ],
-     "words": 69,
+     "words": 93,
      "symbols": [
       "$i$, $t$, $s$",
       "$y_{it}$",
@@ -192,14 +188,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The unrealistic assumption is the third: errors of the *same* individual in different years are unlikely to be uncorrelated. Relax it to $\\mathrm{Cov}(e_{it}, e_{is}) = \\psi_{ts}$, which also allows the variance $\\psi_{tt}$ to change over time, while keeping $\\mathrm{Cov}(e_{it}, e_{js}) = 0$ for different individuals. Then:"
+       "md": "Condition 3 is the unrealistic one. Whatever makes a woman's wage unusually high this year (a good employer, ability we do not measure) probably also raises it next year, so *her own* errors in different years are correlated. Relax condition 3 to allow this: let $\\mathrm{Cov}(e_{it}, e_{is}) = \\psi_{ts}$ for the same person in different years (which also lets the variance $\\psi_{tt}$ change over time), while keeping different people's errors uncorrelated. Then:"
       },
       {
        "t": "prose",
-       "md": "- pooled least squares is **still consistent**;\n- its usual standard errors are **incorrect**, typically too small, overstating precision;\n- **cluster-robust** (panel-robust) standard errors, with each individual's observations as a cluster, are valid ([Clustered Standard Errors](note:clustered-standard-errors))."
+       "md": "- pooled least squares is **still consistent**, because condition 4 still holds;\n- its usual standard errors are **wrong**, typically too small, so they overstate precision;\n- **cluster-robust** standard errors, which treat each person's observations as one cluster, are valid ([Clustered Standard Errors](note:clustered-standard-errors))."
       }
      ],
-     "words": 73,
+     "words": 110,
      "symbols": [
       "$e_{it}$",
       "$\\psi_{ts}$"
@@ -254,7 +250,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "$\\ln(WAGE)$ on education, experience and its square, tenure and its square, and indicators for black, south and union membership:"
+       "md": "The regression is $\\ln(WAGE)$ on education, experience and its square, tenure (years with the current employer) and its square, and indicators for black, living in the south, and union membership:"
       },
       {
        "t": "table",
@@ -262,10 +258,14 @@
       },
       {
        "t": "prose",
-       "md": "$R^2 = 0.326$. The estimates are identical; every standard error rises when clustered, by between 30% (experience) and 100% (education). $TENURE^2$ goes from significant at 10% ($p = 0.059$) to insignificant ($p = 0.24$), and the overall robust $F$ falls from 215.5 to 79.4."
+       "md": "$R^2 = 0.326$. What clustering changes:"
+      },
+      {
+       "t": "prose",
+       "md": "- the coefficients are identical;\n- every standard error rises, by between 30% (experience) and 100% (education);\n- $TENURE^2$ goes from significant at 10% ($p = 0.059$) to insignificant ($p = 0.24$);\n- the overall $F$ statistic falls from 215.5 to 79.4."
       }
      ],
-     "words": 94,
+     "words": 109,
      "symbols": [
       "$N$",
       "$T$",
@@ -275,6 +275,19 @@
     },
     {
      "id": "2-the-wage-equation-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Remember that a $t$ statistic is the coefficient divided by its standard error, so a larger standard error means a smaller $t$."
+      }
+     ],
+     "words": 20,
+     "symbols": [
+      "$i$, $t$, $s$"
+     ]
+    },
+    {
+     "id": "2-the-wage-equation-3",
      "blocks": [
       {
        "t": "check",
@@ -308,16 +321,20 @@
    ]
   },
   {
-   "id": "3-looking-for-heterogeneity",
-   "heading": "3. Looking for heterogeneity",
+   "id": "3-looking-for-differences-between-people",
+   "heading": "3. Looking for differences between people",
    "role": "depth",
    "steps": [
     {
-     "id": "3-looking-for-heterogeneity-1",
+     "id": "3-looking-for-differences-between-people-1",
      "blocks": [
       {
        "t": "prose",
-       "md": "Before modelling individual differences the notebook plots them. Mean log wages rise steadily from 1.82 in 1982 to about 2.00 in 1988: a common time pattern. Across the first ten women, mean log wages range from about 1.8 to 2.6, with wide year-to-year spreads for some: individual levels differ a lot."
+       "md": "Before modelling individual differences, the notebook plots them."
+      },
+      {
+       "t": "prose",
+       "md": "- **By year:** average log wages rise steadily, from 1.82 in 1982 to about 2.00 in 1988. Everyone shares this time trend.\n- **By person:** among the first ten women, average log wages range from about 1.8 to 2.6, and some women's wages swing a lot from year to year. Individual levels differ a great deal."
       },
       {
        "t": "figure",
@@ -325,11 +342,11 @@
        "alt": "NLS wage panel - mean log wage by year"
       }
      ],
-     "words": 55,
+     "words": 68,
      "symbols": []
     },
     {
-     "id": "3-looking-for-heterogeneity-2",
+     "id": "3-looking-for-differences-between-people-2",
      "blocks": [
       {
        "t": "figure",
@@ -338,14 +355,18 @@
       },
       {
        "t": "prose",
-       "md": "Pooling gives every woman the same intercept. If the permanent differences visible in the second plot are related to the regressors (education, union status), pooled OLS is not just imprecise but biased, which motivates [Econ 430 L25 The Fixed Effects Model](note:econ-430-l25-the-fixed-effects-model)."
+       "md": "Pooling gives every woman the same intercept. A woman's persistent level then sits inside every one of her errors, which causes two separate problems:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Correlated errors over time:** a standard-error problem, fixed by clustering (above).\n- **Correlation with the regressors:** if a woman's persistent level goes with her education or union status, condition 4 fails and pooled OLS is biased, not just imprecise. That motivates [Econ 430 L25 The Fixed Effects Model](note:econ-430-l25-the-fixed-effects-model)."
       }
      ],
-     "words": 41,
+     "words": 73,
      "symbols": []
     },
     {
-     "id": "3-looking-for-heterogeneity-3",
+     "id": "3-looking-for-differences-between-people-3",
      "blocks": [
       {
        "t": "check",

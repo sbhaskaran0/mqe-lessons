@@ -1,0 +1,114 @@
+{
+ "slug": "ordered-probit-thresholds",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent propensity",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "y*"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Grades (1 best, 13 worst)",
+   "keys": [
+    "x"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\beta$",
+   "meaning": "Effect of $x$ on the latent index",
+   "kind": "Parameter",
+   "typical": "$-0.3066$",
+   "keys": [
+    "beta"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\mu_j$",
+   "meaning": "Thresholds",
+   "kind": "Parameter",
+   "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+   "keys": [
+    "mu"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$P_j$",
+   "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "0.426 for no college at grades 9",
+   "keys": [
+    "P"
+   ],
+   "from": "ordered-probit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "ordered-probit-thresholds"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$y_i^{*}$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$",
+      "$P_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Purpose.** See the ordered probit as one normal curve cut by fixed thresholds: worse grades slide the curve left, so area leaves the four-year region, enters the no-college region, and the middle region first gains, then loses.\n- **Model.** A view of [Ordered Probit Threshold Model](note:ordered-probit-threshold-model).\n- **Elements.** Panel `latent`: curve `dens_curve`; regions `none_area`, `two_area`, `four_area`; lines `mu1_line`, `mu2_line`, `idx_line`. Panel `probs`: curves `p1_curve`, `p2_curve`, `p3_curve`; points `here1` (draggable, bound to `g`), `here2`, `here3`; line `g_line`. Readouts `p1_out`, `p2_out`, `p3_out`, `me2_out`.\n- **Defaults.** The college-choice estimates at median grades 6.64.\n- **Tests.** From the lecture; the density peaks at $1/\\sqrt{2\\pi} = 0.3989$ at the index $\\beta x = -2.7594$ when $x = 9$."
+      }
+     ],
+     "words": 120,
+     "symbols": [
+      "$x_i$",
+      "$\\beta$"
+     ]
+    }
+   ]
+  }
+ ]
+}

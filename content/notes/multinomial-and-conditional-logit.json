@@ -1,0 +1,307 @@
+{
+ "slug": "multinomial-and-conditional-logit",
+ "notation": [
+  {
+   "tex": "$i$, $j$, $k$, $\\ell$",
+   "meaning": "Individual and alternatives",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "j",
+    "k",
+    "ell"
+   ]
+  },
+  {
+   "tex": "$J$",
+   "meaning": "Number of alternatives",
+   "kind": "Index",
+   "typical": "3",
+   "keys": [
+    "J"
+   ]
+  },
+  {
+   "tex": "$p_{ij}$",
+   "meaning": "Probability $i$ chooses $j$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "p"
+   ]
+  },
+  {
+   "tex": "$V_{ij}$",
+   "meaning": "Systematic utility (score)",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "V"
+   ]
+  },
+  {
+   "tex": "$U_{ij}$, $\\epsilon_{ij}$",
+   "meaning": "Random utility and its error",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "U",
+    "epsilon"
+   ]
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Individual-specific variable",
+   "kind": "Data",
+   "typical": "Grades",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta_{1j}$, $\\beta_{2j}$",
+   "meaning": "Alternative-specific intercepts and slopes",
+   "kind": "Parameter",
+   "typical": "$\\beta_{23} = -0.706$",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$PR_{ij}$",
+   "meaning": "Alternative-specific attribute (price)",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "~PR_ij"
+   ]
+  },
+  {
+   "tex": "$\\beta_2$",
+   "meaning": "Common coefficient on the attribute (conditional logit)",
+   "kind": "Parameter",
+   "typical": "$-2.296$",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\bar\\beta_2$",
+   "meaning": "Probability-weighted average $\\sum_k p_{ik}\\beta_{2k}$",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "bar(beta)"
+   ]
+  },
+  {
+   "tex": "$P_j$",
+   "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "0.426 for no college at grades 9",
+   "keys": [
+    "P"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\hat\\beta_C$",
+   "meaning": "Estimator consistent under both hypotheses (IV, fixed effects)",
+   "kind": "Estimator",
+   "typical": "—",
+   "keys": [
+    "hat(beta)"
+   ],
+   "from": "hausman-test"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Some choices have more than two options with no natural order: no college, a two-year college or a four-year college; Pepsi, 7-Up or Coke. Each option gets a score, and the chance of picking an option is its score's weight in the total, like a share of the pie. Multinomial logit explains the choice with traits of the person, such as their grades, and lets each option respond to those traits differently. Conditional logit explains it with traits of the options, such as each soda's price, which differ across options and people. Both share a strong built-in assumption: how much more likely Pepsi is than Coke does not depend on whether 7-Up is on the shelf."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "It is the workhorse for brand, school, transport and occupational choice, and its IIA assumption is the thing to check before trusting it.",
+       "folded": false
+      }
+     ],
+     "words": 142,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "With $J$ alternatives and scores $V_{ij}$,"
+      },
+      {
+       "t": "math",
+       "tex": "p_{ij} = \\Pr(i \\text{ chooses } j) = \\frac{\\exp(V_{ij})}{\\sum_{k=1}^J \\exp(V_{ik})}, \\qquad \\sum_j p_{ij} = 1 ."
+      },
+      {
+       "t": "prose",
+       "md": "This follows from random utility $U_{ij} = V_{ij} + \\epsilon_{ij}$ with independent Type I extreme-value errors, choosing the highest utility."
+      },
+      {
+       "t": "prose",
+       "md": "- **Multinomial logit**: individual-specific $x_i$, $V_{ij} = \\beta_{1j} + \\beta_{2j}x_i$, with alternative 1 normalized to $\\beta_{11} = \\beta_{21} = 0$.\n- **Conditional logit**: alternative-specific $PR_{ij}$, $V_{ij} = \\beta_{1j} + \\beta_2PR_{ij}$, one common $\\beta_2$, and one intercept normalized to zero."
+      }
+     ],
+     "words": 40,
+     "symbols": [
+      "$i$, $j$, $k$, $\\ell$",
+      "$J$",
+      "$p_{ij}$",
+      "$V_{ij}$",
+      "$U_{ij}$, $\\epsilon_{ij}$",
+      "$x_i$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$PR_{ij}$",
+      "$\\beta_2$",
+      "$P_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interpretation",
+   "heading": "Interpretation",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "interpretation-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Marginal effects (multinomial).** $\\partial p_{ij}/\\partial x_i = p_{ij}[\\beta_{2j} - \\bar\\beta_2]$: the sign depends on whether $\\beta_{2j}$ is above or below the average, not on $\\beta_{2j}$ alone. Differences in predicted probabilities at two $x$ values are often clearer."
+      },
+      {
+       "t": "prose",
+       "md": "**Probability ratios.** $p_{ij}/p_{i1} = \\exp(\\beta_{1j} + \\beta_{2j}x_i)$ in multinomial logit; in conditional logit $p_{ij}/p_{ik} = \\exp[(\\beta_{1j} - \\beta_{1k}) + \\beta_2(PR_{ij} - PR_{ik})]$, which depends only on the price difference."
+      },
+      {
+       "t": "prose",
+       "md": "**Price effects (conditional logit).** Own: $\\partial p_{ij}/\\partial PR_{ij} = p_{ij}(1 - p_{ij})\\beta_2$; cross: $\\partial p_{ij}/\\partial PR_{ik} = -p_{ij}p_{ik}\\beta_2$."
+      }
+     ],
+     "words": 48,
+     "symbols": [
+      "$p_{ij}$",
+      "$x_i$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$PR_{ij}$",
+      "$\\beta_2$",
+      "$\\bar\\beta_2$",
+      "$P_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "independence-of-irrelevant-alternatives",
+   "heading": "Independence of irrelevant alternatives",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "independence-of-irrelevant-alternatives-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "$p_{ij}/p_{ik} = \\exp(V_{ij} - V_{ik})$ involves only $j$ and $k$. Adding or removing a third option leaves the ratio unchanged. The classic failure: car versus red bus is 1 : 1; adding an identical blue bus should split the bus share (car 1/2, each bus 1/4), but logit gives each a third. IIA is tested (Hausman-McFadden) by dropping an alternative and comparing estimates. Multinomial probit, nested logit and mixed logit relax it."
+      }
+     ],
+     "words": 66,
+     "symbols": [
+      "$i$, $j$, $k$, $\\ell$",
+      "$p_{ij}$",
+      "$V_{ij}$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-examples",
+   "heading": "Worked examples",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-examples-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**College choice** (1,000 students; 1 = none, 2 = two-year, 3 = four-year; grades 1 = best to 13 = worst): $\\hat\\beta_{12} = 2.506$, $\\hat\\beta_{22} = -0.309$, $\\hat\\beta_{13} = 5.770$, $\\hat\\beta_{23} = -0.706$. At grades 6.64: probabilities 0.181, 0.286, 0.533; marginal effects of a one-point worse grade $+0.084$, $+0.045$, $-0.129$."
+      },
+      {
+       "t": "prose",
+       "md": "**Pepsi, 7-Up, Coke** ($\\hat\\beta_{11} = 0.2832$, $\\hat\\beta_{12} = 0.1038$, $\\hat\\beta_2 = -2.2964$, Coke normalized): at prices 1.00, 1.25, 1.10, $\\hat p_{Pepsi} = 0.483$; raising Pepsi to 1.10 gives 0.426; raising Coke by 15 cents raises Pepsi's probability by 0.044."
+      }
+     ],
+     "words": 67,
+     "symbols": [
+      "$\\hat\\beta_C$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Reading $\\beta_{2j}$ as the marginal effect on $p_{ij}$.\n- Forgetting the normalization: coefficients are relative to the base alternative."
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$p_{ij}$",
+      "$\\beta_{1j}$, $\\beta_{2j}$",
+      "$\\beta_2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Probit and Logit Models](note:probit-and-logit-models) · [Maximum Likelihood Estimation](note:maximum-likelihood-estimation) · [Ordered Probit](note:ordered-probit) · [Hausman Test](note:hausman-test)"
+      }
+     ],
+     "words": 12,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

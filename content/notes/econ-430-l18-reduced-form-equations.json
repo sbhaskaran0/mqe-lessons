@@ -84,7 +84,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**Solving the supply and demand system for price and quantity expresses each in terms of income and the errors alone. These reduced-form equations have only exogenous variables on the right, so least squares estimates them consistently, and they are what is needed to predict the effect of an income change on the market. Their coefficients are combinations of the structural ones: the ratio of the two income effects recovers the supply slope, but nothing recovers the demand slope.**"
+       "md": "**Solve the supply and demand system for price and quantity, and each one ends up depending only on income and the errors. These are the reduced-form equations. Because only exogenous variables are on the right-hand side, least squares estimates them consistently, and they answer prediction questions such as \"what happens to the market if income rises?\" Their coefficients are mixtures of the structural (supply and demand) parameters. Dividing the two income effects recovers the supply slope, but no combination recovers the demand slope.**"
       },
       {
        "t": "callout",
@@ -94,7 +94,7 @@
        "folded": false
       }
      ],
-     "words": 113,
+     "words": 118,
      "symbols": []
     }
    ]
@@ -109,7 +109,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "From [Econ 430 L17 Simultaneous Equations and Supply and Demand](note:econ-430-l17-simultaneous-equations-and-supply-and-demand), the equilibrium price is"
+       "md": "The model is the market from [Econ 430 L17 Simultaneous Equations and Supply and Demand](note:econ-430-l17-simultaneous-equations-and-supply-and-demand): demand $Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d$ and supply $Q = \\beta_1 + \\beta_2P + e_s$, with income $X$ exogenous. Setting demand equal to supply gave the equilibrium price. Split into a constant, an income term and an error, it reads"
       },
       {
        "t": "math",
@@ -117,7 +117,7 @@
       },
       {
        "t": "prose",
-       "md": "Substituting it into the supply equation and simplifying gives the quantity equation"
+       "md": "Putting this price into the supply equation, $Q = \\beta_1 + \\beta_2P + e_s$, and simplifying gives the quantity equation:"
       },
       {
        "t": "math",
@@ -125,10 +125,10 @@
       },
       {
        "t": "prose",
-       "md": "with $\\pi_{20} = (\\beta_1\\alpha_2 - \\beta_2\\alpha_1)/(\\alpha_2 - \\beta_2)$ ([Simultaneous Equations Model](note:simultaneous-equations-model)). The reduced-form errors have mean zero and are uncorrelated with the exogenous $X$, so **OLS on each reduced-form equation is consistent**. The reduced form answers \"what happens to equilibrium price and quantity if income rises?\" directly: $\\partial P/\\partial X = \\pi_{11} > 0$ and $\\partial Q/\\partial X = \\pi_{21} > 0$ when income raises demand ($\\alpha_3 > 0$)."
+       "md": "with constant $\\pi_{20} = (\\beta_1\\alpha_2 - \\beta_2\\alpha_1)/(\\alpha_2 - \\beta_2)$ ([Simultaneous Equations Model](note:simultaneous-equations-model)). Note that $\\pi_{21} = \\beta_2\\pi_{11}$: quantity's income effect is price's income effect times the supply slope."
       }
      ],
-     "words": 70,
+     "words": 73,
      "symbols": [
       "$Q$, $P$",
       "$X$",
@@ -141,6 +141,26 @@
     },
     {
      "id": "1-deriving-the-reduced-form-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Two facts make these equations useful:"
+      },
+      {
+       "t": "prose",
+       "md": "- **OLS works on them.** Each reduced-form error ($v_1$, $v_2$) averages zero and is uncorrelated with the exogenous $X$, so OLS on each equation is consistent.\n- **They answer prediction questions directly.** If income rises by one unit, the equilibrium price rises by $\\pi_{11}$ and quantity by $\\pi_{21}$. Both are positive when income raises demand ($\\alpha_3 > 0$)."
+      }
+     ],
+     "words": 56,
+     "symbols": [
+      "$X$",
+      "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
+      "$\\pi_{10}$, $\\pi_{11}$",
+      "$v_1$, $v_2$"
+     ]
+    },
+    {
+     "id": "1-deriving-the-reduced-form-3",
      "blocks": [
       {
        "t": "check",
@@ -194,12 +214,12 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "Dividing the two income coefficients cancels the unknowns $\\alpha_2$ and $\\alpha_3$:"
+       "md": "We can estimate $\\pi_{11}$ and $\\pi_{21}$, but we care about the supply and demand parameters. Can we get back to them? Divide the two income coefficients and see what survives:"
       }
      ],
-     "words": 9,
+     "words": 28,
      "symbols": [
-      "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$"
+      "$\\pi_{10}$, $\\pi_{11}$"
      ]
     },
     {
@@ -283,7 +303,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The intuition: income shifts demand only, so as income varies the equilibrium slides along the **supply** curve; the ratio of the quantity change to the price change is the supply slope. Estimating $\\pi_{11}$ and $\\pi_{21}$ by OLS and taking the ratio is *indirect least squares*."
+       "md": "**Why this works.** Income appears only in the demand equation. When income rises, demand shifts and supply stays put, so the market moves *along the supply curve*. Quantity change divided by price change along a curve is that curve's slope: the supply slope. Estimating $\\pi_{11}$ and $\\pi_{21}$ by OLS and taking their ratio is called **indirect least squares**."
       },
       {
        "t": "interactive",
@@ -320,13 +340,9 @@
        "objectives": [
         2
        ]
-      },
-      {
-       "t": "prose",
-       "md": "The demand parameters cannot be recovered: $\\pi_{11} = \\alpha_3/(\\beta_2 - \\alpha_2)$ gives $\\alpha_3 = \\pi_{11}(\\beta_2 - \\alpha_2)$, one equation in the two unknowns $\\alpha_2$ and $\\alpha_3$. The demand equation is **not identified** ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations))."
       }
      ],
-     "words": 75,
+     "words": 64,
      "symbols": [
       "$Q$, $P$",
       "$X$",
@@ -337,6 +353,21 @@
     },
     {
      "id": "2-from-reduced-form-to-structural-parameters-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**The demand parameters cannot be recovered.** The only equation that involves them is $\\pi_{11} = \\alpha_3/(\\beta_2 - \\alpha_2)$, which rearranges to $\\alpha_3 = \\pi_{11}(\\beta_2 - \\alpha_2)$. Even with $\\beta_2$ known, that is one equation in two unknowns, $\\alpha_2$ and $\\alpha_3$, so many pairs fit equally well. The demand equation is **not identified** ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)). To trace out demand we would need a variable that shifts *supply* only, and this model has none."
+      }
+     ],
+     "words": 61,
+     "symbols": [
+      "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\pi_{10}$, $\\pi_{11}$"
+     ]
+    },
+    {
+     "id": "2-from-reduced-form-to-structural-parameters-5",
      "blocks": [
       {
        "t": "check",
@@ -369,7 +400,7 @@
      ]
     },
     {
-     "id": "2-from-reduced-form-to-structural-parameters-5",
+     "id": "2-from-reduced-form-to-structural-parameters-6",
      "blocks": [
       {
        "t": "check",
@@ -422,10 +453,10 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "The notebook estimates reduced-form regressions on the Kmenta market data (per-capita food consumption and food price, with income among the exogenous variables). The income coefficient is 0.2449 in the reduced form for consumption and 0.2838 in the reduced form for price: higher income raises both the quantity consumed and the price, the pattern of a demand shift along an upward-sloping supply curve."
+       "md": "The notebook fits the reduced forms to the Kmenta market data: food consumption per person and the food price, with income among the exogenous variables. The income coefficient is 0.2449 in the equation for consumption and 0.2838 in the equation for price. Higher income raises both the quantity eaten and the price: exactly the pattern of demand shifting along an upward-sloping supply curve."
       }
      ],
-     "words": 64,
+     "words": 65,
      "symbols": []
     }
    ]

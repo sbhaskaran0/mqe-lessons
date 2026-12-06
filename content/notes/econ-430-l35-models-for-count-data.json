@@ -1,0 +1,643 @@
+{
+ "slug": "econ-430-l35-models-for-count-data",
+ "notation": [
+  {
+   "tex": "$Y$, $y_i$",
+   "meaning": "Count",
+   "kind": "Data",
+   "typical": "Arrests, days",
+   "keys": [
+    "Y",
+    "y"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\lambda$, $\\lambda_i$",
+   "meaning": "Mean count (= variance under Poisson)",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$D_i$",
+   "meaning": "Indicator variable",
+   "kind": "Data",
+   "typical": "Urgent admission",
+   "keys": [
+    "D"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Coefficients on the log scale",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\delta$",
+   "meaning": "Coefficient on an indicator",
+   "kind": "Parameter",
+   "typical": "0.333",
+   "keys": [
+    "delta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\phi$",
+   "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+   "kind": "Parameter",
+   "typical": "1.52",
+   "keys": [
+    "phi"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$e$, $\\varepsilon$",
+   "meaning": "Error term",
+   "kind": "Unobserved",
+   "typical": "—",
+   "keys": [
+    "e",
+    "varepsilon"
+   ],
+   "from": "indicator-variables"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**When the outcome is a count (doctor visits, arrests, days in hospital), the model must never predict a negative number and must handle the pile-up of small values. Poisson regression makes the expected count an exponential function of the regressors. So each coefficient is a proportional (percentage) effect, and its exponential is a multiplicative one. For 3,589 heart patients, bypass surgery (CABG) multiplies the expected hospital stay by 2.6 compared with angioplasty (PTCA), and an urgent admission multiplies it by 1.4. The Poisson model forces the variance to equal the mean; real data are often more spread out, and then the standard errors must be made larger.**"
+      }
+     ],
+     "words": 110,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "info",
+       "title": "Source",
+       "md": "Section 6 of `Regression_Lecture6.ipynb`, its \"Poisson Regression Model\" additional example (number of arrests) and section 6 of the mathematical appendix (see [Econ 430 L31 Binary Choice - Linear Probability and Probit Models](note:econ-430-l31-binary-choice-linear-probability-and-probit-models) for how the notebook maps to lectures). The hospital data are `azpro` (Arizona cardiovascular patients, from the R package COUNT); the arrest data are `crime1` from Wooldridge.",
+       "folded": false
+      }
+     ],
+     "words": 62,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "1-the-poisson-regression-model",
+   "heading": "1. The Poisson regression model",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "1-the-poisson-regression-model-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Counts take the values $0, 1, 2, \\dots$. Unlike ordinal codes, they are real numbers: two visits really is twice one. Examples: trips to a doctor, fishing trips, children, accidents at a junction, drinks per week."
+      },
+      {
+       "t": "prose",
+       "md": "The starting point is the **Poisson distribution**. If $Y$ is Poisson with mean $\\lambda$,"
+      },
+      {
+       "t": "math",
+       "tex": "\\Pr(Y = y) = \\frac{e^{-\\lambda}\\lambda^y}{y!}, \\qquad E(Y) = \\mathrm{Var}(Y) = \\lambda ."
+      },
+      {
+       "t": "prose",
+       "md": "For example, the probability of a zero count is $\\Pr(Y = 0) = e^{-\\lambda}$ (because $\\lambda^0 = 1$ and $0! = 1$)."
+      },
+      {
+       "t": "prose",
+       "md": "**Poisson regression** lets the mean depend on $x$. The mean of a count cannot be negative, so the model uses the exponential, which is always positive ([Poisson Regression](note:poisson-regression)):"
+      },
+      {
+       "t": "math",
+       "tex": "E(y_i \\mid x_i) = \\lambda_i = \\exp(\\beta_1 + \\beta_2x_i) ."
+      },
+      {
+       "t": "prose",
+       "md": "It is estimated by maximum likelihood. Three people with counts 0, 2 and 2 contribute $\\Pr(Y = 0)\\Pr(Y = 2)\\Pr(Y = 2)$; in general the log-likelihood is"
+      },
+      {
+       "t": "math",
+       "tex": "\\ln L(\\beta_1, \\beta_2) = \\sum_{i=1}^N\\big\\{-\\exp(\\beta_1 + \\beta_2x_i) + y_i(\\beta_1 + \\beta_2x_i) - \\ln(y_i!)\\big\\} ."
+      },
+      {
+       "t": "prose",
+       "md": "**Predictions.** The expected count is $\\hat\\lambda_0 = \\exp(\\hat\\beta_1 + \\hat\\beta_2x_0)$, and the probability of any particular count is $\\widehat{\\Pr}(Y = y) = e^{-\\hat\\lambda_0}\\hat\\lambda_0^y/y!$."
+      }
+     ],
+     "words": 115,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$L$, $\\ln L$",
+      "$N$",
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "1-the-poisson-regression-model-2",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "In the arrest data the average number of arrests in 1986 is 0.404. If a young man's arrests follow a Poisson distribution with that mean, what is the probability he was not arrested at all?",
+       "answer": 0.667,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.596,
+         "tol": 0.002,
+         "md": "that is $1 - \\lambda$; the Poisson probability of zero is $e^{-\\lambda}$"
+        },
+        {
+         "answer": 1.498,
+         "tol": 0.002,
+         "md": "that is $e^{+\\lambda}$: the sign in the exponent is negative"
+        }
+       ],
+       "why": "$\\Pr(Y = 0) = e^{-0.404}0.404^0/0! = e^{-0.404} = 0.667$. In the data 72% had no arrests, more zeros than the Poisson predicts: a sign of overdispersion (§3).",
+       "objectives": [
+        1
+       ]
+      }
+     ],
+     "words": 36,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$e$, $\\varepsilon$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-interpreting-the-coefficients",
+   "heading": "2. Interpreting the coefficients",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "2-interpreting-the-coefficients-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Because the mean is $\\exp(\\cdot)$, coefficients work in proportions:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Marginal effect:** $\\partial E(y_i)/\\partial x_i = \\lambda_i\\beta_2$. It depends on $x$, through $\\lambda_i$.\n- **Percentage effect:** one more unit of $x$ changes the expected count by about $100\\beta_2$% (a semi-elasticity; accurate for small $\\beta_2$).\n- **Indicator variable** $D$ with coefficient $\\delta$: switching $D$ from 0 to 1 multiplies the expected count by exactly $e^{\\delta}$, a change of $100(e^{\\delta} - 1)$%. In general $e^{\\beta_k}$ is called the **incidence rate ratio (IRR)**."
+      }
+     ],
+     "words": 61,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$x_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "2-interpreting-the-coefficients-2",
+     "blocks": [
+      {
+       "t": "derive",
+       "title": "Show that an indicator multiplies the expected count by e to its coefficient",
+       "goal": "With $E(y) = \\exp(\\beta_1 + \\beta_2x + \\delta D)$, write $c = \\beta_1 + \\beta_2x$, $A$ for the expected count when $D = 0$ and $B$ when $D = 1$. Find the ratio $R = B/A$ in terms of $\\delta$. This is why $100(e^{\\delta} - 1)$% is the exact percentage effect of the indicator.",
+       "objectives": [
+        2
+       ],
+       "symbols": [
+        "c",
+        "\\delta"
+       ],
+       "inherited": [
+        {
+         "tex": "$\\delta$",
+         "typical": "0.333",
+         "from": "poisson-regression"
+        }
+       ],
+       "unknowns": [
+        "$A$",
+        "$B$",
+        "$R$"
+       ],
+       "dims": [],
+       "data": [],
+       "matrices": [],
+       "define": [],
+       "given": [
+        "A = \\exp(c)",
+        "B = \\exp(c+\\delta)",
+        "R = \\frac{B}{A}"
+       ],
+       "steps": [
+        {
+         "md": "Divide: the common factor $\\exp(c)$ cancels: $R = \\exp(\\delta)$",
+         "tex": "R = \\exp(\\delta)",
+         "hint": "$e^{c + \\delta} = e^{c}e^{\\delta}$."
+        }
+       ],
+       "accept": [],
+       "reject": [
+        {
+         "tex": "R = \\delta",
+         "md": "that is the change in the log of the expected count, not the ratio of counts"
+        },
+        {
+         "tex": "R = 1+\\delta",
+         "md": "that is only a first-order approximation of $\\exp(\\delta)$, poor when $\\delta$ is large"
+        },
+        {
+         "tex": "R = \\exp(c+\\delta)",
+         "md": "that is the expected count with $D = 1$, not its ratio to the count with $D = 0$"
+        }
+       ]
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$D_i$",
+      "$\\delta$",
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "2-interpreting-the-coefficients-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "With several indicators the effects **multiply**: $\\exp(\\beta_1 + \\delta_1 + \\delta_2) = e^{\\beta_1} \\times e^{\\delta_1} \\times e^{\\delta_2}$."
+      },
+      {
+       "t": "prose",
+       "md": "**Hospital stays.** For 3,589 patients who had one of two heart procedures, length of stay in days is modelled on the procedure ($CABG = 1$ for bypass surgery, 0 for angioplasty), the admission type ($URGENT = 1$ for urgent) and sex ($MALE = 1$):"
+      },
+      {
+       "t": "math",
+       "tex": "\\hat\\lambda = \\exp(1.4914 + 0.9574\\,CABG + 0.3331\\,URGENT - 0.1302\\,MALE) ."
+      },
+      {
+       "t": "table",
+       "md": "| | Coefficient | Incidence rate ratio | Effect |\n| --- | --- | --- | --- |\n| Constant | 1.4914 | 4.44 | Reference patient (PTCA, elective, female) stays 4.44 days |\n| CABG | 0.9574 | 2.60 | 160% longer stay |\n| Urgent | 0.3331 | 1.40 | 40% longer |\n| Male | $-0.1302$ | 0.878 | 12% shorter |"
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Hospital length of stay by procedure.png",
+       "alt": "Hospital length of stay by procedure"
+      }
+     ],
+     "words": 85,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$L$, $\\ln L$",
+      "$N$",
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "2-interpreting-the-coefficients-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "What is the expected length of stay for a woman admitted urgently for CABG?",
+       "answer": 16.15,
+       "tol": 0.05,
+       "wrong": [
+        {
+         "answer": 8.44,
+         "tol": 0.05,
+         "md": "that adds the three incidence rate ratios, $4.44 + 2.60 + 1.40$; in a Poisson model the effects multiply"
+        },
+        {
+         "answer": 2.78,
+         "tol": 0.01,
+         "md": "that is the sum of the log-scale coefficients, the *log* of the expected stay; exponentiate it"
+        }
+       ],
+       "why": "$\\exp(1.4914 + 0.9574 + 0.3331) = 4.443 \\times 2.605 \\times 1.395 = 16.15$ days: the multiplicative effects compound.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 14,
+     "symbols": []
+    },
+    {
+     "id": "2-interpreting-the-coefficients-5",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "In the hospital model, male has coefficient $-0.1302$. What is the exact percentage difference in expected stay for men?",
+       "answer": -12.2,
+       "tol": 0.1,
+       "wrong": [
+        {
+         "answer": -13.0,
+         "tol": 0.05,
+         "md": "that is $100\\delta$, the approximation; exactly it is $100(e^{\\delta} - 1)$"
+        },
+        {
+         "answer": 87.8,
+         "tol": 0.1,
+         "md": "that is the incidence rate ratio as a percentage; the change is $87.8 - 100$"
+        }
+       ],
+       "why": "$100(e^{-0.1302} - 1) = -12.2$%. For small coefficients $100\\delta$ is close; for CABG ($\\delta = 0.957$) it would say 96% instead of the correct 160%.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$\\delta$",
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "2-interpreting-the-coefficients-6",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Corrections to the lecture notebook",
+       "md": "- The predicted-probability formula is written $\\exp(\\hat\\lambda)\\hat\\lambda^y/y!$; the Poisson probability uses $\\exp(-\\hat\\lambda)$.\n- The interpretation comments label the incidence rate ratios \"2.6 days\", \"1.4 days\" and \"0.9 days\". Only the intercept's exponential (4.44) is in days; the others are multiplicative factors (2.6 times as long, and so on), as the comments' own second lines say.",
+       "folded": false
+      }
+     ],
+     "words": 63,
+     "symbols": [
+      "$Y$, $y_i$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3-arrests-and-overdispersion",
+   "heading": "3. Arrests and overdispersion",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "3-arrests-and-overdispersion-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For 2,725 young men, the number of arrests in 1986 is modelled on criminal history, employment, income and race. OLS says black men have 0.327 more arrests on average. Poisson gives a coefficient of 0.661, so their expected arrests are $e^{0.661} - 1 = 94$% higher."
+      }
+     ],
+     "words": 44,
+     "symbols": [
+      "$e$, $\\varepsilon$"
+     ]
+    },
+    {
+     "id": "3-arrests-and-overdispersion-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Overdispersion.** The Poisson distribution forces the variance to equal the mean. Arrests have mean 0.404 but variance 0.738, nearly twice as large. When the variance is bigger than the mean, the data are **overdispersed**. The **dispersion factor** $\\phi = \\mathrm{Var}(y)/E(y)$ measures by how much ($\\phi = 1$ for a true Poisson). Consequences:"
+      },
+      {
+       "t": "prose",
+       "md": "- **The coefficients are still fine**, as long as the model for the mean is right ([Poisson Pseudo-Maximum Likelihood](note:poisson-pseudo-maximum-likelihood)).\n- **The usual Poisson standard errors are too small**, because they assume $\\phi = 1$.\n- **The fix (quasi-Poisson):** estimate $\\phi$ and multiply every standard error by $\\sqrt{\\phi}$. For the arrests, $\\hat\\phi = 1.52$, so standard errors grow by $\\sqrt{1.52} = 1.23$; the coefficients do not change."
+      }
+     ],
+     "words": 103,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\phi$"
+     ]
+    },
+    {
+     "id": "3-arrests-and-overdispersion-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "An overdispersed count with the same mean has more mass far from the mean, in both directions (including more zeros), and less near the mean."
+      },
+      {
+       "t": "interactive",
+       "widget": "poisson-counts-and-overdispersion",
+       "state": {
+        "b1": 1.4914,
+        "delta": 0.9574,
+        "D": 0,
+        "phi": 1.52
+       },
+       "lock": [
+        "delta"
+       ],
+       "prompt": "Compare the Poisson with an overdispersed count of the same mean",
+       "predict": {
+        "hide": [
+         "nb_0",
+         "nb_1",
+         "nb_2",
+         "nb_3",
+         "nb_4",
+         "nb_5",
+         "nb_6",
+         "nb_7",
+         "nb_8",
+         "nb_9",
+         "nb_10",
+         "nb_11",
+         "nb_12",
+         "nb_13",
+         "nb_14",
+         "nb_15",
+         "nb_16",
+         "nb_17",
+         "nb_18",
+         "nb_19",
+         "nb_20",
+         "key_nb",
+         "nbz_out"
+        ],
+        "ask": "An elective PTCA patient expects 4.44 days. Keep that mean, but let the variance be 1.52 times the mean instead of equal to it. Compared with the Poisson bars, what does the overdispersed distribution look like?",
+        "options": [
+         "More very short and very long stays, less mass near the mean",
+         "The same bars shifted to the right",
+         "Fewer zeros and a shorter tail",
+         "Identical to the Poisson"
+        ],
+        "answer": 0,
+        "feedback": [
+         null,
+         "The mean is held at 4.44; only the spread changes, so mass moves from the middle to both tails.",
+         "That is underdispersion. A larger variance with the same mean needs more mass far from the mean, zeros included (0.028 against 0.012).",
+         "The Poisson forces variance = mean; a distribution with variance 1.52 times the mean must differ, as the arrest data's excess zeros show."
+        ]
+       },
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 36,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$\\phi$"
+     ]
+    },
+    {
+     "id": "3-arrests-and-overdispersion-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "The quasi-Poisson fit of the arrest model leaves every coefficient unchanged but makes each standard error 23% larger. Why?",
+       "options": [
+        {
+         "md": "The variance of arrests is about 1.5 times the Poisson variance, so the Poisson standard errors understate the uncertainty; quasi-Poisson rescales them while the mean equation, and so the coefficients, stay the same",
+         "correct": true
+        },
+        {
+         "md": "The Poisson coefficients were biased and quasi-Poisson corrects them",
+         "correct": false,
+         "feedback": "Overdispersion does not bias the coefficients when the mean is correctly specified; only the standard errors change."
+        },
+        {
+         "md": "Quasi-Poisson uses a different link function",
+         "correct": false,
+         "feedback": "Both use $\\log E(y) = x'\\beta$."
+        },
+        {
+         "md": "Because counts cannot be negative",
+         "correct": false,
+         "feedback": "Both models respect that; the issue is the variance, not the support."
+        }
+       ],
+       "why": "Poisson assumes $\\mathrm{Var}(y) = E(y)$; here $\\hat\\phi = 1.52$. Ignoring that would overstate significance: the $t$ statistic on $qemp86$, $-1.31$ in Poisson, falls to $-1.06$.",
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 73,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e$, $\\varepsilon$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-to-be-able-to-do",
+   "heading": "What to be able to do",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "what-to-be-able-to-do-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Write the Poisson regression model and its log-likelihood, and compute predicted counts and probabilities.\n2. Derive and use the incidence rate ratio $e^{\\delta}$ and the exact percentage effect $100(e^{\\delta} - 1)$.\n3. Interpret a Poisson regression with several indicators, multiplying the effects.\n4. Recognize overdispersion and explain its consequence for standard errors."
+      }
+     ],
+     "words": 49,
+     "symbols": [
+      "$\\delta$",
+      "$e$, $\\varepsilon$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts-in-this-lecture",
+   "heading": "Concepts in this lecture",
+   "role": "coverage",
+   "steps": [
+    {
+     "id": "concepts-in-this-lecture-1",
+     "blocks": [
+      {
+       "t": "links",
+       "role": "concepts",
+       "items": [
+        "poisson-regression",
+        "maximum-likelihood-estimation",
+        "poisson-pseudo-maximum-likelihood",
+        "indicator-variables"
+       ]
+      }
+     ],
+     "words": 0,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

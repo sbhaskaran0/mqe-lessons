@@ -1,0 +1,142 @@
+{
+ "slug": "ordered-probit-threshold-model",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent propensity",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "y*"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed category $1, \\dots, J$",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "y"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Grades (1 best, 13 worst)",
+   "keys": [
+    "x"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\beta$",
+   "meaning": "Effect of $x$ on the latent index",
+   "kind": "Parameter",
+   "typical": "$-0.3066$",
+   "keys": [
+    "beta"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\mu_j$",
+   "meaning": "Thresholds",
+   "kind": "Parameter",
+   "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+   "keys": [
+    "mu"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "e"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "ordered-probit"
+  },
+  {
+   "tex": "$P_j$",
+   "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "0.426 for no college at grades 9",
+   "keys": [
+    "P"
+   ],
+   "from": "ordered-probit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "ordered-probit-thresholds"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$y_i^{*}$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$\\Phi$, $\\phi$",
+      "$P_j$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The model behind [Ordered Probit Thresholds](note:ordered-probit-thresholds). Place that view, not this note."
+      },
+      {
+       "t": "prose",
+       "md": "- **Model.** [Ordered Probit](note:ordered-probit): $y^{*} = \\beta x + e$, $e \\sim N(0, 1)$; $y = 1$ (no college) if $y^{*} \\le \\mu_1$, 2 (two-year) if $\\mu_1 < y^{*} \\le \\mu_2$, 3 (four-year) otherwise.\n- **Defaults.** The `nels_small` estimates: $\\beta = -0.3066$, $\\mu_1 = -2.9456$, $\\mu_2 = -2.0900$, at median grades 6.64.\n- **Tests.** From the lecture: probabilities 0.426, 0.322, 0.252 at grades 9; marginal effects $+0.081$, $+0.041$, $-0.122$ at 6.64; four-year probability 0.907 at grades 2.5; middle-category effect $-0.045$ at grades 10."
+      }
+     ],
+     "words": 69,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta$",
+      "$\\mu_j$",
+      "$e_i$"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "slug": "tobit-censored-mean-model",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent outcome",
+   "kind": "Latent",
+   "typical": "Desired hours",
+   "keys": [
+    "y*"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\lambda(z)$",
+   "meaning": "Inverse Mills ratio $\\phi(z)/\\Phi(z)$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "tobit-model"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "tobit-conditional-means"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The model behind [Tobit Conditional Means](note:tobit-conditional-means). Place that view, not this note."
+      },
+      {
+       "t": "prose",
+       "md": "- **Model.** [Tobit Model](note:tobit-model): $y^{*} = \\beta_1 + \\beta_2x + e$, $e \\sim N(0, \\sigma^2)$, $y = \\max(0, y^{*})$; $\\lambda(z) = \\phi(z)/\\Phi(z)$.\n- **Defaults.** The lecture's Monte Carlo: $y^{*} = -9 + x + e$ with $\\sigma = 4$, about half the observations at zero.\n- **Tests.** At $x = 9$, $z = 0$: $\\Phi = 0.5$, $E(y \\mid x) = 4\\phi(0) = 1.596$, marginal effect 0.5, split into an intensive margin $0.5(1 - 2/\\pi) = 0.182$ and an extensive margin $1/\\pi = 0.318$."
+      }
+     ],
+     "words": 45,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 {
  "schema": "mqe-lessons/1",
- "generated_at": "2026-11-22T08:32:16Z",
+ "generated_at": "2026-12-06T21:23:42Z",
  "vault": {
-  "notes": 400,
+  "notes": 423,
   "errors": 0,
-  "warnings": 26
+  "warnings": 39
  },
  "courses": [
   {
@@ -87,7 +87,13 @@
     "econ-430-l27-comparing-fixed-and-random-effects",
     "econ-430-l28-pooled-fixed-and-random-effects-in-practice",
     "econ-430-l29-the-hausman-taylor-estimator",
-    "econ-430-l30-sets-of-regression-equations"
+    "econ-430-l30-sets-of-regression-equations",
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+    "econ-430-l32-the-logit-model-for-binary-choice",
+    "econ-430-l33-multinomial-and-conditional-logit",
+    "econ-430-l34-ordered-choice-models",
+    "econ-430-l35-models-for-count-data",
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
    ],
    "practice": [
     "econ-430-simple-linear-regression-practice-questions",
@@ -161,11 +167,14 @@
    "notes": [
     "analysis-of-variance",
     "autoregressive-model",
+    "binary-choice-probability-curves",
+    "binary-choice-probability-model",
     "bootstrapping-ols",
     "box-cox-and-power-transformations",
     "box-cox-ladder-explorer",
     "box-tidwell-transformation",
     "classical-measurement-error",
+    "classification-metrics",
     "clustered-standard-errors",
     "coefficient-of-determination",
     "component-plus-residual-plot",
@@ -189,6 +198,7 @@
     "generalized-least-squares",
     "hausman-test",
     "hausman-taylor-estimator",
+    "heckman-selection-model",
     "heteroskedasticity-tests",
     "heteroskedasticity-consistent-standard-errors",
     "homoskedasticity",
@@ -202,6 +212,7 @@
     "iv-and-ols-sampling-model",
     "kernel-density-bandwidth-explorer",
     "leverage-and-influence-explorer",
+    "linear-probability-model",
     "lowess-smoother",
     "lowess-span-explorer",
     "ramey-2016-macroeconomic-shocks-and-their-propagation",
@@ -209,12 +220,14 @@
     "marginal-effects",
     "market-equilibrium-and-identification",
     "market-equilibrium-identification-model",
+    "maximum-likelihood-estimation",
     "measurement-error-attenuation",
     "measurement-error-attenuation-model",
     "method-of-moments",
     "missing-data-and-imputation",
     "model-selection-criteria",
     "multicollinearity",
+    "multinomial-and-conditional-logit",
     "multiple-regression-model",
     "ols-estimator",
     "ols-in-matrix-form",
@@ -222,10 +235,17 @@
     "ols-sampling-distribution",
     "ols-sampling-model",
     "omitted-variable-bias",
+    "ordered-probit",
+    "ordered-probit-threshold-model",
+    "ordered-probit-thresholds",
     "overidentifying-restrictions-test",
     "panel-data",
+    "poisson-count-model",
+    "poisson-counts-and-overdispersion",
     "poisson-pseudo-maximum-likelihood",
+    "poisson-regression",
     "polynomial-degree-and-cross-validation",
+    "probit-and-logit-models",
     "projection-matrix-and-residual-maker",
     "q-q-plot",
     "q-q-plot-shape-explorer",
@@ -249,6 +269,9 @@
     "strict-exogeneity",
     "structural-shock-identification",
     "synthetic-control",
+    "tobit-censored-mean-model",
+    "tobit-conditional-means",
+    "tobit-model",
     "variable-selection",
     "vector-autoregression",
     "stock-and-watson-2001-vector-autoregressions",
@@ -473,6 +496,13 @@
     "quadratic-forms-and-definiteness",
     "spectral-decomposition",
     "trace-of-a-matrix"
+   ]
+  },
+  {
+   "id": "machine learning",
+   "label": "Machine learning",
+   "notes": [
+    "classification-metrics"
    ]
   },
   {
@@ -721,6 +751,7 @@
     "law-of-total-variance",
     "lognormal-inequality-explorer",
     "lowess-smoother",
+    "maximum-likelihood-estimation",
     "method-of-moments",
     "missing-data-and-imputation",
     "model-selection-criteria",
@@ -840,6 +871,8 @@
   "interactive": [
    "ar-1-impulse-response",
    "ar-1-process-model",
+   "binary-choice-probability-curves",
+   "binary-choice-probability-model",
    "box-cox-ladder-explorer",
    "envelope-theorem-and-job-switching",
    "heterogeneous-workers-minimum-wage-model",
@@ -876,6 +909,10 @@
    "ols-line-fitter",
    "ols-sampling-distribution",
    "ols-sampling-model",
+   "ordered-probit-threshold-model",
+   "ordered-probit-thresholds",
+   "poisson-count-model",
+   "poisson-counts-and-overdispersion",
    "polynomial-degree-and-cross-validation",
    "projection-onto-a-vector",
    "q-q-plot-shape-explorer",
@@ -897,6 +934,8 @@
    "solow-steady-state-explorer",
    "taylor-approximation-of-log-change",
    "three-equation-macro-model",
+   "tobit-censored-mean-model",
+   "tobit-conditional-means",
    "two-period-capital-choice-explorer",
    "two-period-capital-choice-model",
    "two-period-consumer-model",
@@ -914,6 +953,8 @@
   "model": [
    "ar-1-impulse-response",
    "ar-1-process-model",
+   "binary-choice-probability-curves",
+   "binary-choice-probability-model",
    "envelope-theorem-and-job-switching",
    "heterogeneous-workers-minimum-wage-model",
    "immigrant-share-elasticity-explorer",
@@ -941,6 +982,10 @@
    "monopsony-and-minimum-wage-explorer",
    "monopsony-minimum-wage-model",
    "ols-sampling-model",
+   "ordered-probit-threshold-model",
+   "ordered-probit-thresholds",
+   "poisson-count-model",
+   "poisson-counts-and-overdispersion",
    "projection-onto-a-vector",
    "quadratic-advertising-sales-model",
    "quadratic-form-explorer",
@@ -961,6 +1006,8 @@
    "solow-steady-state-explorer",
    "taylor-approximation-of-log-change",
    "three-equation-macro-model",
+   "tobit-censored-mean-model",
+   "tobit-conditional-means",
    "two-period-capital-choice-explorer",
    "two-period-capital-choice-model",
    "two-period-consumer-model",
@@ -2227,6 +2274,93 @@
    "words": 330,
    "created": "2026-10-21T19:59:26Z",
    "updated": "2026-10-21T19:59:26Z"
+  },
+  "binary-choice-probability-curves": {
+   "slug": "binary-choice-probability-curves",
+   "name": "Binary Choice Probability Curves",
+   "title": "Binary Choice Probability Curves",
+   "type": "interactive",
+   "path": "Interactives/Binary Choice Probability Curves.md",
+   "summary": "Drag DTIME along the probit, logit and linear probability fits: the S-curves stay inside [0, 1] while the line escapes, and the probit marginal effect peaks where the index is zero.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "illustrates",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "shows",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 115,
+   "created": "2026-12-06T01:15:28Z",
+   "updated": "2026-12-06T01:15:28Z"
+  },
+  "binary-choice-probability-model": {
+   "slug": "binary-choice-probability-model",
+   "name": "Binary Choice Probability Model",
+   "title": "Binary Choice Probability Model",
+   "type": "interactive",
+   "path": "Interactives/Binary Choice Probability Model.md",
+   "summary": "Probit p = Φ(β1 + β2x), logit p = Λ(γ1 + γ2x) and the linear probability model fitted to the commute data, with marginal effects φ(β1 + β2x)β2, Λ(1 − Λ)γ2 and a constant slope.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "illustrates",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": []
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 76,
+   "created": "2026-12-06T01:13:58Z",
+   "updated": "2026-12-06T01:13:58Z"
   },
   "blanchard-and-perotti-2002-dynamic-effects-of-government-spending-and-taxes": {
    "slug": "blanchard-and-perotti-2002-dynamic-effects-of-government-spending-and-taxes",
@@ -4266,6 +4400,67 @@
    "created": "2026-11-22T07:52:42Z",
    "updated": "2026-11-22T08:10:55Z"
   },
+  "classification-metrics": {
+   "slug": "classification-metrics",
+   "name": "Classification Metrics",
+   "title": "Classification Metrics",
+   "type": "concept",
+   "path": "Concepts/Classification Metrics.md",
+   "summary": "A confusion matrix tabulates predicted against true classes; accuracy, sensitivity TP/(TP + FN), specificity TN/(TN + FP), positive and negative predictive values and AUC summarize how well a binary model classifies.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics",
+    "machine learning"
+   ],
+   "tags": [],
+   "aliases": [
+    "Confusion matrix",
+    "Sensitivity",
+    "Specificity",
+    "Accuracy",
+    "Positive predictive value",
+    "Precision",
+    "Recall",
+    "AUC"
+   ],
+   "requires": [
+    "probit-and-logit-models"
+   ],
+   "lessons": [
+    "econ-430-l32-the-logit-model-for-binary-choice"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "cross-validation"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 288,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
   "clemens-edwards-meer-and-nguyen-2026-synthetic-controls-for-the-california-fast-food-minimum-wage": {
    "slug": "clemens-edwards-meer-and-nguyen-2026-synthetic-controls-for-the-california-fast-food-minimum-wage",
    "name": "Clemens, Edwards, Meer and Nguyen 2026 - Synthetic Controls for the California Fast-Food Minimum Wage",
@@ -5522,7 +5717,8 @@
     "econ-430-l14-when-x-and-e-are-correlated",
     "econ-430-l15-instrumental-variables-estimation",
     "econ-430-l17-simultaneous-equations-and-supply-and-demand",
-    "econ-430-l19-the-failure-of-least-squares-and-identification"
+    "econ-430-l19-the-failure-of-least-squares-and-identification",
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
    ],
    "courses": [
     "Econ 430"
@@ -5592,6 +5788,10 @@
       "note": "econ-430-l19-the-failure-of-least-squares-and-identification"
      },
      {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
       "kind": "related",
       "note": "classical-measurement-error"
      },
@@ -5616,6 +5816,10 @@
       "note": "strict-exogeneity"
      },
      {
+      "kind": "related",
+      "note": "tobit-model"
+     },
+     {
       "kind": "requires",
       "note": "simultaneous-equations-model"
      }
@@ -5625,8 +5829,8 @@
    "interactives": [],
    "checks": 0,
    "words": 510,
-   "created": "2026-11-22T07:52:42Z",
-   "updated": "2026-11-22T07:52:42Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "constrained-optimization-and-lagrange-multipliers": {
    "slug": "constrained-optimization-and-lagrange-multipliers",
@@ -6216,6 +6420,10 @@
      },
      {
       "kind": "related",
+      "note": "classification-metrics"
+     },
+     {
+      "kind": "related",
       "note": "coefficient-of-determination"
      },
      {
@@ -6709,6 +6917,7 @@
     "taylor-series-approximation"
    ],
    "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
     "econ-430-l8-building-multiple-regression-models"
    ],
    "courses": [
@@ -6744,6 +6953,10 @@
     "in": [
      {
       "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "covers",
       "note": "econ-430-l8-building-multiple-regression-models"
      },
      {
@@ -6768,8 +6981,8 @@
    "interactives": [],
    "checks": 0,
    "words": 346,
-   "created": "2026-10-19T18:36:08Z",
-   "updated": "2026-10-19T18:42:38Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "denmark-firm-level-effects-of-offshoring-1995-2006": {
    "slug": "denmark-firm-level-effects-of-offshoring-1995-2006",
@@ -11024,6 +11237,30 @@
      },
      {
       "kind": "part_of",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430-l34-ordered-choice-models"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "part_of",
       "note": "econ-430-l4-cross-validation-and-the-bootstrap"
      },
      {
@@ -11051,9 +11288,9 @@
    "figures": [],
    "interactives": [],
    "checks": 0,
-   "words": 1420,
+   "words": 1655,
    "created": "2026-10-17T19:26:03Z",
-   "updated": "2026-11-22T07:52:37Z"
+   "updated": "2026-12-06T00:43:35Z"
   },
   "econ-430-fall-2025-midterm-answers": {
    "slug": "econ-430-fall-2025-midterm-answers",
@@ -11808,7 +12045,7 @@
    "interactives": [],
    "checks": 4,
    "derives": 1,
-   "words": 1073,
+   "words": 1132,
    "objectives": [
     {
      "n": 1,
@@ -11837,7 +12074,7 @@
     }
    ],
    "created": "2026-11-22T07:51:31Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:16:28Z"
   },
   "econ-430-l16-specification-tests-for-instrumental-variables": {
    "slug": "econ-430-l16-specification-tests-for-instrumental-variables",
@@ -11903,7 +12140,7 @@
     "iv-and-ols-sampling-distributions"
    ],
    "checks": 4,
-   "words": 993,
+   "words": 1285,
    "objectives": [
     {
      "n": 1,
@@ -11927,7 +12164,7 @@
     }
    ],
    "created": "2026-11-22T07:51:31Z",
-   "updated": "2026-11-22T08:10:55Z"
+   "updated": "2026-12-06T20:20:20Z"
   },
   "econ-430-l17-simultaneous-equations-and-supply-and-demand": {
    "slug": "econ-430-l17-simultaneous-equations-and-supply-and-demand",
@@ -11984,7 +12221,7 @@
    "interactives": [],
    "checks": 3,
    "derives": 1,
-   "words": 569,
+   "words": 692,
    "objectives": [
     {
      "n": 1,
@@ -12003,7 +12240,7 @@
     }
    ],
    "created": "2026-11-22T07:51:31Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:20:55Z"
   },
   "econ-430-l18-reduced-form-equations": {
    "slug": "econ-430-l18-reduced-form-equations",
@@ -12058,7 +12295,7 @@
    ],
    "checks": 3,
    "derives": 1,
-   "words": 511,
+   "words": 645,
    "objectives": [
     {
      "n": 1,
@@ -12077,7 +12314,7 @@
     }
    ],
    "created": "2026-11-22T07:51:31Z",
-   "updated": "2026-11-22T08:10:55Z"
+   "updated": "2026-12-06T20:21:27Z"
   },
   "econ-430-l19-the-failure-of-least-squares-and-identification": {
    "slug": "econ-430-l19-the-failure-of-least-squares-and-identification",
@@ -12134,7 +12371,7 @@
    "interactives": [],
    "checks": 3,
    "derives": 1,
-   "words": 568,
+   "words": 796,
    "objectives": [
     {
      "n": 1,
@@ -12153,7 +12390,7 @@
     }
    ],
    "created": "2026-11-22T07:51:32Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:22:38Z"
   },
   "econ-430-l2-bivariate-characterizations": {
    "slug": "econ-430-l2-bivariate-characterizations",
@@ -12295,7 +12532,7 @@
    "figures": [],
    "interactives": [],
    "checks": 3,
-   "words": 738,
+   "words": 982,
    "objectives": [
     {
      "n": 1,
@@ -12314,7 +12551,7 @@
     }
    ],
    "created": "2026-11-22T07:51:32Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:22:38Z"
   },
   "econ-430-l21-truffle-supply-and-demand": {
    "slug": "econ-430-l21-truffle-supply-and-demand",
@@ -12366,7 +12603,7 @@
    "figures": [],
    "interactives": [],
    "checks": 4,
-   "words": 435,
+   "words": 525,
    "objectives": [
     {
      "n": 1,
@@ -12385,7 +12622,7 @@
     }
    ],
    "created": "2026-11-22T07:51:32Z",
-   "updated": "2026-11-22T07:54:38Z"
+   "updated": "2026-12-06T20:23:19Z"
   },
   "econ-430-l22-the-fulton-fish-market": {
    "slug": "econ-430-l22-the-fulton-fish-market",
@@ -12445,7 +12682,7 @@
    "figures": [],
    "interactives": [],
    "checks": 3,
-   "words": 525,
+   "words": 573,
    "objectives": [
     {
      "n": 1,
@@ -12464,7 +12701,7 @@
     }
    ],
    "created": "2026-11-22T07:51:33Z",
-   "updated": "2026-11-22T07:51:33Z"
+   "updated": "2026-12-06T20:23:19Z"
   },
   "econ-430-l23-panel-data-and-microeconomic-panels": {
    "slug": "econ-430-l23-panel-data-and-microeconomic-panels",
@@ -12508,7 +12745,7 @@
    "figures": [],
    "interactives": [],
    "checks": 2,
-   "words": 461,
+   "words": 476,
    "objectives": [
     {
      "n": 1,
@@ -12522,7 +12759,7 @@
     }
    ],
    "created": "2026-11-22T07:51:33Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:24:14Z"
   },
   "econ-430-l24-the-pooled-panel-model": {
    "slug": "econ-430-l24-the-pooled-panel-model",
@@ -12573,7 +12810,7 @@
    ],
    "interactives": [],
    "checks": 3,
-   "words": 674,
+   "words": 829,
    "objectives": [
     {
      "n": 1,
@@ -12592,7 +12829,7 @@
     }
    ],
    "created": "2026-11-22T07:51:33Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:24:14Z"
   },
   "econ-430-l25-the-fixed-effects-model": {
    "slug": "econ-430-l25-the-fixed-effects-model",
@@ -12650,7 +12887,7 @@
    ],
    "interactives": [],
    "checks": 3,
-   "words": 634,
+   "words": 844,
    "objectives": [
     {
      "n": 1,
@@ -12669,7 +12906,7 @@
     }
    ],
    "created": "2026-11-22T07:51:33Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:24:48Z"
   },
   "econ-430-l26-the-random-effects-model": {
    "slug": "econ-430-l26-the-random-effects-model",
@@ -12732,7 +12969,7 @@
    ],
    "checks": 3,
    "derives": 1,
-   "words": 618,
+   "words": 938,
    "objectives": [
     {
      "n": 1,
@@ -12751,7 +12988,7 @@
     }
    ],
    "created": "2026-11-22T07:51:34Z",
-   "updated": "2026-11-22T08:10:55Z"
+   "updated": "2026-12-06T20:25:29Z"
   },
   "econ-430-l27-comparing-fixed-and-random-effects": {
    "slug": "econ-430-l27-comparing-fixed-and-random-effects",
@@ -12804,7 +13041,7 @@
    "interactives": [],
    "checks": 3,
    "derives": 1,
-   "words": 580,
+   "words": 768,
    "objectives": [
     {
      "n": 1,
@@ -12823,7 +13060,7 @@
     }
    ],
    "created": "2026-11-22T07:51:34Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:25:57Z"
   },
   "econ-430-l28-pooled-fixed-and-random-effects-in-practice": {
    "slug": "econ-430-l28-pooled-fixed-and-random-effects-in-practice",
@@ -12892,7 +13129,7 @@
    ],
    "interactives": [],
    "checks": 3,
-   "words": 729,
+   "words": 886,
    "objectives": [
     {
      "n": 1,
@@ -12911,7 +13148,7 @@
     }
    ],
    "created": "2026-11-22T07:51:34Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:26:50Z"
   },
   "econ-430-l29-the-hausman-taylor-estimator": {
    "slug": "econ-430-l29-the-hausman-taylor-estimator",
@@ -12967,7 +13204,7 @@
    "figures": [],
    "interactives": [],
    "checks": 3,
-   "words": 614,
+   "words": 762,
    "objectives": [
     {
      "n": 1,
@@ -12986,7 +13223,7 @@
     }
    ],
    "created": "2026-11-22T07:51:35Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:26:50Z"
   },
   "econ-430-l3-the-method-of-least-squares": {
    "slug": "econ-430-l3-the-method-of-least-squares",
@@ -13182,6 +13419,10 @@
       "note": "seemingly-unrelated-regressions"
      },
      {
+      "kind": "next",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
       "kind": "part_of",
       "note": "econ-430"
      }
@@ -13196,7 +13437,7 @@
    "figures": [],
    "interactives": [],
    "checks": 3,
-   "words": 618,
+   "words": 789,
    "objectives": [
     {
      "n": 1,
@@ -13215,7 +13456,547 @@
     }
    ],
    "created": "2026-11-22T07:51:35Z",
-   "updated": "2026-11-22T07:54:39Z"
+   "updated": "2026-12-06T20:27:21Z"
+  },
+  "econ-430-l31-binary-choice-linear-probability-and-probit-models": {
+   "slug": "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+   "name": "Econ 430 L31 Binary Choice - Linear Probability and Probit Models",
+   "title": "Qualitative and Limited Dependent Variable Models: Introduction and Models with Binary Dependent Variables",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L31 Binary Choice - Linear Probability and Probit Models.md",
+   "summary": "A 0/1 outcome can be fitted by OLS (the linear probability model), but predictions leave [0, 1] and errors are heteroskedastic; probit uses the normal CDF, fitted by maximum likelihood, with marginal effect φ(β1 + β2x)β2.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 31,
+   "source": "Regression_Lecture6.ipynb (sections 1 and 2, and the linear probability and probit additional examples) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "delta-method"
+     },
+     {
+      "kind": "covers",
+      "note": "generalized-least-squares"
+     },
+     {
+      "kind": "covers",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "covers",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "next",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     },
+     {
+      "kind": "shows",
+      "note": "binary-choice-probability-curves"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l30-sets-of-regression-equations"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/Commute choice - linear probability model fit.png",
+    "assets/Attachments/Commute choice - probit fit.png"
+   ],
+   "interactives": [
+    "binary-choice-probability-curves"
+   ],
+   "checks": 4,
+   "derives": 1,
+   "words": 1115,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Derive the mean and variance of a binary variable and the heteroskedastic LPM error variance.",
+     "tested": 1
+    },
+    {
+     "n": 2,
+     "md": "Use an LPM and spot its failures (probabilities outside $[0, 1]$, constant marginal effects).",
+     "tested": 1
+    },
+    {
+     "n": 3,
+     "md": "Write the probit model and its likelihood, and compute predicted probabilities and marginal effects.",
+     "tested": 3
+    },
+    {
+     "n": 4,
+     "md": "Distinguish the marginal effect at a point from the average marginal effect.",
+     "tested": 1
+    }
+   ],
+   "created": "2026-12-06T00:43:14Z",
+   "updated": "2026-12-06T20:28:19Z"
+  },
+  "econ-430-l32-the-logit-model-for-binary-choice": {
+   "slug": "econ-430-l32-the-logit-model-for-binary-choice",
+   "name": "Econ 430 L32 The Logit Model for Binary Choice",
+   "title": "The Logit Model for Binary Choice",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L32 The Logit Model for Binary Choice.md",
+   "summary": "Logit uses the logistic CDF, so log-odds are linear and e^β multiplies the odds; predictions match probit's. Coke-or-Pepsi data illustrate Wald and LR tests, and confusion matrices measure accuracy, sensitivity and specificity.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 32,
+   "source": "Regression_Lecture6.ipynb (section 3 and the logit, classification, inference, prediction and marginal-effect additional examples) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "classification-metrics"
+     },
+     {
+      "kind": "covers",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "covers",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "next",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/Commute choice - logit fit.png",
+    "assets/Attachments/Simulated binary data - linear, logit and probit fits.png",
+    "assets/Attachments/Simulated binary data - partial effects of linear, logit and probit.png",
+    "assets/Attachments/Coke or Pepsi - confusion matrix.png"
+   ],
+   "interactives": [],
+   "checks": 5,
+   "derives": 1,
+   "words": 1339,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Derive the logit odds and log-odds, and interpret a logit coefficient as an odds multiplier.",
+     "tested": 2
+    },
+    {
+     "n": 2,
+     "md": "Compare LPM, probit and logit coefficients with the rules of thumb, and compare their marginal effects and predictions.",
+     "tested": 1
+    },
+    {
+     "n": 3,
+     "md": "Carry out Wald and likelihood ratio tests of restrictions in an ML model.",
+     "tested": 1
+    },
+    {
+     "n": 4,
+     "md": "Explain why average marginal effects agree across the three models while extreme predictions do not.",
+     "tested": 1
+    },
+    {
+     "n": 5,
+     "md": "Build a confusion matrix and compute accuracy, sensitivity and specificity.",
+     "tested": 1
+    }
+   ],
+   "created": "2026-12-06T00:43:14Z",
+   "updated": "2026-12-06T20:29:07Z"
+  },
+  "econ-430-l33-multinomial-and-conditional-logit": {
+   "slug": "econ-430-l33-multinomial-and-conditional-logit",
+   "name": "Econ 430 L33 Multinomial and Conditional Logit",
+   "title": "Multinomial Logit",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L33 Multinomial and Conditional Logit.md",
+   "summary": "With three or more unordered options, multinomial logit uses chooser traits (grades) and conditional logit option attributes (prices); both give p_ij = exp(V_ij)/Σ exp(V_ik) and assume IIA.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 33,
+   "source": "Regression_Lecture6.ipynb (section 4) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "hausman-test"
+     },
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "covers",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "next",
+      "note": "econ-430-l34-ordered-choice-models"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/College choice - multinomial logit probabilities by grades.png"
+   ],
+   "interactives": [],
+   "checks": 4,
+   "derives": 1,
+   "words": 1108,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Write multinomial logit probabilities with a base alternative and compute them from estimates.",
+     "tested": 1
+    },
+    {
+     "n": 2,
+     "md": "Compute and interpret marginal effects, probability differences and probability ratios, and explain why a coefficient's sign is not the sign of its marginal effect.",
+     "tested": 1
+    },
+    {
+     "n": 3,
+     "md": "State and derive the IIA property and explain when it fails.",
+     "tested": 2
+    },
+    {
+     "n": 4,
+     "md": "Distinguish individual-specific from alternative-specific variables, and compute conditional logit probabilities and price effects.",
+     "tested": 1
+    }
+   ],
+   "created": "2026-12-06T00:43:15Z",
+   "updated": "2026-12-06T20:30:09Z"
+  },
+  "econ-430-l34-ordered-choice-models": {
+   "slug": "econ-430-l34-ordered-choice-models",
+   "name": "Econ 430 L34 Ordered Choice Models",
+   "title": "Ordered Choice Models",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L34 Ordered Choice Models.md",
+   "summary": "Ranked outcomes come from a latent index crossing thresholds: Pr(y = j) = Φ(μj − βx) − Φ(μ(j−1) − βx). For college choice β = −0.307: worse grades shift probability from four-year college toward no college.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 34,
+   "source": "Regression_Lecture6.ipynb (section 5) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "covers",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "next",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     },
+     {
+      "kind": "shows",
+      "note": "ordered-probit-thresholds"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/College choice - ordered probit probabilities by grades.png"
+   ],
+   "interactives": [
+    "ordered-probit-thresholds"
+   ],
+   "checks": 3,
+   "derives": 1,
+   "words": 801,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Explain why ordinal outcomes need a latent-variable model, and write the ordered probit probabilities.",
+     "tested": 1
+    },
+    {
+     "n": 2,
+     "md": "Compute category probabilities from estimates, including software's threshold parameterization.",
+     "tested": 1
+    },
+    {
+     "n": 3,
+     "md": "Compute and sign the marginal effects for the lowest, middle and highest categories.",
+     "tested": 3
+    }
+   ],
+   "created": "2026-12-06T00:43:15Z",
+   "updated": "2026-12-06T20:30:44Z"
+  },
+  "econ-430-l35-models-for-count-data": {
+   "slug": "econ-430-l35-models-for-count-data",
+   "name": "Econ 430 L35 Models for Count Data",
+   "title": "Models for Count Data",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L35 Models for Count Data.md",
+   "summary": "Counts are modelled by Poisson regression, E(y|x) = exp(β1 + β2x), fitted by ML. e^β is an incidence rate ratio: CABG patients stay 2.6 times as long as PTCA patients. Overdispersion inflates standard errors.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 35,
+   "source": "Regression_Lecture6.ipynb (section 6 and the Poisson additional example) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "indicator-variables"
+     },
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "poisson-pseudo-maximum-likelihood"
+     },
+     {
+      "kind": "covers",
+      "note": "poisson-regression"
+     },
+     {
+      "kind": "next",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     },
+     {
+      "kind": "shows",
+      "note": "poisson-counts-and-overdispersion"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l34-ordered-choice-models"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/Hospital length of stay by procedure.png"
+   ],
+   "interactives": [
+    "poisson-counts-and-overdispersion"
+   ],
+   "checks": 4,
+   "derives": 1,
+   "words": 887,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Write the Poisson regression model and its log-likelihood, and compute predicted counts and probabilities.",
+     "tested": 1
+    },
+    {
+     "n": 2,
+     "md": "Derive and use the incidence rate ratio $e^{\\delta}$ and the exact percentage effect $100(e^{\\delta} - 1)$.",
+     "tested": 1
+    },
+    {
+     "n": 3,
+     "md": "Interpret a Poisson regression with several indicators, multiplying the effects.",
+     "tested": 2
+    },
+    {
+     "n": 4,
+     "md": "Recognize overdispersion and explain its consequence for standard errors.",
+     "tested": 2
+    }
+   ],
+   "created": "2026-12-06T00:43:15Z",
+   "updated": "2026-12-06T20:31:23Z"
+  },
+  "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection": {
+   "slug": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection",
+   "name": "Econ 430 L36 Limited Dependent Variables - Tobit and Sample Selection",
+   "title": "Limited Dependent Variables",
+   "type": "lecture",
+   "path": "Courses/Econ 430/Lectures/Econ 430 L36 Limited Dependent Variables - Tobit and Sample Selection.md",
+   "summary": "With many zeros, OLS is inconsistent; Tobit fixes it, and β2Φ(z) is the effect on observed y (26.6 hours per schooling year). If y is seen only for a selected sample, Heckit adds the inverse Mills ratio: the return to education falls to 7%.",
+   "tags": [],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [
+    "Econ 430"
+   ],
+   "course": "Econ 430",
+   "lecture": 36,
+   "source": "Regression_Lecture6.ipynb (section 7 and the Tobit, censored and truncated regression and inverse Mills ratio additional examples) and Mathematical_Appendix_Lecture6.ipynb",
+   "edges": {
+    "out": [
+     {
+      "kind": "covers",
+      "note": "consistency-and-probability-limits"
+     },
+     {
+      "kind": "covers",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "covers",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "covers",
+      "note": "omitted-variable-bias"
+     },
+     {
+      "kind": "covers",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "covers",
+      "note": "tobit-model"
+     },
+     {
+      "kind": "part_of",
+      "note": "econ-430"
+     },
+     {
+      "kind": "shows",
+      "note": "tobit-conditional-means"
+     }
+    ],
+    "in": [
+     {
+      "kind": "next",
+      "note": "econ-430-l35-models-for-count-data"
+     }
+    ]
+   },
+   "figures": [
+    "assets/Attachments/Simulated censored data - latent and observed conditional means.png",
+    "assets/Attachments/Simulated censored data - OLS and Tobit fits.png",
+    "assets/Attachments/Inverse Mills ratio.png"
+   ],
+   "interactives": [
+    "tobit-conditional-means"
+   ],
+   "checks": 5,
+   "derives": 1,
+   "words": 1697,
+   "objectives": [
+    {
+     "n": 1,
+     "md": "Explain why OLS on censored data, or on its positive part only, is inconsistent, using $E(y \\mid x)$.",
+     "tested": 1
+    },
+    {
+     "n": 2,
+     "md": "Write the Tobit likelihood and compute the marginal effect on observed $y$ and its McDonald-Moffitt split.",
+     "tested": 3
+    },
+    {
+     "n": 3,
+     "md": "Distinguish censored from truncated data.",
+     "tested": 1
+    },
+    {
+     "n": 4,
+     "md": "Explain sample selection bias, carry out the Heckit two steps, and interpret the inverse Mills ratio and its coefficient.",
+     "tested": 2
+    }
+   ],
+   "created": "2026-12-06T00:43:15Z",
+   "updated": "2026-12-06T20:32:25Z"
   },
   "econ-430-l4-cross-validation-and-the-bootstrap": {
    "slug": "econ-430-l4-cross-validation-and-the-bootstrap",
@@ -15367,6 +16148,10 @@
      },
      {
       "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
       "note": "multiple-regression-model"
      },
      {
@@ -16195,6 +16980,10 @@
      },
      {
       "kind": "related",
+      "note": "poisson-regression"
+     },
+     {
+      "kind": "related",
       "note": "regression-diagnostics"
      },
      {
@@ -16432,7 +17221,8 @@
     "econ-430-l11-heteroskedasticity",
     "econ-430-l12-missing-data-and-the-regression-workflow",
     "econ-430-l26-the-random-effects-model",
-    "econ-430-l30-sets-of-regression-equations"
+    "econ-430-l30-sets-of-regression-equations",
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models"
    ],
    "courses": [
     "Econ 430"
@@ -16482,6 +17272,10 @@
       "note": "econ-430-l30-sets-of-regression-equations"
      },
      {
+      "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
       "kind": "related",
       "note": "heteroskedasticity-consistent-standard-errors"
      },
@@ -16492,6 +17286,10 @@
      {
       "kind": "related",
       "note": "homoskedasticity"
+     },
+     {
+      "kind": "related",
+      "note": "linear-probability-model"
      },
      {
       "kind": "related",
@@ -16511,8 +17309,8 @@
    "interactives": [],
    "checks": 0,
    "words": 400,
-   "created": "2026-11-22T07:52:42Z",
-   "updated": "2026-11-22T07:52:42Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "geometric-series": {
    "slug": "geometric-series",
@@ -16999,7 +17797,8 @@
     "econ-430-l16-specification-tests-for-instrumental-variables",
     "econ-430-l20-two-stage-least-squares-for-simultaneous-equations",
     "econ-430-l27-comparing-fixed-and-random-effects",
-    "econ-430-l28-pooled-fixed-and-random-effects-in-practice"
+    "econ-430-l28-pooled-fixed-and-random-effects-in-practice",
+    "econ-430-l33-multinomial-and-conditional-logit"
    ],
    "courses": [
     "Econ 430"
@@ -17049,6 +17848,10 @@
       "note": "econ-430-l28-pooled-fixed-and-random-effects-in-practice"
      },
      {
+      "kind": "covers",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
       "kind": "related",
       "note": "endogenous-and-exogenous-variables"
      },
@@ -17063,6 +17866,10 @@
      {
       "kind": "related",
       "note": "instrumental-variables-and-2sls"
+     },
+     {
+      "kind": "related",
+      "note": "multinomial-and-conditional-logit"
      },
      {
       "kind": "related",
@@ -17086,8 +17893,80 @@
    "interactives": [],
    "checks": 0,
    "words": 425,
-   "created": "2026-11-22T07:52:42Z",
-   "updated": "2026-11-22T07:52:42Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
+  "heckman-selection-model": {
+   "slug": "heckman-selection-model",
+   "name": "Heckman Selection Model",
+   "title": "Heckman Selection Model",
+   "type": "concept",
+   "path": "Concepts/Heckman Selection Model.md",
+   "summary": "When y is observed only for a selected group whose selection error correlates with y's error, E(y|selected) = β1 + β2x + ρσλ with λ = φ/Φ the inverse Mills ratio. Heckit adds λ̂ from a first-stage probit to the OLS regression.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Heckit",
+    "Heckman two-step",
+    "Sample selection model",
+    "Selection bias",
+    "Inverse Mills ratio",
+    "IMR",
+    "Tobit type II"
+   ],
+   "requires": [
+    "probit-and-logit-models",
+    "omitted-variable-bias"
+   ],
+   "lessons": [
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
+      "note": "tobit-model"
+     },
+     {
+      "kind": "requires",
+      "note": "omitted-variable-bias"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
+      "note": "tobit-model"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 331,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "herfindahl-hirschman-index": {
    "slug": "herfindahl-hirschman-index",
@@ -17382,6 +18261,14 @@
      {
       "kind": "related",
       "note": "hypothesis-tests-on-regression-coefficients"
+     },
+     {
+      "kind": "related",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "related",
+      "note": "poisson-regression"
      },
      {
       "kind": "requires",
@@ -17994,6 +18881,10 @@
      },
      {
       "kind": "requires",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "requires",
       "note": "stationarity-and-unit-roots"
      }
     ]
@@ -18444,6 +19335,7 @@
     "econ-430-l25-the-fixed-effects-model",
     "econ-430-l28-pooled-fixed-and-random-effects-in-practice",
     "econ-430-l30-sets-of-regression-equations",
+    "econ-430-l35-models-for-count-data",
     "econ-430-l6-indicator-variables-and-the-ols-workflow",
     "econ-430-l8-building-multiple-regression-models"
    ],
@@ -18504,6 +19396,10 @@
      },
      {
       "kind": "covers",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "covers",
       "note": "econ-430-l6-indicator-variables-and-the-ols-workflow"
      },
      {
@@ -18553,6 +19449,10 @@
      {
       "kind": "requires",
       "note": "interaction-terms"
+     },
+     {
+      "kind": "requires",
+      "note": "linear-probability-model"
      }
     ]
    },
@@ -18562,8 +19462,8 @@
    "interactives": [],
    "checks": 0,
    "words": 453,
-   "created": "2026-11-22T07:52:42Z",
-   "updated": "2026-11-22T07:52:42Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "inflation-shock-paths": {
    "slug": "inflation-shock-paths",
@@ -21900,6 +22800,90 @@
    "created": "2026-10-28T20:07:03Z",
    "updated": "2026-10-28T20:07:03Z"
   },
+  "linear-probability-model": {
+   "slug": "linear-probability-model",
+   "name": "Linear Probability Model",
+   "title": "Linear Probability Model",
+   "type": "concept",
+   "path": "Concepts/Linear Probability Model.md",
+   "summary": "OLS on a 0/1 outcome: the fitted value estimates Pr(y = 1) and each slope a constant change in probability, but predictions can fall outside [0, 1] and the error variance p(1 − p) is heteroskedastic.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "LPM",
+    "Linear probability model"
+   ],
+   "requires": [
+    "simple-linear-regression-model",
+    "indicator-variables"
+   ],
+   "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+    "econ-430-l32-the-logit-model-for-binary-choice"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "generalized-least-squares"
+     },
+     {
+      "kind": "related",
+      "note": "heteroskedasticity-consistent-standard-errors"
+     },
+     {
+      "kind": "related",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "requires",
+      "note": "indicator-variables"
+     },
+     {
+      "kind": "requires",
+      "note": "simple-linear-regression-model"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "illustrates",
+      "note": "binary-choice-probability-curves"
+     },
+     {
+      "kind": "illustrates",
+      "note": "binary-choice-probability-model"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 353,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
   "liquidity-preference": {
    "slug": "liquidity-preference",
    "name": "Liquidity Preference",
@@ -22946,12 +23930,16 @@
     "turning point",
     "optimal level",
     "diminishing returns",
-    "quadratic term"
+    "quadratic term",
+    "marginal effect at the mean",
+    "MEM"
    ],
    "requires": [
     "multiple-regression-model"
    ],
    "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+    "econ-430-l32-the-logit-model-for-binary-choice",
     "econ-430-l8-building-multiple-regression-models"
    ],
    "courses": [
@@ -22976,11 +23964,27 @@
       "note": "partial-derivatives-and-the-gradient"
      },
      {
+      "kind": "related",
+      "note": "poisson-regression"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     },
+     {
       "kind": "requires",
       "note": "multiple-regression-model"
      }
     ],
     "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
      {
       "kind": "covers",
       "note": "econ-430-l8-building-multiple-regression-models"
@@ -23003,7 +24007,15 @@
      },
      {
       "kind": "related",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "related",
       "note": "multiple-regression-model"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
      }
     ]
    },
@@ -23012,9 +24024,9 @@
    ],
    "interactives": [],
    "checks": 0,
-   "words": 421,
-   "created": "2026-10-19T18:36:08Z",
-   "updated": "2026-10-19T18:36:08Z"
+   "words": 498,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "marginal-rate-of-substitution": {
    "slug": "marginal-rate-of-substitution",
@@ -24405,6 +25417,131 @@
    "created": "2026-10-17T19:26:06Z",
    "updated": "2026-10-17T19:26:06Z"
   },
+  "maximum-likelihood-estimation": {
+   "slug": "maximum-likelihood-estimation",
+   "name": "Maximum Likelihood Estimation",
+   "title": "Maximum Likelihood Estimation",
+   "type": "concept",
+   "path": "Concepts/Maximum Likelihood Estimation.md",
+   "summary": "Choose the parameters that make the observed sample most probable: maximize ln L = Σ ln f(yi; θ). MLE is consistent and asymptotically normal; restrictions are tested by Wald or likelihood ratio LR = 2(ln LU − ln LR) ~ χ²(J).",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics",
+    "statistics"
+   ],
+   "tags": [],
+   "aliases": [
+    "MLE",
+    "Maximum likelihood",
+    "Likelihood function",
+    "Log-likelihood",
+    "Likelihood ratio test",
+    "LR test",
+    "McFadden pseudo R-squared"
+   ],
+   "requires": [
+    "hypothesis-tests-on-regression-coefficients"
+   ],
+   "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+    "econ-430-l32-the-logit-model-for-binary-choice",
+    "econ-430-l33-multinomial-and-conditional-logit",
+    "econ-430-l34-ordered-choice-models",
+    "econ-430-l35-models-for-count-data",
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "f-test-of-joint-hypotheses"
+     },
+     {
+      "kind": "related",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "related",
+      "note": "poisson-pseudo-maximum-likelihood"
+     },
+     {
+      "kind": "related",
+      "note": "poisson-regression"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "related",
+      "note": "tobit-model"
+     },
+     {
+      "kind": "requires",
+      "note": "hypothesis-tests-on-regression-coefficients"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l34-ordered-choice-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "related",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "related",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "related",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "requires",
+      "note": "poisson-regression"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     },
+     {
+      "kind": "requires",
+      "note": "tobit-model"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 324,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
   "measurement-error-attenuation": {
    "slug": "measurement-error-attenuation",
    "name": "Measurement Error Attenuation",
@@ -25714,6 +26851,76 @@
    "created": "2026-10-19T18:36:08Z",
    "updated": "2026-10-19T18:36:08Z"
   },
+  "multinomial-and-conditional-logit": {
+   "slug": "multinomial-and-conditional-logit",
+   "name": "Multinomial and Conditional Logit",
+   "title": "Multinomial and Conditional Logit",
+   "type": "concept",
+   "path": "Concepts/Multinomial and Conditional Logit.md",
+   "summary": "Logit for J unordered alternatives: p_ij = exp(V_ij)/Σ_k exp(V_ik). Multinomial logit uses individual traits with alternative-specific coefficients; conditional logit uses alternative attributes such as price. Both imply IIA.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Multinomial logit",
+    "MNL",
+    "Conditional logit",
+    "Independence of irrelevant alternatives",
+    "IIA",
+    "Red bus blue bus problem"
+   ],
+   "requires": [
+    "probit-and-logit-models"
+   ],
+   "lessons": [
+    "econ-430-l33-multinomial-and-conditional-logit"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "hausman-test"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "related",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 393,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
   "multiple-regression-model": {
    "slug": "multiple-regression-model",
    "name": "Multiple Regression Model",
@@ -26680,7 +27887,8 @@
    ],
    "lessons": [
     "econ-430-l10-modeling-issues-in-multiple-regression",
-    "econ-430-l14-when-x-and-e-are-correlated"
+    "econ-430-l14-when-x-and-e-are-correlated",
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
    ],
    "courses": [
     "Econ 430"
@@ -26730,6 +27938,10 @@
       "note": "econ-430-l14-when-x-and-e-are-correlated"
      },
      {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
       "kind": "related",
       "note": "consistency-and-probability-limits"
      },
@@ -26760,6 +27972,10 @@
      {
       "kind": "related",
       "note": "variable-selection"
+     },
+     {
+      "kind": "requires",
+      "note": "heckman-selection-model"
      }
     ]
    },
@@ -26767,8 +27983,160 @@
    "interactives": [],
    "checks": 0,
    "words": 541,
-   "created": "2026-11-22T07:52:42Z",
-   "updated": "2026-11-22T07:52:42Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
+  },
+  "ordered-probit": {
+   "slug": "ordered-probit",
+   "name": "Ordered Probit",
+   "title": "Ordered Probit",
+   "type": "concept",
+   "path": "Concepts/Ordered Probit.md",
+   "summary": "For ranked outcomes, a latent y* = βx + e with e ~ N(0, 1) and thresholds μ1 < μ2 gives Pr(y = j) = Φ(μj − βx) − Φ(μ(j−1) − βx). A rise in x moves probability from the lowest to the highest category; middle effects are ambiguous.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Ordered logit",
+    "Ordered choice model",
+    "Ordered response model",
+    "Latent variable model",
+    "Index model"
+   ],
+   "requires": [
+    "probit-and-logit-models"
+   ],
+   "lessons": [
+    "econ-430-l34-ordered-choice-models"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l34-ordered-choice-models"
+     },
+     {
+      "kind": "illustrates",
+      "note": "ordered-probit-threshold-model"
+     },
+     {
+      "kind": "illustrates",
+      "note": "ordered-probit-thresholds"
+     },
+     {
+      "kind": "related",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "related",
+      "note": "probit-and-logit-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 281,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T01:14:28Z"
+  },
+  "ordered-probit-threshold-model": {
+   "slug": "ordered-probit-threshold-model",
+   "name": "Ordered Probit Threshold Model",
+   "title": "Ordered Probit Threshold Model",
+   "type": "interactive",
+   "path": "Interactives/Ordered Probit Threshold Model.md",
+   "summary": "Ordered probit for college choice: the latent index βx plus a standard normal error is cut at μ1 and μ2, so Pr(y = 1) = Φ(μ1 − βx), Pr(y = 2) = Φ(μ2 − βx) − Φ(μ1 − βx) and Pr(y = 3) = 1 − Φ(μ2 − βx).",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "ordered-probit"
+     }
+    ],
+    "in": []
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 69,
+   "created": "2026-12-06T01:21:52Z",
+   "updated": "2026-12-06T01:21:52Z"
+  },
+  "ordered-probit-thresholds": {
+   "slug": "ordered-probit-thresholds",
+   "name": "Ordered Probit Thresholds",
+   "title": "Ordered Probit Thresholds",
+   "type": "interactive",
+   "path": "Interactives/Ordered Probit Thresholds.md",
+   "summary": "Move a student's grades and watch the latent normal curve slide past two fixed thresholds: the three shaded areas are the probabilities of no college, a two-year and a four-year college.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [
+    "econ-430-l34-ordered-choice-models"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "ordered-probit"
+     }
+    ],
+    "in": [
+     {
+      "kind": "shows",
+      "note": "econ-430-l34-ordered-choice-models"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 120,
+   "created": "2026-12-06T01:21:52Z",
+   "updated": "2026-12-06T01:21:52Z"
   },
   "overidentifying-restrictions-test": {
    "slug": "overidentifying-restrictions-test",
@@ -27589,6 +28957,85 @@
    "created": "2026-10-08T16:40:34Z",
    "updated": "2026-10-08T16:41:06Z"
   },
+  "poisson-count-model": {
+   "slug": "poisson-count-model",
+   "name": "Poisson Count Model",
+   "title": "Poisson Count Model",
+   "type": "interactive",
+   "path": "Interactives/Poisson Count Model.md",
+   "summary": "Poisson regression with an indicator: E(y) = exp(β1 + δD), so D multiplies the expected count by e^δ; compared with a negative binomial of the same mean whose variance is φ times the mean.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "poisson-regression"
+     }
+    ],
+    "in": []
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 74,
+   "created": "2026-12-06T01:21:52Z",
+   "updated": "2026-12-06T01:21:52Z"
+  },
+  "poisson-counts-and-overdispersion": {
+   "slug": "poisson-counts-and-overdispersion",
+   "name": "Poisson Counts and Overdispersion",
+   "title": "Poisson Counts and Overdispersion",
+   "type": "interactive",
+   "path": "Interactives/Poisson Counts and Overdispersion.md",
+   "summary": "An indicator multiplies the expected count by e^δ at every baseline, and the Poisson bars for one patient sit next to an overdispersed distribution with the same mean but more zeros and a longer tail.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [
+    "econ-430-l35-models-for-count-data"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "poisson-regression"
+     }
+    ],
+    "in": [
+     {
+      "kind": "shows",
+      "note": "econ-430-l35-models-for-count-data"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 140,
+   "created": "2026-12-06T01:21:52Z",
+   "updated": "2026-12-06T01:21:52Z"
+  },
   "poisson-pseudo-maximum-likelihood": {
    "slug": "poisson-pseudo-maximum-likelihood",
    "name": "Poisson Pseudo-Maximum Likelihood",
@@ -27607,7 +29054,6 @@
     "Poisson PML",
     "Poisson QMLE",
     "Poisson quasi-maximum likelihood",
-    "Poisson regression",
     "exponential conditional mean model",
     "fepois"
    ],
@@ -27615,8 +29061,12 @@
     "functional-forms-and-elasticities",
     "heteroskedasticity-consistent-standard-errors"
    ],
-   "lessons": [],
-   "courses": [],
+   "lessons": [
+    "econ-430-l35-models-for-count-data"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
    "edges": {
     "out": [
      {
@@ -27644,14 +29094,105 @@
       "note": "heteroskedasticity-consistent-standard-errors"
      }
     ],
-    "in": []
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "related",
+      "note": "poisson-regression"
+     }
+    ]
    },
    "figures": [],
    "interactives": [],
    "checks": 0,
    "words": 1136,
-   "created": "2026-10-26T23:41:20Z",
-   "updated": "2026-10-26T23:41:20Z"
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:45:47Z"
+  },
+  "poisson-regression": {
+   "slug": "poisson-regression",
+   "name": "Poisson Regression",
+   "title": "Poisson Regression",
+   "type": "concept",
+   "path": "Concepts/Poisson Regression.md",
+   "summary": "For counts y = 0, 1, 2, …, assume y ~ Poisson(λ) with E(y|x) = λ = exp(β1 + β2x), estimated by ML. β2 is a semi-elasticity, e^β2 the incidence rate ratio; the Poisson forces mean = variance, so overdispersion inflates standard errors.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Poisson regression model",
+    "Count data model",
+    "Incidence rate ratio",
+    "IRR",
+    "Overdispersion",
+    "Quasi-Poisson"
+   ],
+   "requires": [
+    "maximum-likelihood-estimation"
+   ],
+   "lessons": [
+    "econ-430-l35-models-for-count-data"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "functional-forms-and-elasticities"
+     },
+     {
+      "kind": "related",
+      "note": "heteroskedasticity-consistent-standard-errors"
+     },
+     {
+      "kind": "related",
+      "note": "poisson-pseudo-maximum-likelihood"
+     },
+     {
+      "kind": "requires",
+      "note": "maximum-likelihood-estimation"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l35-models-for-count-data"
+     },
+     {
+      "kind": "illustrates",
+      "note": "poisson-count-model"
+     },
+     {
+      "kind": "illustrates",
+      "note": "poisson-counts-and-overdispersion"
+     },
+     {
+      "kind": "related",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 316,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T00:43:42Z"
   },
   "polynomial-degree-and-cross-validation": {
    "slug": "polynomial-degree-and-cross-validation",
@@ -27696,6 +29237,139 @@
    "words": 170,
    "created": "2026-10-18T19:51:08Z",
    "updated": "2026-10-18T19:51:08Z"
+  },
+  "probit-and-logit-models": {
+   "slug": "probit-and-logit-models",
+   "name": "Probit and Logit Models",
+   "title": "Probit and Logit Models",
+   "type": "concept",
+   "path": "Concepts/Probit and Logit Models.md",
+   "summary": "Binary-choice models p = F(β1 + β2x) with F the normal CDF (probit) or logistic CDF (logit). Marginal effects f(β1 + β2x)β2 vary with x; logit log-odds are linear, so e^β2 multiplies the odds; β_logit ≈ 1.6β_probit.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Probit",
+    "Probit model",
+    "Logit",
+    "Logit model",
+    "Logistic regression",
+    "Binary choice model",
+    "Log-odds",
+    "Odds ratio"
+   ],
+   "requires": [
+    "linear-probability-model",
+    "maximum-likelihood-estimation"
+   ],
+   "lessons": [
+    "econ-430-l31-binary-choice-linear-probability-and-probit-models",
+    "econ-430-l32-the-logit-model-for-binary-choice",
+    "econ-430-l33-multinomial-and-conditional-logit",
+    "econ-430-l34-ordered-choice-models",
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "classification-metrics"
+     },
+     {
+      "kind": "related",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "related",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "related",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "requires",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "requires",
+      "note": "maximum-likelihood-estimation"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l31-binary-choice-linear-probability-and-probit-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l32-the-logit-model-for-binary-choice"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l33-multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l34-ordered-choice-models"
+     },
+     {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "illustrates",
+      "note": "binary-choice-probability-curves"
+     },
+     {
+      "kind": "illustrates",
+      "note": "binary-choice-probability-model"
+     },
+     {
+      "kind": "related",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "related",
+      "note": "marginal-effects"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "requires",
+      "note": "classification-metrics"
+     },
+     {
+      "kind": "requires",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "requires",
+      "note": "multinomial-and-conditional-logit"
+     },
+     {
+      "kind": "requires",
+      "note": "ordered-probit"
+     },
+     {
+      "kind": "requires",
+      "note": "tobit-model"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 402,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T01:14:28Z"
   },
   "projection-matrix-and-residual-maker": {
    "slug": "projection-matrix-and-residual-maker",
@@ -30737,6 +32411,10 @@
      },
      {
       "kind": "requires",
+      "note": "linear-probability-model"
+     },
+     {
+      "kind": "requires",
       "note": "multiple-regression-model"
      },
      {
@@ -33616,6 +35294,168 @@
    "created": "2026-10-31T17:53:54Z",
    "updated": "2026-10-31T17:53:54Z"
   },
+  "tobit-censored-mean-model": {
+   "slug": "tobit-censored-mean-model",
+   "name": "Tobit Censored Mean Model",
+   "title": "Tobit Censored Mean Model",
+   "type": "interactive",
+   "path": "Interactives/Tobit Censored Mean Model.md",
+   "summary": "Tobit with censoring at zero: E(y|x) = Φ(z)(β1 + β2x) + σφ(z) and E(y|x, y > 0) = β1 + β2x + σλ(z), with z = (β1 + β2x)/σ; the marginal effect on observed y is β2Φ(z).",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [],
+   "courses": [],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "tobit-model"
+     }
+    ],
+    "in": []
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 45,
+   "created": "2026-12-06T01:13:59Z",
+   "updated": "2026-12-06T01:13:59Z"
+  },
+  "tobit-conditional-means": {
+   "slug": "tobit-conditional-means",
+   "name": "Tobit Conditional Means",
+   "title": "Tobit Conditional Means",
+   "type": "interactive",
+   "path": "Interactives/Tobit Conditional Means.md",
+   "summary": "Drag x along a censored-at-zero outcome: the latent line has slope β2, but the mean of observed y bends from 0 up to the line, its slope β2Φ(z), and the mean of the positive values sits above the line.",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [
+    "interactive",
+    "model"
+   ],
+   "aliases": [],
+   "requires": [],
+   "lessons": [
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "illustrates",
+      "note": "tobit-model"
+     }
+    ],
+    "in": [
+     {
+      "kind": "shows",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 114,
+   "created": "2026-12-06T01:15:28Z",
+   "updated": "2026-12-06T01:15:28Z"
+  },
+  "tobit-model": {
+   "slug": "tobit-model",
+   "name": "Tobit Model",
+   "title": "Tobit Model",
+   "type": "concept",
+   "path": "Concepts/Tobit Model.md",
+   "summary": "For a dependent variable censored at zero, y = max(0, y*) with y* = β1 + β2x + e, e ~ N(0, σ²). OLS is inconsistent; Tobit ML combines Pr(y = 0) and the density of y > 0. ∂E(y|x)/∂x = β2Φ((β1 + β2x)/σ).",
+   "domain": "econometrics",
+   "domains": [
+    "econometrics"
+   ],
+   "tags": [],
+   "aliases": [
+    "Tobit",
+    "Censored regression",
+    "Censored data",
+    "Truncated regression",
+    "Truncated data",
+    "McDonald-Moffitt decomposition"
+   ],
+   "requires": [
+    "maximum-likelihood-estimation",
+    "probit-and-logit-models"
+   ],
+   "lessons": [
+    "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+   ],
+   "courses": [
+    "Econ 430"
+   ],
+   "edges": {
+    "out": [
+     {
+      "kind": "related",
+      "note": "consistency-and-probability-limits"
+     },
+     {
+      "kind": "related",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "related",
+      "note": "top-coding"
+     },
+     {
+      "kind": "requires",
+      "note": "maximum-likelihood-estimation"
+     },
+     {
+      "kind": "requires",
+      "note": "probit-and-logit-models"
+     }
+    ],
+    "in": [
+     {
+      "kind": "covers",
+      "note": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection"
+     },
+     {
+      "kind": "illustrates",
+      "note": "tobit-censored-mean-model"
+     },
+     {
+      "kind": "illustrates",
+      "note": "tobit-conditional-means"
+     },
+     {
+      "kind": "related",
+      "note": "heckman-selection-model"
+     },
+     {
+      "kind": "related",
+      "note": "maximum-likelihood-estimation"
+     }
+    ]
+   },
+   "figures": [],
+   "interactives": [],
+   "checks": 0,
+   "words": 364,
+   "created": "2026-12-06T00:43:42Z",
+   "updated": "2026-12-06T01:14:28Z"
+  },
   "top-coding": {
    "slug": "top-coding",
    "name": "Top Coding",
@@ -33681,6 +35521,10 @@
      {
       "kind": "related",
       "note": "ssa-master-earnings-file"
+     },
+     {
+      "kind": "related",
+      "note": "tobit-model"
      },
      {
       "kind": "related",
@@ -37277,6 +39121,507 @@
       "varepsilon"
      ],
      "from": "autoregressive-model"
+    }
+   ]
+  },
+  "binary-choice-probability-curves": {
+   "slug": "binary-choice-probability-curves",
+   "name": "Binary Choice Probability Curves",
+   "type": "panels",
+   "model": "binary-choice-probability-model",
+   "spec": {
+    "type": "panels",
+    "title": "Probability of driving and its marginal effect",
+    "notation": "Probit and Logit Models",
+    "params": {
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Probit intercept",
+      "min": -3,
+      "max": 3,
+      "step": 0.01,
+      "default": -0.0644
+     },
+     "b2": {
+      "tex": "\\beta_2",
+      "label": "Probit slope on DTIME",
+      "min": 0.05,
+      "max": 1.5,
+      "step": 0.01,
+      "default": 0.3
+     },
+     "x0": {
+      "tex": "x",
+      "label": "DTIME: bus time minus car time (10-minute units)",
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "default": 2
+     }
+    },
+    "fixed": {
+     "a1": 0.4848,
+     "a2": 0.0703,
+     "l1": -0.2376,
+     "l2": 0.5311
+    },
+    "vars": {
+     "x": {
+      "tex": "x",
+      "label": "DTIME"
+     }
+    },
+    "derived": {
+     "p0": "normcdf(b1 + b2*x0)",
+     "me0": "b2*exp(-(b1 + b2*x0)^2/2)/sqrt(2*pi)",
+     "lpm0": "a1 + a2*x0",
+     "logit0": "1/(1 + exp(-(l1 + l2*x0)))",
+     "xpeak": "-b1/b2",
+     "mepeak": "b2/sqrt(2*pi)"
+    },
+    "equations": {
+     "lpm": "a1 + a2*x",
+     "probit": "normcdf(b1 + b2*x)",
+     "logit": "1/(1 + exp(-(l1 + l2*x)))",
+     "me_probit": "b2*exp(-(b1 + b2*x)^2/2)/sqrt(2*pi)",
+     "me_logit": "l2*exp(-(l1 + l2*x))/(1 + exp(-(l1 + l2*x)))^2"
+    },
+    "panels": [
+     {
+      "kind": "curve",
+      "id": "probs",
+      "title": "Probability of driving to work",
+      "x": {
+       "var": "x",
+       "tex": "x",
+       "label": "DTIME: bus time minus car time (10-minute units)",
+       "min": -10,
+       "max": 10
+      },
+      "y": {
+       "tex": "p",
+       "label": "Probability of driving",
+       "min": -0.3,
+       "max": 1.3
+      },
+      "curves": [
+       {
+        "id": "lpm_curve",
+        "expr": "lpm",
+        "tex": "\\alpha_1 + \\alpha_2 x",
+        "label": "Linear probability model",
+        "style": "dashed"
+       },
+       {
+        "id": "probit_curve",
+        "expr": "probit",
+        "tex": "\\Phi(\\beta_1 + \\beta_2 x)",
+        "label": "Probit"
+       },
+       {
+        "id": "logit_curve",
+        "expr": "logit",
+        "tex": "\\Lambda(\\gamma_1 + \\gamma_2 x)",
+        "label": "Logit (fitted, fixed)",
+        "style": "dotted"
+       }
+      ],
+      "points": [
+       {
+        "id": "here",
+        "x": "x0",
+        "y": "p0",
+        "tex": "x",
+        "label": "This commuter (drag)",
+        "drag": {
+         "x": "x0"
+        },
+        "guides": true
+       }
+      ],
+      "lines": [
+       {
+        "id": "zero",
+        "y": 0,
+        "label": "Probability 0",
+        "style": "dotted"
+       },
+       {
+        "id": "one",
+        "y": 1,
+        "label": "Probability 1",
+        "style": "dotted"
+       }
+      ]
+     },
+     {
+      "kind": "curve",
+      "id": "effects",
+      "title": "Marginal effect of one more unit of DTIME",
+      "x": {
+       "var": "x",
+       "tex": "x",
+       "label": "DTIME: bus time minus car time (10-minute units)",
+       "min": -10,
+       "max": 10
+      },
+      "y": {
+       "tex": "\\partial p/\\partial x",
+       "label": "Change in the probability of driving",
+       "min": 0,
+       "max": 0.2
+      },
+      "curves": [
+       {
+        "id": "me_probit_curve",
+        "expr": "me_probit",
+        "tex": "\\phi(\\beta_1 + \\beta_2 x)\\beta_2",
+        "label": "Probit marginal effect"
+       },
+       {
+        "id": "me_logit_curve",
+        "expr": "me_logit",
+        "tex": "\\Lambda(1 - \\Lambda)\\gamma_2",
+        "label": "Logit marginal effect (fixed)",
+        "style": "dotted"
+       }
+      ],
+      "points": [
+       {
+        "id": "here_me",
+        "x": "x0",
+        "y": "me0",
+        "tex": "x",
+        "label": "This commuter",
+        "guides": true
+       },
+       {
+        "id": "peak",
+        "x": "xpeak",
+        "y": "mepeak",
+        "tex": "x",
+        "label": "Largest effect: index 0, probability 0.5"
+       }
+      ],
+      "lines": [
+       {
+        "id": "lpm_me",
+        "y": "a2",
+        "tex": "\\alpha_2",
+        "label": "Linear probability model: the same everywhere",
+        "style": "dashed"
+       }
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "p_out",
+      "tex": "p",
+      "label": "Probit probability of driving",
+      "expr": "p0",
+      "format": ".4f"
+     },
+     {
+      "id": "me_out",
+      "label": "Probit marginal effect at this DTIME",
+      "expr": "me0",
+      "format": ".4f"
+     },
+     {
+      "id": "lpm_out",
+      "label": "Linear probability model prediction",
+      "expr": "lpm0",
+      "format": ".4f"
+     },
+     {
+      "id": "peak_out",
+      "label": "DTIME where the probit effect is largest",
+      "expr": "xpeak",
+      "format": ".3f"
+     }
+    ],
+    "tests": [
+     {
+      "params": {
+       "b1": -0.0644,
+       "b2": 0.3,
+       "x0": 2
+      },
+      "expect": {
+       "p_out": 0.703882,
+       "me_out": 0.10369,
+       "lpm_out": 0.6254,
+       "peak_out": 0.214667,
+       "probit_curve@3": 0.79831,
+       "logit_curve@3": 0.79506,
+       "lpm_curve@8": 1.0472,
+       "me_probit_curve@2": 0.10369
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "b1": -0.0644,
+       "b2": 0.3,
+       "x0": 0
+      },
+      "expect": {
+       "p_out": 0.474326,
+       "me_out": 0.119435
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "probit-and-logit-models",
+    "linear-probability-model"
+   ],
+   "notation": [
+    {
+     "tex": "$p$",
+     "meaning": "$\\Pr(y = 1 \\mid x)$",
+     "kind": "Function of $x$",
+     "typical": "—",
+     "keys": [
+      "p"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$x$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "—",
+     "keys": [
+      "x"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Index coefficients",
+     "kind": "Parameter",
+     "typical": "Probit $-0.0644$, 0.3000 (commute)",
+     "keys": [
+      "beta"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\Phi$, $\\phi$",
+     "meaning": "Standard normal CDF and PDF",
+     "kind": "Function",
+     "typical": "$\\phi(0) = 0.399$",
+     "keys": [
+      "Phi",
+      "phi"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\Lambda$, $\\lambda$",
+     "meaning": "Logistic CDF and PDF",
+     "kind": "Function",
+     "typical": "$\\lambda(0) = 0.25$",
+     "keys": [
+      "Lambda",
+      "lambda"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\alpha_1$, $\\alpha_2$",
+     "meaning": "Linear probability model intercept and slope, for comparison",
+     "kind": "Parameter",
+     "typical": "0.4848, 0.0703 (commute)",
+     "keys": [
+      "alpha"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\gamma_k$",
+     "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "gamma"
+     ],
+     "from": "probit-and-logit-models"
+    }
+   ]
+  },
+  "binary-choice-probability-model": {
+   "slug": "binary-choice-probability-model",
+   "name": "Binary Choice Probability Model",
+   "type": "panels",
+   "spec": {
+    "type": "panels",
+    "title": "Linear probability, probit and logit fits to a binary choice",
+    "notation": "Probit and Logit Models",
+    "params": {
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Probit intercept",
+      "min": -3,
+      "max": 3,
+      "step": 0.01,
+      "default": -0.0644
+     },
+     "b2": {
+      "tex": "\\beta_2",
+      "label": "Probit slope on DTIME",
+      "min": 0.05,
+      "max": 1.5,
+      "step": 0.01,
+      "default": 0.3
+     },
+     "x0": {
+      "tex": "x",
+      "label": "DTIME: bus time minus car time (10-minute units)",
+      "min": -10,
+      "max": 10,
+      "step": 0.1,
+      "default": 2
+     },
+     "a1": {
+      "tex": "\\alpha_1",
+      "label": "Linear probability model intercept",
+      "min": -1,
+      "max": 2,
+      "step": 0.0001,
+      "default": 0.4848
+     },
+     "a2": {
+      "tex": "\\alpha_2",
+      "label": "Linear probability model slope",
+      "min": -1,
+      "max": 1,
+      "step": 0.0001,
+      "default": 0.0703
+     },
+     "l1": {
+      "tex": "\\gamma_1",
+      "label": "Logit intercept",
+      "min": -3,
+      "max": 3,
+      "step": 0.0001,
+      "default": -0.2376
+     },
+     "l2": {
+      "tex": "\\gamma_2",
+      "label": "Logit slope",
+      "min": 0,
+      "max": 3,
+      "step": 0.0001,
+      "default": 0.5311
+     }
+    },
+    "vars": {
+     "x": {
+      "tex": "x",
+      "label": "DTIME"
+     }
+    },
+    "derived": {
+     "p0": "normcdf(b1 + b2*x0)",
+     "me0": "b2*exp(-(b1 + b2*x0)^2/2)/sqrt(2*pi)",
+     "lpm0": "a1 + a2*x0",
+     "logit0": "1/(1 + exp(-(l1 + l2*x0)))",
+     "xpeak": "-b1/b2",
+     "mepeak": "b2/sqrt(2*pi)"
+    },
+    "equations": {
+     "lpm": "a1 + a2*x",
+     "probit": "normcdf(b1 + b2*x)",
+     "logit": "1/(1 + exp(-(l1 + l2*x)))",
+     "me_probit": "b2*exp(-(b1 + b2*x)^2/2)/sqrt(2*pi)",
+     "me_logit": "l2*exp(-(l1 + l2*x))/(1 + exp(-(l1 + l2*x)))^2"
+    },
+    "panels": [],
+    "tests": [
+     {
+      "params": {
+       "b1": -0.0644,
+       "b2": 0.3,
+       "x0": 2
+      },
+      "at": {
+       "x": 3
+      },
+      "expect": {
+       "p0": 0.703882,
+       "me0": 0.10369,
+       "lpm0": 0.6254,
+       "logit0": 0.695212,
+       "probit": 0.79831,
+       "logit": 0.79506,
+       "lpm": 0.6957,
+       "me_logit": 0.086537
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "b1": -0.0644,
+       "b2": 0.3,
+       "x0": 8
+      },
+      "expect": {
+       "lpm0": 1.0472,
+       "xpeak": 0.214667,
+       "mepeak": 0.119683
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "probit-and-logit-models",
+    "linear-probability-model"
+   ],
+   "notation": [
+    {
+     "tex": "$x$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "—",
+     "keys": [
+      "x"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Index coefficients",
+     "kind": "Parameter",
+     "typical": "Probit $-0.0644$, 0.3000 (commute)",
+     "keys": [
+      "beta"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\alpha_1$, $\\alpha_2$",
+     "meaning": "Linear probability model intercept and slope, for comparison",
+     "kind": "Parameter",
+     "typical": "0.4848, 0.0703 (commute)",
+     "keys": [
+      "alpha"
+     ],
+     "from": "probit-and-logit-models"
+    },
+    {
+     "tex": "$\\gamma_k$",
+     "meaning": "Logit coefficients when compared with probit $\\beta_k$",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "gamma"
+     ],
+     "from": "probit-and-logit-models"
     }
    ]
   },
@@ -47076,6 +49421,1508 @@
     }
    ]
   },
+  "ordered-probit-threshold-model": {
+   "slug": "ordered-probit-threshold-model",
+   "name": "Ordered Probit Threshold Model",
+   "type": "panels",
+   "spec": {
+    "type": "panels",
+    "title": "Ordered probit thresholds and category probabilities",
+    "notation": "Ordered Probit",
+    "params": {
+     "beta": {
+      "tex": "\\beta",
+      "label": "Effect of grades on the latent index",
+      "min": -1,
+      "max": 0.5,
+      "step": 0.0001,
+      "default": -0.3066
+     },
+     "mu1": {
+      "tex": "\\mu_1",
+      "label": "Lower threshold",
+      "min": -5,
+      "max": 0,
+      "step": 0.0001,
+      "default": -2.9456
+     },
+     "mu2": {
+      "tex": "\\mu_2",
+      "label": "Upper threshold",
+      "min": -4,
+      "max": 1,
+      "step": 0.0001,
+      "default": -2.09
+     },
+     "g": {
+      "tex": "x",
+      "label": "GRADES (1 best, 13 worst)",
+      "min": 1,
+      "max": 13,
+      "step": 0.01,
+      "default": 6.64
+     }
+    },
+    "vars": {
+     "ys": {
+      "tex": "y^{*}",
+      "label": "Latent propensity for more schooling"
+     },
+     "G": {
+      "tex": "x",
+      "label": "GRADES"
+     }
+    },
+    "derived": {
+     "idx": "beta*g",
+     "P1": "normcdf(mu1 - beta*g)",
+     "P2": "normcdf(mu2 - beta*g) - normcdf(mu1 - beta*g)",
+     "P3": "1 - normcdf(mu2 - beta*g)",
+     "me1": "-exp(-(mu1 - beta*g)^2/2)/sqrt(2*pi)*beta",
+     "me2": "(exp(-(mu1 - beta*g)^2/2) - exp(-(mu2 - beta*g)^2/2))/sqrt(2*pi)*beta",
+     "me3": "exp(-(mu2 - beta*g)^2/2)/sqrt(2*pi)*beta"
+    },
+    "equations": {
+     "dens": "exp(-(ys - beta*g)^2/2)/sqrt(2*pi)",
+     "p1c": "normcdf(mu1 - beta*G)",
+     "p2c": "normcdf(mu2 - beta*G) - normcdf(mu1 - beta*G)",
+     "p3c": "1 - normcdf(mu2 - beta*G)"
+    },
+    "panels": [],
+    "tests": [
+     {
+      "params": {
+       "beta": -0.3066,
+       "mu1": -2.9456,
+       "mu2": -2.09,
+       "g": 9
+      },
+      "expect": {
+       "P1": 0.426144,
+       "P2": 0.322236,
+       "P3": 0.25162,
+       "me2": -0.02245
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "beta": -0.3066,
+       "mu1": -2.9456,
+       "mu2": -2.09,
+       "g": 6.64
+      },
+      "at": {
+       "ys": -2,
+       "G": 2.5
+      },
+      "expect": {
+       "P1": 0.18147,
+       "P2": 0.296927,
+       "P3": 0.521603,
+       "me1": 0.080863,
+       "me2": 0.041273,
+       "me3": -0.122136,
+       "dens": 0.398686,
+       "p3c": 0.907165
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "beta": -0.3066,
+       "mu1": -2.9456,
+       "mu2": -2.09,
+       "g": 10
+      },
+      "expect": {
+       "me2": -0.045464
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "ordered-probit"
+   ],
+   "notation": [
+    {
+     "tex": "$y_i^{*}$",
+     "meaning": "Latent propensity",
+     "kind": "Latent",
+     "typical": "—",
+     "keys": [
+      "y*"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$x_i$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "Grades (1 best, 13 worst)",
+     "keys": [
+      "x"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$\\beta$",
+     "meaning": "Effect of $x$ on the latent index",
+     "kind": "Parameter",
+     "typical": "$-0.3066$",
+     "keys": [
+      "beta"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$\\mu_j$",
+     "meaning": "Thresholds",
+     "kind": "Parameter",
+     "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+     "keys": [
+      "mu"
+     ],
+     "from": "ordered-probit"
+    }
+   ]
+  },
+  "ordered-probit-thresholds": {
+   "slug": "ordered-probit-thresholds",
+   "name": "Ordered Probit Thresholds",
+   "type": "panels",
+   "model": "ordered-probit-threshold-model",
+   "spec": {
+    "type": "panels",
+    "title": "Thresholds cut the latent propensity into ranked choices",
+    "notation": "Ordered Probit",
+    "params": {
+     "g": {
+      "tex": "x",
+      "label": "GRADES (1 best, 13 worst)",
+      "min": 1,
+      "max": 13,
+      "step": 0.01,
+      "default": 6.64
+     },
+     "beta": {
+      "tex": "\\beta",
+      "label": "Effect of grades on the latent index",
+      "min": -1,
+      "max": 0.5,
+      "step": 0.0001,
+      "default": -0.3066
+     },
+     "mu1": {
+      "tex": "\\mu_1",
+      "label": "Lower threshold",
+      "min": -5,
+      "max": 0,
+      "step": 0.0001,
+      "default": -2.9456
+     },
+     "mu2": {
+      "tex": "\\mu_2",
+      "label": "Upper threshold",
+      "min": -4,
+      "max": 1,
+      "step": 0.0001,
+      "default": -2.09
+     }
+    },
+    "vars": {
+     "ys": {
+      "tex": "y^{*}",
+      "label": "Latent propensity for more schooling"
+     },
+     "G": {
+      "tex": "x",
+      "label": "GRADES"
+     }
+    },
+    "derived": {
+     "idx": "beta*g",
+     "P1": "normcdf(mu1 - beta*g)",
+     "P2": "normcdf(mu2 - beta*g) - normcdf(mu1 - beta*g)",
+     "P3": "1 - normcdf(mu2 - beta*g)",
+     "me1": "-exp(-(mu1 - beta*g)^2/2)/sqrt(2*pi)*beta",
+     "me2": "(exp(-(mu1 - beta*g)^2/2) - exp(-(mu2 - beta*g)^2/2))/sqrt(2*pi)*beta",
+     "me3": "exp(-(mu2 - beta*g)^2/2)/sqrt(2*pi)*beta"
+    },
+    "equations": {
+     "dens": "exp(-(ys - beta*g)^2/2)/sqrt(2*pi)",
+     "p1c": "normcdf(mu1 - beta*G)",
+     "p2c": "normcdf(mu2 - beta*G) - normcdf(mu1 - beta*G)",
+     "p3c": "1 - normcdf(mu2 - beta*G)"
+    },
+    "panels": [
+     {
+      "kind": "curve",
+      "id": "latent",
+      "title": "Distribution of the latent propensity for this student",
+      "x": {
+       "var": "ys",
+       "tex": "y^{*}",
+       "label": "Latent propensity for more schooling",
+       "min": -7,
+       "max": 2
+      },
+      "y": {
+       "label": "Density",
+       "min": 0,
+       "max": 0.45
+      },
+      "curves": [
+       {
+        "id": "dens_curve",
+        "expr": "dens",
+        "tex": "\\phi(y^{*} - \\beta x)",
+        "label": "Density of the latent propensity"
+       }
+      ],
+      "regions": [
+       {
+        "id": "none_area",
+        "between": [
+         "dens_curve",
+         "axis"
+        ],
+        "from": -7,
+        "to": "mu1",
+        "tex": "P_1",
+        "label": "No college"
+       },
+       {
+        "id": "two_area",
+        "between": [
+         "dens_curve",
+         "axis"
+        ],
+        "from": "mu1",
+        "to": "mu2",
+        "tex": "P_2",
+        "label": "Two-year college"
+       },
+       {
+        "id": "four_area",
+        "between": [
+         "dens_curve",
+         "axis"
+        ],
+        "from": "mu2",
+        "to": 2,
+        "tex": "P_3",
+        "label": "Four-year college"
+       }
+      ],
+      "lines": [
+       {
+        "id": "mu1_line",
+        "x": "mu1",
+        "tex": "\\mu_1",
+        "label": "Lower threshold",
+        "style": "dashed"
+       },
+       {
+        "id": "mu2_line",
+        "x": "mu2",
+        "tex": "\\mu_2",
+        "label": "Upper threshold",
+        "style": "dashed"
+       },
+       {
+        "id": "idx_line",
+        "x": "idx",
+        "tex": "\\beta x",
+        "label": "Latent index: the centre of the curve",
+        "style": "dotted"
+       }
+      ]
+     },
+     {
+      "kind": "curve",
+      "id": "probs",
+      "title": "Category probabilities by grades",
+      "x": {
+       "var": "G",
+       "tex": "x",
+       "label": "GRADES (1 best, 13 worst)",
+       "min": 1,
+       "max": 13
+      },
+      "y": {
+       "label": "Probability",
+       "min": 0,
+       "max": 1
+      },
+      "curves": [
+       {
+        "id": "p1_curve",
+        "expr": "p1c",
+        "tex": "P_1",
+        "label": "No college"
+       },
+       {
+        "id": "p2_curve",
+        "expr": "p2c",
+        "tex": "P_2",
+        "label": "Two-year college"
+       },
+       {
+        "id": "p3_curve",
+        "expr": "p3c",
+        "tex": "P_3",
+        "label": "Four-year college"
+       }
+      ],
+      "points": [
+       {
+        "id": "here1",
+        "x": "g",
+        "y": "P1",
+        "tex": "x",
+        "label": "This student (drag)",
+        "drag": {
+         "x": "g"
+        }
+       },
+       {
+        "id": "here2",
+        "x": "g",
+        "y": "P2",
+        "tex": "x",
+        "label": "This student, two-year"
+       },
+       {
+        "id": "here3",
+        "x": "g",
+        "y": "P3",
+        "tex": "x",
+        "label": "This student, four-year"
+       }
+      ],
+      "lines": [
+       {
+        "id": "g_line",
+        "x": "g",
+        "tex": "x",
+        "label": "This student's grades",
+        "style": "dotted"
+       }
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "p1_out",
+      "tex": "P_1",
+      "label": "Probability of no college",
+      "expr": "P1",
+      "format": ".3f"
+     },
+     {
+      "id": "p2_out",
+      "tex": "P_2",
+      "label": "Probability of a two-year college",
+      "expr": "P2",
+      "format": ".3f"
+     },
+     {
+      "id": "p3_out",
+      "tex": "P_3",
+      "label": "Probability of a four-year college",
+      "expr": "P3",
+      "format": ".3f"
+     },
+     {
+      "id": "me2_out",
+      "label": "Change in the two-year probability per point of worse grades",
+      "expr": "me2",
+      "format": ".3f"
+     }
+    ],
+    "tests": [
+     {
+      "params": {
+       "g": 9,
+       "beta": -0.3066,
+       "mu1": -2.9456,
+       "mu2": -2.09
+      },
+      "expect": {
+       "p1_out": 0.426144,
+       "p2_out": 0.322236,
+       "p3_out": 0.25162,
+       "me2_out": -0.02245,
+       "p3_curve@2.5": 0.907165,
+       "dens_curve@-2.7594": 0.398942
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "g": 6.64,
+       "beta": -0.3066,
+       "mu1": -2.9456,
+       "mu2": -2.09
+      },
+      "expect": {
+       "p1_out": 0.18147,
+       "me2_out": 0.041273
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "ordered-probit"
+   ],
+   "notation": [
+    {
+     "tex": "$y_i^{*}$",
+     "meaning": "Latent propensity",
+     "kind": "Latent",
+     "typical": "—",
+     "keys": [
+      "y*"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$x_i$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "Grades (1 best, 13 worst)",
+     "keys": [
+      "x"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$\\beta$",
+     "meaning": "Effect of $x$ on the latent index",
+     "kind": "Parameter",
+     "typical": "$-0.3066$",
+     "keys": [
+      "beta"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$\\mu_j$",
+     "meaning": "Thresholds",
+     "kind": "Parameter",
+     "typical": "$\\mu_1 = -2.946$, $\\mu_2 = -2.090$",
+     "keys": [
+      "mu"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$\\Phi$, $\\phi$",
+     "meaning": "Standard normal CDF and PDF",
+     "kind": "Function",
+     "typical": "—",
+     "keys": [
+      "Phi",
+      "phi"
+     ],
+     "from": "ordered-probit"
+    },
+    {
+     "tex": "$P_j$",
+     "meaning": "Probability of category $j$, $\\Pr(y = j \\mid x)$",
+     "kind": "Function of $x$",
+     "typical": "0.426 for no college at grades 9",
+     "keys": [
+      "P"
+     ],
+     "from": "ordered-probit"
+    }
+   ]
+  },
+  "poisson-count-model": {
+   "slug": "poisson-count-model",
+   "name": "Poisson Count Model",
+   "type": "panels",
+   "spec": {
+    "type": "panels",
+    "title": "Poisson counts with an indicator, and overdispersion",
+    "notation": "Poisson Regression",
+    "params": {
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Log of the expected count when D = 0",
+      "min": -1,
+      "max": 3,
+      "step": 0.0001,
+      "default": 1.4914
+     },
+     "delta": {
+      "tex": "\\delta",
+      "label": "Coefficient on the indicator D",
+      "min": -1,
+      "max": 1.5,
+      "step": 0.0001,
+      "default": 0.9574
+     },
+     "D": {
+      "tex": "D",
+      "label": "Indicator: 1 = CABG, 0 = PTCA",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 0
+     },
+     "phi": {
+      "tex": "\\phi",
+      "label": "Variance as a multiple of the mean (overdispersed comparison)",
+      "min": 1.1,
+      "max": 4,
+      "step": 0.01,
+      "default": 1.52
+     }
+    },
+    "vars": {
+     "c": {
+      "tex": "\\beta_1",
+      "label": "Log of the expected count when D = 0"
+     }
+    },
+    "derived": {
+     "lam0": "exp(b1)",
+     "lam1": "exp(b1 + delta)",
+     "lam": "exp(b1 + delta*D)",
+     "irr": "exp(delta)",
+     "pct": "100*(exp(delta) - 1)",
+     "approx": "100*delta",
+     "pz": "exp(-exp(b1 + delta*D))",
+     "r": "exp(b1 + delta*D)/(phi - 1)",
+     "q": "1/phi",
+     "nbz": "(1/phi)^(exp(b1 + delta*D)/(phi - 1))"
+    },
+    "equations": {
+     "lam0c": "exp(c)",
+     "lam1c": "exp(c + delta)"
+    },
+    "panels": [],
+    "tests": [
+     {
+      "params": {
+       "b1": 1.4914,
+       "delta": 0.9574,
+       "D": 0,
+       "phi": 1.52
+      },
+      "at": {
+       "c": 1
+      },
+      "expect": {
+       "lam0": 4.443312,
+       "lam1": 11.574449,
+       "lam": 4.443312,
+       "irr": 2.604906,
+       "pct": 160.491488,
+       "approx": 95.74,
+       "pz": 0.011757,
+       "nbz": 0.027937,
+       "lam0c": 2.718282,
+       "lam1c": 7.080899
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "b1": 1.4914,
+       "delta": 0.9574,
+       "D": 1,
+       "phi": 1.52
+      },
+      "expect": {
+       "lam": 11.574449,
+       "pz": 9.4e-06
+      },
+      "tol": 1e-07
+     }
+    ]
+   },
+   "illustrates": [
+    "poisson-regression"
+   ],
+   "notation": [
+    {
+     "tex": "$D_i$",
+     "meaning": "Indicator variable",
+     "kind": "Data",
+     "typical": "Urgent admission",
+     "keys": [
+      "D"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Coefficients on the log scale",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "beta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\beta$, $\\beta_k$",
+     "meaning": "Coefficient vector and the $k$-th coefficient",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "beta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\delta$",
+     "meaning": "Coefficient on an indicator",
+     "kind": "Parameter",
+     "typical": "0.333",
+     "keys": [
+      "delta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\phi$",
+     "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+     "kind": "Parameter",
+     "typical": "1.52",
+     "keys": [
+      "phi"
+     ],
+     "from": "poisson-regression"
+    }
+   ]
+  },
+  "poisson-counts-and-overdispersion": {
+   "slug": "poisson-counts-and-overdispersion",
+   "name": "Poisson Counts and Overdispersion",
+   "type": "panels",
+   "model": "poisson-count-model",
+   "spec": {
+    "type": "panels",
+    "title": "Expected counts, incidence rate ratios and overdispersion",
+    "notation": "Poisson Regression",
+    "params": {
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Log of the expected count when D = 0",
+      "min": -1,
+      "max": 3,
+      "step": 0.0001,
+      "default": 1.4914
+     },
+     "delta": {
+      "tex": "\\delta",
+      "label": "Coefficient on the indicator D",
+      "min": -1,
+      "max": 1.5,
+      "step": 0.0001,
+      "default": 0.9574
+     },
+     "D": {
+      "tex": "D",
+      "label": "Indicator: 1 = CABG, 0 = PTCA",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 0
+     },
+     "phi": {
+      "tex": "\\phi",
+      "label": "Variance as a multiple of the mean (overdispersed comparison)",
+      "min": 1.1,
+      "max": 4,
+      "step": 0.01,
+      "default": 1.52
+     }
+    },
+    "vars": {
+     "c": {
+      "tex": "\\beta_1",
+      "label": "Log of the expected count when D = 0"
+     }
+    },
+    "derived": {
+     "lam0": "exp(b1)",
+     "lam1": "exp(b1 + delta)",
+     "lam": "exp(b1 + delta*D)",
+     "irr": "exp(delta)",
+     "pct": "100*(exp(delta) - 1)",
+     "approx": "100*delta",
+     "pz": "exp(-exp(b1 + delta*D))",
+     "r": "exp(b1 + delta*D)/(phi - 1)",
+     "q": "1/phi",
+     "nbz": "(1/phi)^(exp(b1 + delta*D)/(phi - 1))"
+    },
+    "equations": {
+     "lam0c": "exp(c)",
+     "lam1c": "exp(c + delta)"
+    },
+    "panels": [
+     {
+      "kind": "curve",
+      "id": "means",
+      "title": "Expected count with and without the indicator",
+      "x": {
+       "var": "c",
+       "tex": "\\beta_1",
+       "label": "Log of the expected count when D = 0",
+       "min": -1,
+       "max": 3
+      },
+      "y": {
+       "tex": "\\lambda",
+       "label": "Expected count (days)",
+       "min": 0,
+       "max": 40
+      },
+      "curves": [
+       {
+        "id": "lam0_curve",
+        "expr": "lam0c",
+        "tex": "\\exp(\\beta_1)",
+        "label": "D = 0 (PTCA)"
+       },
+       {
+        "id": "lam1_curve",
+        "expr": "lam1c",
+        "tex": "\\exp(\\beta_1 + \\delta)",
+        "label": "D = 1 (CABG): e^δ times as large"
+       }
+      ],
+      "regions": [
+       {
+        "id": "gap",
+        "between": [
+         "lam1_curve",
+         "lam0_curve"
+        ],
+        "tex": "\\delta",
+        "label": "The gap grows with the baseline; the ratio does not"
+       }
+      ],
+      "points": [
+       {
+        "id": "here0",
+        "x": "b1",
+        "y": "lam0",
+        "tex": "\\lambda",
+        "label": "This patient, D = 0 (drag)",
+        "drag": {
+         "x": "b1"
+        },
+        "guides": true
+       },
+       {
+        "id": "here1",
+        "x": "b1",
+        "y": "lam1",
+        "tex": "\\lambda",
+        "label": "This patient, D = 1",
+        "guides": true
+       }
+      ]
+     },
+     {
+      "kind": "vector",
+      "id": "bars",
+      "title": "Distribution of the count for this patient",
+      "x": {
+       "tex": "y",
+       "label": "Count (days)",
+       "min": -0.5,
+       "max": 20.5
+      },
+      "y": {
+       "label": "Probability",
+       "min": 0,
+       "max": 0.45
+      },
+      "points": [
+       {
+        "id": "key_pois",
+        "x": 14,
+        "y": 0.42,
+        "label": "Poisson: variance = mean",
+        "color": "chart-1"
+       },
+       {
+        "id": "key_nb",
+        "x": 14,
+        "y": 0.37,
+        "label": "Same mean, variance φ × mean",
+        "color": "chart-2"
+       }
+      ],
+      "lines": [
+       {
+        "id": "pois_0",
+        "from": [
+         -0.18,
+         0
+        ],
+        "to": [
+         -0.18,
+         "exp(-lam)*lam^0/1"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_1",
+        "from": [
+         0.82,
+         0
+        ],
+        "to": [
+         0.82,
+         "exp(-lam)*lam^1/1"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_2",
+        "from": [
+         1.82,
+         0
+        ],
+        "to": [
+         1.82,
+         "exp(-lam)*lam^2/2"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_3",
+        "from": [
+         2.82,
+         0
+        ],
+        "to": [
+         2.82,
+         "exp(-lam)*lam^3/6"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_4",
+        "from": [
+         3.82,
+         0
+        ],
+        "to": [
+         3.82,
+         "exp(-lam)*lam^4/24"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_5",
+        "from": [
+         4.82,
+         0
+        ],
+        "to": [
+         4.82,
+         "exp(-lam)*lam^5/120"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_6",
+        "from": [
+         5.82,
+         0
+        ],
+        "to": [
+         5.82,
+         "exp(-lam)*lam^6/720"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_7",
+        "from": [
+         6.82,
+         0
+        ],
+        "to": [
+         6.82,
+         "exp(-lam)*lam^7/5040"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_8",
+        "from": [
+         7.82,
+         0
+        ],
+        "to": [
+         7.82,
+         "exp(-lam)*lam^8/40320"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_9",
+        "from": [
+         8.82,
+         0
+        ],
+        "to": [
+         8.82,
+         "exp(-lam)*lam^9/362880"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_10",
+        "from": [
+         9.82,
+         0
+        ],
+        "to": [
+         9.82,
+         "exp(-lam)*lam^10/3628800"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_11",
+        "from": [
+         10.82,
+         0
+        ],
+        "to": [
+         10.82,
+         "exp(-lam)*lam^11/39916800"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_12",
+        "from": [
+         11.82,
+         0
+        ],
+        "to": [
+         11.82,
+         "exp(-lam)*lam^12/479001600"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_13",
+        "from": [
+         12.82,
+         0
+        ],
+        "to": [
+         12.82,
+         "exp(-lam)*lam^13/6227020800"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_14",
+        "from": [
+         13.82,
+         0
+        ],
+        "to": [
+         13.82,
+         "exp(-lam)*lam^14/87178291200"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_15",
+        "from": [
+         14.82,
+         0
+        ],
+        "to": [
+         14.82,
+         "exp(-lam)*lam^15/1307674368000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_16",
+        "from": [
+         15.82,
+         0
+        ],
+        "to": [
+         15.82,
+         "exp(-lam)*lam^16/20922789888000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_17",
+        "from": [
+         16.82,
+         0
+        ],
+        "to": [
+         16.82,
+         "exp(-lam)*lam^17/355687428096000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_18",
+        "from": [
+         17.82,
+         0
+        ],
+        "to": [
+         17.82,
+         "exp(-lam)*lam^18/6402373705728000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_19",
+        "from": [
+         18.82,
+         0
+        ],
+        "to": [
+         18.82,
+         "exp(-lam)*lam^19/121645100408832000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "pois_20",
+        "from": [
+         19.82,
+         0
+        ],
+        "to": [
+         19.82,
+         "exp(-lam)*lam^20/2432902008176640000"
+        ],
+        "color": "chart-1"
+       },
+       {
+        "id": "nb_0",
+        "from": [
+         0.18,
+         0
+        ],
+        "to": [
+         0.18,
+         "1/1*q^r*(1 - q)^0"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_1",
+        "from": [
+         1.18,
+         0
+        ],
+        "to": [
+         1.18,
+         "r/1*q^r*(1 - q)^1"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_2",
+        "from": [
+         2.18,
+         0
+        ],
+        "to": [
+         2.18,
+         "r*(r + 1)/2*q^r*(1 - q)^2"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_3",
+        "from": [
+         3.18,
+         0
+        ],
+        "to": [
+         3.18,
+         "r*(r + 1)*(r + 2)/6*q^r*(1 - q)^3"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_4",
+        "from": [
+         4.18,
+         0
+        ],
+        "to": [
+         4.18,
+         "r*(r + 1)*(r + 2)*(r + 3)/24*q^r*(1 - q)^4"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_5",
+        "from": [
+         5.18,
+         0
+        ],
+        "to": [
+         5.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)/120*q^r*(1 - q)^5"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_6",
+        "from": [
+         6.18,
+         0
+        ],
+        "to": [
+         6.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)/720*q^r*(1 - q)^6"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_7",
+        "from": [
+         7.18,
+         0
+        ],
+        "to": [
+         7.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)/5040*q^r*(1 - q)^7"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_8",
+        "from": [
+         8.18,
+         0
+        ],
+        "to": [
+         8.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)/40320*q^r*(1 - q)^8"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_9",
+        "from": [
+         9.18,
+         0
+        ],
+        "to": [
+         9.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)/362880*q^r*(1 - q)^9"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_10",
+        "from": [
+         10.18,
+         0
+        ],
+        "to": [
+         10.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)/3628800*q^r*(1 - q)^10"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_11",
+        "from": [
+         11.18,
+         0
+        ],
+        "to": [
+         11.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)/39916800*q^r*(1 - q)^11"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_12",
+        "from": [
+         12.18,
+         0
+        ],
+        "to": [
+         12.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)/479001600*q^r*(1 - q)^12"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_13",
+        "from": [
+         13.18,
+         0
+        ],
+        "to": [
+         13.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)/6227020800*q^r*(1 - q)^13"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_14",
+        "from": [
+         14.18,
+         0
+        ],
+        "to": [
+         14.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)/87178291200*q^r*(1 - q)^14"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_15",
+        "from": [
+         15.18,
+         0
+        ],
+        "to": [
+         15.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)/1307674368000*q^r*(1 - q)^15"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_16",
+        "from": [
+         16.18,
+         0
+        ],
+        "to": [
+         16.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)*(r + 15)/20922789888000*q^r*(1 - q)^16"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_17",
+        "from": [
+         17.18,
+         0
+        ],
+        "to": [
+         17.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)*(r + 15)*(r + 16)/355687428096000*q^r*(1 - q)^17"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_18",
+        "from": [
+         18.18,
+         0
+        ],
+        "to": [
+         18.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)*(r + 15)*(r + 16)*(r + 17)/6402373705728000*q^r*(1 - q)^18"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_19",
+        "from": [
+         19.18,
+         0
+        ],
+        "to": [
+         19.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)*(r + 15)*(r + 16)*(r + 17)*(r + 18)/121645100408832000*q^r*(1 - q)^19"
+        ],
+        "color": "chart-2"
+       },
+       {
+        "id": "nb_20",
+        "from": [
+         20.18,
+         0
+        ],
+        "to": [
+         20.18,
+         "r*(r + 1)*(r + 2)*(r + 3)*(r + 4)*(r + 5)*(r + 6)*(r + 7)*(r + 8)*(r + 9)*(r + 10)*(r + 11)*(r + 12)*(r + 13)*(r + 14)*(r + 15)*(r + 16)*(r + 17)*(r + 18)*(r + 19)/2432902008176640000*q^r*(1 - q)^20"
+        ],
+        "color": "chart-2"
+       }
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "lam_out",
+      "tex": "\\lambda",
+      "label": "Expected count for this patient",
+      "expr": "lam",
+      "format": ".2f"
+     },
+     {
+      "id": "irr_out",
+      "label": "Incidence rate ratio e^δ",
+      "expr": "irr",
+      "format": ".3f"
+     },
+     {
+      "id": "pct_out",
+      "label": "Exact % change from D, 100(e^δ − 1)",
+      "expr": "pct",
+      "format": ".1f"
+     },
+     {
+      "id": "approx_out",
+      "label": "Approximation 100δ",
+      "expr": "approx",
+      "format": ".1f"
+     },
+     {
+      "id": "pz_out",
+      "label": "Poisson probability of a zero count",
+      "expr": "pz",
+      "format": ".4f"
+     },
+     {
+      "id": "nbz_out",
+      "label": "Overdispersed probability of a zero count",
+      "expr": "nbz",
+      "format": ".4f"
+     }
+    ],
+    "tests": [
+     {
+      "params": {
+       "b1": 1.4914,
+       "delta": 0.9574,
+       "D": 0,
+       "phi": 1.52
+      },
+      "expect": {
+       "lam_out": 4.443312,
+       "irr_out": 2.604906,
+       "pct_out": 160.491488,
+       "approx_out": 95.74,
+       "pz_out": 0.011757,
+       "nbz_out": 0.027937,
+       "lam0_curve@1": 2.718282,
+       "lam1_curve@1": 7.080899
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "b1": 1.4914,
+       "delta": -0.1302,
+       "D": 1,
+       "phi": 1.52
+      },
+      "expect": {
+       "pct_out": -12.208,
+       "lam_out": 3.900872
+      },
+      "tol": 0.0001
+     }
+    ]
+   },
+   "illustrates": [
+    "poisson-regression"
+   ],
+   "notation": [
+    {
+     "tex": "$Y$, $y_i$",
+     "meaning": "Count",
+     "kind": "Data",
+     "typical": "Arrests, days",
+     "keys": [
+      "Y",
+      "y"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\lambda$, $\\lambda_i$",
+     "meaning": "Mean count (= variance under Poisson)",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "lambda"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$D_i$",
+     "meaning": "Indicator variable",
+     "kind": "Data",
+     "typical": "Urgent admission",
+     "keys": [
+      "D"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Coefficients on the log scale",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "beta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\beta$, $\\beta_k$",
+     "meaning": "Coefficient vector and the $k$-th coefficient",
+     "kind": "Parameter",
+     "typical": "—",
+     "keys": [
+      "beta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\delta$",
+     "meaning": "Coefficient on an indicator",
+     "kind": "Parameter",
+     "typical": "0.333",
+     "keys": [
+      "delta"
+     ],
+     "from": "poisson-regression"
+    },
+    {
+     "tex": "$\\phi$",
+     "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+     "kind": "Parameter",
+     "typical": "1.52",
+     "keys": [
+      "phi"
+     ],
+     "from": "poisson-regression"
+    }
+   ]
+  },
   "polynomial-degree-and-cross-validation": {
    "slug": "polynomial-degree-and-cross-validation",
    "name": "Polynomial Degree and Cross-Validation",
@@ -53612,6 +57459,436 @@
       "r"
      ],
      "from": "is-curve"
+    }
+   ]
+  },
+  "tobit-censored-mean-model": {
+   "slug": "tobit-censored-mean-model",
+   "name": "Tobit Censored Mean Model",
+   "type": "panels",
+   "spec": {
+    "type": "panels",
+    "title": "Conditional means of a variable censored at zero",
+    "notation": "Tobit Model",
+    "params": {
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Latent intercept",
+      "min": -20,
+      "max": 5,
+      "step": 0.1,
+      "default": -9
+     },
+     "b2": {
+      "tex": "\\beta_2",
+      "label": "Latent slope",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+     },
+     "sigma": {
+      "tex": "\\sigma",
+      "label": "Standard deviation of the latent error",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "default": 4
+     },
+     "x0": {
+      "tex": "x",
+      "label": "Value of x",
+      "min": 0,
+      "max": 20,
+      "step": 0.1,
+      "default": 9
+     }
+    },
+    "vars": {
+     "x": {
+      "tex": "x",
+      "label": "x"
+     }
+    },
+    "derived": {
+     "z0": "(b1 + b2*x0)/sigma",
+     "F0": "normcdf((b1 + b2*x0)/sigma)",
+     "f0": "exp(-((b1 + b2*x0)/sigma)^2/2)/sqrt(2*pi)",
+     "lam0": "f0/F0",
+     "ey0": "F0*(b1 + b2*x0) + sigma*f0",
+     "eypos0": "b1 + b2*x0 + sigma*lam0",
+     "me0": "b2*F0",
+     "int0": "F0*b2*(1 - lam0*(z0 + lam0))",
+     "ext0": "(z0 + lam0)*f0*b2"
+    },
+    "equations": {
+     "latent": "b1 + b2*x",
+     "ey": "normcdf((b1 + b2*x)/sigma)*(b1 + b2*x) + sigma*exp(-((b1 + b2*x)/sigma)^2/2)/sqrt(2*pi)",
+     "eypos": "b1 + b2*x + sigma*exp(-((b1 + b2*x)/sigma)^2/2)/sqrt(2*pi)/normcdf((b1 + b2*x)/sigma)",
+     "tangent": "ey0 + me0*(x - x0)"
+    },
+    "panels": [],
+    "tests": [
+     {
+      "params": {
+       "b1": -9,
+       "b2": 1,
+       "sigma": 4,
+       "x0": 9
+      },
+      "at": {
+       "x": 12
+      },
+      "expect": {
+       "F0": 0.5,
+       "ey0": 1.595769,
+       "eypos0": 3.191538,
+       "me0": 0.5,
+       "int0": 0.18169,
+       "ext0": 0.31831,
+       "ey": 3.524668,
+       "eypos": 4.557528,
+       "latent": 3,
+       "tangent": 3.095769
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "b1": -9,
+       "b2": 1,
+       "sigma": 4,
+       "x0": 5
+      },
+      "expect": {
+       "F0": 0.158655,
+       "ey0": 0.333262,
+       "me0": 0.158655,
+       "int0": 0.031588,
+       "ext0": 0.127067
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "tobit-model"
+   ],
+   "notation": [
+    {
+     "tex": "$x_i$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "Education",
+     "keys": [
+      "x"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Latent intercept and slope",
+     "kind": "Parameter",
+     "typical": "$\\beta_2 = 73.29$",
+     "keys": [
+      "beta"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$\\sigma$",
+     "meaning": "Latent error standard deviation",
+     "kind": "Parameter",
+     "typical": "1,134 hours",
+     "keys": [
+      "sigma"
+     ],
+     "from": "tobit-model"
+    }
+   ]
+  },
+  "tobit-conditional-means": {
+   "slug": "tobit-conditional-means",
+   "name": "Tobit Conditional Means",
+   "type": "panels",
+   "model": "tobit-censored-mean-model",
+   "spec": {
+    "type": "panels",
+    "title": "Latent, censored and truncated conditional means",
+    "notation": "Tobit Model",
+    "params": {
+     "x0": {
+      "tex": "x",
+      "label": "Value of x",
+      "min": 0,
+      "max": 20,
+      "step": 0.1,
+      "default": 9
+     },
+     "b1": {
+      "tex": "\\beta_1",
+      "label": "Latent intercept",
+      "min": -20,
+      "max": 5,
+      "step": 0.1,
+      "default": -9
+     },
+     "b2": {
+      "tex": "\\beta_2",
+      "label": "Latent slope",
+      "min": 0,
+      "max": 2,
+      "step": 0.01,
+      "default": 1
+     },
+     "sigma": {
+      "tex": "\\sigma",
+      "label": "Standard deviation of the latent error",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "default": 4
+     }
+    },
+    "vars": {
+     "x": {
+      "tex": "x",
+      "label": "x"
+     }
+    },
+    "derived": {
+     "z0": "(b1 + b2*x0)/sigma",
+     "F0": "normcdf((b1 + b2*x0)/sigma)",
+     "f0": "exp(-((b1 + b2*x0)/sigma)^2/2)/sqrt(2*pi)",
+     "lam0": "f0/F0",
+     "ey0": "F0*(b1 + b2*x0) + sigma*f0",
+     "eypos0": "b1 + b2*x0 + sigma*lam0",
+     "me0": "b2*F0",
+     "int0": "F0*b2*(1 - lam0*(z0 + lam0))",
+     "ext0": "(z0 + lam0)*f0*b2"
+    },
+    "equations": {
+     "latent": "b1 + b2*x",
+     "ey": "normcdf((b1 + b2*x)/sigma)*(b1 + b2*x) + sigma*exp(-((b1 + b2*x)/sigma)^2/2)/sqrt(2*pi)",
+     "eypos": "b1 + b2*x + sigma*exp(-((b1 + b2*x)/sigma)^2/2)/sqrt(2*pi)/normcdf((b1 + b2*x)/sigma)",
+     "tangent": "ey0 + me0*(x - x0)"
+    },
+    "panels": [
+     {
+      "kind": "curve",
+      "id": "means",
+      "title": "Three conditional means of a variable censored at zero",
+      "x": {
+       "var": "x",
+       "tex": "x",
+       "label": "x",
+       "min": 0,
+       "max": 20
+      },
+      "y": {
+       "tex": "y",
+       "label": "Outcome",
+       "min": -10,
+       "max": 14
+      },
+      "curves": [
+       {
+        "id": "latent_curve",
+        "expr": "latent",
+        "tex": "\\beta_1 + \\beta_2 x",
+        "label": "Latent mean E(y*|x): what OLS would find without censoring",
+        "style": "dashed"
+       },
+       {
+        "id": "ey_curve",
+        "expr": "ey",
+        "tex": "E(y \\mid x)",
+        "label": "Mean of observed y, zeros included"
+       },
+       {
+        "id": "eypos_curve",
+        "expr": "eypos",
+        "tex": "E(y \\mid x, y > 0)",
+        "label": "Mean of the positive observations only",
+        "style": "dotted"
+       },
+       {
+        "id": "tangent_curve",
+        "expr": "tangent",
+        "tex": "\\beta_2\\Phi(z)",
+        "label": "Slope of the observed mean at this x",
+        "style": "dashed"
+       }
+      ],
+      "points": [
+       {
+        "id": "here",
+        "x": "x0",
+        "y": "ey0",
+        "tex": "x",
+        "label": "This value of x (drag)",
+        "drag": {
+         "x": "x0"
+        },
+        "guides": true
+       }
+      ],
+      "lines": [
+       {
+        "id": "zero",
+        "y": 0,
+        "label": "Censoring point",
+        "style": "dotted"
+       }
+      ]
+     }
+    ],
+    "readouts": [
+     {
+      "id": "F_out",
+      "tex": "\\Phi(z)",
+      "label": "Probability that y is positive",
+      "expr": "F0",
+      "format": ".3f"
+     },
+     {
+      "id": "me_out",
+      "label": "Marginal effect on observed y, β2Φ(z)",
+      "expr": "me0",
+      "format": ".3f"
+     },
+     {
+      "id": "int_out",
+      "label": "…of which from the positive observations rising (intensive margin)",
+      "expr": "int0",
+      "format": ".3f"
+     },
+     {
+      "id": "ext_out",
+      "label": "…of which from more observations becoming positive (extensive margin)",
+      "expr": "ext0",
+      "format": ".3f"
+     },
+     {
+      "id": "ey_out",
+      "tex": "E(y \\mid x)",
+      "label": "Mean of observed y",
+      "expr": "ey0",
+      "format": ".3f"
+     }
+    ],
+    "tests": [
+     {
+      "params": {
+       "x0": 9,
+       "b1": -9,
+       "b2": 1,
+       "sigma": 4
+      },
+      "expect": {
+       "F_out": 0.5,
+       "me_out": 0.5,
+       "int_out": 0.18169,
+       "ext_out": 0.31831,
+       "ey_out": 1.595769,
+       "ey_curve@12": 3.524668,
+       "eypos_curve@12": 4.557528,
+       "latent_curve@12": 3,
+       "tangent_curve@12": 3.095769
+      },
+      "tol": 1e-05
+     },
+     {
+      "params": {
+       "x0": 12,
+       "b1": -9,
+       "b2": 1,
+       "sigma": 4
+      },
+      "expect": {
+       "F_out": 0.773373,
+       "me_out": 0.773373,
+       "int_out": 0.430262,
+       "ext_out": 0.343111
+      },
+      "tol": 1e-05
+     }
+    ]
+   },
+   "illustrates": [
+    "tobit-model"
+   ],
+   "notation": [
+    {
+     "tex": "$y_i$",
+     "meaning": "Observed outcome, censored at 0",
+     "kind": "Data",
+     "typical": "Hours worked",
+     "keys": [
+      "y"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$x_i$",
+     "meaning": "Explanatory variable",
+     "kind": "Data",
+     "typical": "Education",
+     "keys": [
+      "x"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$\\beta_1$, $\\beta_2$",
+     "meaning": "Latent intercept and slope",
+     "kind": "Parameter",
+     "typical": "$\\beta_2 = 73.29$",
+     "keys": [
+      "beta"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$\\sigma$",
+     "meaning": "Latent error standard deviation",
+     "kind": "Parameter",
+     "typical": "1,134 hours",
+     "keys": [
+      "sigma"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$\\Phi$, $\\phi$",
+     "meaning": "Standard normal CDF and PDF",
+     "kind": "Function",
+     "typical": "—",
+     "keys": [
+      "Phi",
+      "phi"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$z$",
+     "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+     "kind": "Variable",
+     "typical": "$-0.350$",
+     "keys": [
+      "z"
+     ],
+     "from": "tobit-model"
+    },
+    {
+     "tex": "$E(y \\mid x)$",
+     "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+     "kind": "Function of $x$",
+     "typical": "—",
+     "keys": [
+      "E"
+     ],
+     "from": "tobit-model"
     }
    ]
   },

@@ -1,0 +1,1010 @@
+{
+ "slug": "econ-430-l36-limited-dependent-variables-tobit-and-sample-selection",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent outcome",
+   "kind": "Latent",
+   "typical": "Desired hours",
+   "keys": [
+    "y*"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\lambda(z)$",
+   "meaning": "Inverse Mills ratio $\\phi(z)/\\Phi(z)$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z_i^{*}$, $z_i$",
+   "meaning": "Latent and observed selection (works or not)",
+   "kind": "Latent, data",
+   "typical": "—",
+   "keys": [
+    "z*",
+    "z"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$w_i$",
+   "meaning": "Selection variables",
+   "kind": "Data",
+   "typical": "Age, education, children, tax rate",
+   "keys": [
+    "w"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$\\gamma_1$, $\\gamma_2$",
+   "meaning": "Selection (probit) coefficients",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$u_i$",
+   "meaning": "Selection error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "u"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$\\rho$",
+   "meaning": "Correlation of $u$ and $e$",
+   "kind": "Parameter",
+   "typical": "$-0.83$",
+   "keys": [
+    "rho"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$N$, $n$",
+   "meaning": "All and selected observations",
+   "kind": "Data",
+   "typical": "753, 428",
+   "keys": [
+    "N",
+    "n"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$f(y_i; \\theta)$",
+   "meaning": "Probability or density of observation $i$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "f"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$R_k^2$",
+   "meaning": "$R^2$ from regressing $x_k$ on the other regressors",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "R"
+   ],
+   "from": "omitted-variable-bias"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Two kinds of data defeat least squares even though the outcome is a continuous number.**"
+      },
+      {
+       "t": "prose",
+       "md": "- **Censored data pile up at a limit.** 325 of 753 married women work zero hours. A straight line through all of them is flattened by the zeros. The Tobit model, estimated by maximum likelihood, treats each zero as a wish to work that fell short of zero, and recovers the right slope.\n- **Selected data are missing for part of the population.** We see wages only for women who work. If working women differ from the others in ways we cannot see, a wage regression on them alone is biased. Heckman's correction adds a term built from a model of who works, and cuts the estimated return to schooling from 11% to 7%."
+      }
+     ],
+     "words": 129,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "info",
+       "title": "Source",
+       "md": "Section 7 of `Regression_Lecture6.ipynb`, its additional examples (Tobit for married women's hours, censored regression for recidivism, a censored-data simulation, the inverse Mills ratio and a selection simulation) and section 7 of the mathematical appendix (see [Econ 430 L31 Binary Choice - Linear Probability and Probit Models](note:econ-430-l31-binary-choice-linear-probability-and-probit-models) for how the notebook maps to lectures). The notebook's two Monte Carlo figures were image files that were not supplied; similar figures from its own simulation code are shown instead.",
+       "folded": false
+      }
+     ],
+     "words": 79,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "1-censored-data-why-least-squares-fails",
+   "heading": "1. Censored data: why least squares fails",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "1-censored-data-why-least-squares-fails-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**The setup.** Imagine a latent (unobserved) outcome, such as the hours a woman would *like* to work, that follows an ordinary regression:"
+      },
+      {
+       "t": "math",
+       "tex": "y^{*} = \\beta_1 + \\beta_2x + e, \\qquad e \\sim N(0, \\sigma^2) ."
+      },
+      {
+       "t": "prose",
+       "md": "What we observe is $y = \\max(0, y^{*})$: the desired amount when it is positive, and 0 otherwise. Data like this are **censored** at zero: everyone is in the sample, with their $x$, but values below the limit are recorded as the limit ([Tobit Model](note:tobit-model))."
+      },
+      {
+       "t": "prose",
+       "md": "Two pieces of notation help. Let $z = (\\beta_1 + \\beta_2x)/\\sigma$ be the standardized index. The probability that $y$ is positive is $\\Phi(z)$. And the **inverse Mills ratio** is $\\lambda(z) = \\phi(z)/\\Phi(z)$: normal density over normal CDF. It is large when $z$ is low and shrinks toward 0 as $z$ rises (see the chart in §3)."
+      }
+     ],
+     "words": 106,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$\\lambda(z)$",
+      "$N$, $n$"
+     ]
+    },
+    {
+     "id": "1-censored-data-why-least-squares-fails-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Three different averages.** Censoring gives three conditional means that are easy to confuse:"
+      },
+      {
+       "t": "table",
+       "md": "| Mean | Formula | Shape |\n| --- | --- | --- |\n| Latent: $E(y^{*} \\mid x)$ | $\\beta_1 + \\beta_2x$ | the straight line we want |\n| Positive observations only: $E(y \\mid x, y > 0)$ | $\\beta_1 + \\beta_2x + \\sigma\\lambda(z)$ | above the line, most at low $x$ |\n| All observations, zeros included: $E(y \\mid x)$ | $\\Phi(z)\\,[\\beta_1 + \\beta_2x + \\sigma\\lambda(z)]$ | a curve rising from 0 toward the line |"
+      },
+      {
+       "t": "prose",
+       "md": "Neither observable mean is a straight line with slope $\\beta_2$, so least squares (on all the data, or on the positive values only) is biased and inconsistent ([Consistency and Probability Limits](note:consistency-and-probability-limits))."
+      }
+     ],
+     "words": 76,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$"
+     ]
+    },
+    {
+     "id": "1-censored-data-why-least-squares-fails-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Why dropping the zeros doesn't help.** Among the positive observations, someone with a low $x$ made it above zero only because their error $e$ was unusually large. So in the positive-only sample, the average error is large at low $x$ and small at high $x$: the error is correlated with $x$. That is exactly the $\\sigma\\lambda(z)$ term, large where $z$ (and $x$) is low. It lifts the low-$x$ end of the scatter and flattens the fitted line."
+      },
+      {
+       "t": "prose",
+       "md": "**Monte Carlo.** With $y^{*} = -9 + x + e$, $\\sigma = 4$ and 200 observations (half of them zero), OLS on all the data gives $\\hat y = -2.15 + 0.516x$, and OLS on the 100 positive values gives $-3.14 + 0.639x$. Both slopes are far below the true 1."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Simulated censored data - latent and observed conditional means.png",
+       "alt": "Simulated censored data - latent and observed conditional means"
+      }
+     ],
+     "words": 101,
+     "symbols": [
+      "$y_i^{*}$",
+      "$x_i$",
+      "$\\sigma$",
+      "$e_i$",
+      "$z$",
+      "$\\lambda(z)$"
+     ]
+    },
+    {
+     "id": "1-censored-data-why-least-squares-fails-4",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "In the Monte Carlo, dropping the zeros and running OLS on the 100 positive observations still gives a slope of 0.64 instead of 1. Why doesn't removing the zeros fix the problem?",
+       "options": [
+        {
+         "md": "Among the positive observations, those with low $x$ got in only because their error was large; $E(e \\mid y > 0)$ falls as $x$ rises, so the error is correlated with $x$ and the slope is biased toward zero",
+         "correct": true
+        },
+        {
+         "md": "Because 100 observations is too few",
+         "correct": false,
+         "feedback": "The bias does not shrink with $N$: OLS on the positive observations is inconsistent."
+        },
+        {
+         "md": "Because the zeros were the only informative observations",
+         "correct": false,
+         "feedback": "The positive observations carry information, but OLS uses it with a biased error mean."
+        },
+        {
+         "md": "It does fix it; the remaining gap is sampling error",
+         "correct": false,
+         "feedback": "The gap (0.64 against 1) is systematic, as the conditional-mean curve shows."
+        }
+       ],
+       "why": "For $y > 0$, $E(y \\mid x, y > 0) = \\beta_1 + \\beta_2x + \\sigma\\lambda(z)$, and $\\lambda(z)$ is large where $z$ is low (small $x$). Truncating at zero lifts the low-$x$ end of the scatter and flattens the fitted line.",
+       "objectives": [
+        1
+       ]
+      }
+     ],
+     "words": 88,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$",
+      "$N$, $n$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2-the-tobit-model",
+   "heading": "2. The Tobit model",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "2-the-tobit-model-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Tobit uses every observation, each with the right probability ([Maximum Likelihood Estimation](note:maximum-likelihood-estimation)):"
+      },
+      {
+       "t": "prose",
+       "md": "- a zero contributes the probability of being at or below zero, $\\Pr(y_i = 0) = 1 - \\Phi\\big((\\beta_1 + \\beta_2x_i)/\\sigma\\big)$, a probit-like term;\n- a positive value contributes the normal density of $y^{*}$ at that value."
+      },
+      {
+       "t": "prose",
+       "md": "Maximizing the product gives consistent estimates of $\\beta_1$, $\\beta_2$ and $\\sigma$. In the Monte Carlo, Tobit gives $\\hat y^{*} = -10.28 + 1.049x$, close to the truth."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Simulated censored data - OLS and Tobit fits.png",
+       "alt": "Simulated censored data - OLS and Tobit fits"
+      }
+     ],
+     "words": 57,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Interpreting Tobit coefficients.** The $\\beta$'s describe the latent $y^{*}$. The effect of $x$ on the observed outcome $y$ is smaller: it is scaled down by the probability of being above zero,"
+      },
+      {
+       "t": "math",
+       "tex": "\\frac{\\partial E(y \\mid x)}{\\partial x} = \\beta_2\\Phi\\Big(\\frac{\\beta_1 + \\beta_2x}{\\sigma}\\Big) = \\beta_2\\Phi(z) ."
+      },
+      {
+       "t": "prose",
+       "md": "Where almost everyone is positive ($\\Phi \\approx 1$), the effect is nearly $\\beta_2$; where almost everyone is at zero, it is nearly 0."
+      },
+      {
+       "t": "interactive",
+       "widget": "tobit-conditional-means",
+       "state": {
+        "x0": 5,
+        "b1": -9,
+        "b2": 1,
+        "sigma": 4
+       },
+       "lock": [
+        "b1",
+        "b2",
+        "sigma"
+       ],
+       "prompt": "Drag x and compare the latent, censored and truncated means",
+       "predict": {
+        "hide": [
+         "ey_curve",
+         "tangent_curve",
+         "here",
+         "F_out",
+         "me_out",
+         "int_out",
+         "ext_out",
+         "ey_out"
+        ],
+        "ask": "The latent slope is 1. At $x = 5$ the index is $-4$, so only 16% of observations are positive. By how much does the mean of observed $y$, zeros included, rise per unit of $x$ here?",
+        "options": [
+         "About 0.16: the latent slope times the probability of being positive",
+         "1, the latent slope",
+         "0, since most observations are zero",
+         "About 0.5"
+        ],
+        "answer": 0,
+        "feedback": [
+         null,
+         "The latent $y^{*}$ rises by 1, but 84% of observations are stuck at zero; only the uncensored part of the distribution responds, so the slope is $\\beta_2\\Phi(z) = 0.16$.",
+         "Some observations are positive and rise with $x$, and more of them cross zero as $x$ grows: the slope is small but positive.",
+         "0.5 is the slope where the index is zero ($x = 9$), with half the observations positive; at $x = 5$ only 16% are."
+        ]
+       },
+       "objectives": [
+        2
+       ]
+      },
+      {
+       "t": "prose",
+       "md": "**Two sources of the effect (McDonald-Moffitt).** When $x$ rises, observed $y$ goes up for two reasons:"
+      },
+      {
+       "t": "prose",
+       "md": "- the **intensive margin**: people already above zero get more (women already working work more hours);\n- the **extensive margin**: some people cross from zero to positive (women start working)."
+      },
+      {
+       "t": "prose",
+       "md": "The two pieces add up to $\\beta_2\\Phi(z)$:"
+      }
+     ],
+     "words": 107,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-3",
+     "blocks": [
+      {
+       "t": "derive",
+       "title": "Show that the McDonald-Moffitt pieces add up to β2Φ(z)",
+       "goal": "Write $F = \\Phi(z)$, $f = \\phi(z)$ and $\\lambda = f/F$ for the inverse Mills ratio. The intensive margin is $I = F\\beta_2[1 - \\lambda(z + \\lambda)]$ and the extensive margin is $X = (z + \\lambda)f\\beta_2$ (that is, $E(y \\mid y > 0) = \\sigma(z + \\lambda)$ times $\\partial\\Pr(y > 0)/\\partial x = f\\beta_2/\\sigma$). Show that their sum $T$ is the Tobit marginal effect.",
+       "objectives": [
+        2
+       ],
+       "symbols": [
+        "\\beta_2",
+        "z \\in (-2, 2)",
+        "F \\in (0.1, 0.9)",
+        "f \\in (0.05, 0.4)"
+       ],
+       "inherited": [
+        {
+         "tex": "$\\beta_1$, $\\beta_2$",
+         "typical": "$\\beta_2 = 73.29$",
+         "from": "tobit-model"
+        },
+        {
+         "tex": "$z$",
+         "typical": "$-0.350$",
+         "from": "tobit-model"
+        },
+        {
+         "tex": "$\\lambda(z)$",
+         "typical": "—",
+         "from": "tobit-model"
+        }
+       ],
+       "unknowns": [
+        "$\\lambda$",
+        "$I$",
+        "$X$",
+        "$T$"
+       ],
+       "dims": [],
+       "data": [],
+       "matrices": [],
+       "define": [],
+       "given": [
+        "\\lambda = \\frac{f}{F}",
+        "I = F\\beta_2(1 - \\lambda(z + \\lambda))",
+        "X = (z + \\lambda)f\\beta_2",
+        "T = I + X"
+       ],
+       "steps": [
+        {
+         "md": "Expand $I$ and use $F\\lambda = f$: the $-(z + \\lambda)f\\beta_2$ inside $I$ cancels $X$: $T = \\beta_2F$",
+         "tex": "T = \\beta_2F",
+         "hint": "$I = F\\beta_2 - F\\lambda(z + \\lambda)\\beta_2 = F\\beta_2 - f(z + \\lambda)\\beta_2$."
+        }
+       ],
+       "accept": [],
+       "reject": [
+        {
+         "tex": "T = \\beta_2",
+         "md": "that is the effect on the latent $y^{*}$; observed $y$ responds only where it is uncensored"
+        },
+        {
+         "tex": "T = \\beta_2f",
+         "md": "that is the probit-style term for the probability of being positive, before multiplying by $E(y \\mid y > 0)$"
+        },
+        {
+         "tex": "T = F\\beta_2(1 - \\lambda(z + \\lambda))",
+         "md": "that is the intensive margin alone; the extensive margin adds to it"
+        }
+       ]
+      }
+     ],
+     "words": 16,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$",
+      "$f(y_i; \\theta)$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Hours of married women.** For 753 women, 325 of them working zero hours, desired hours $HOURS^{*}$ are modelled on education, experience, age and the number of children under 6. Tobit estimates: education 73.29, experience 80.54, age $-60.77$, young children $-918.9$, and $\\hat\\sigma = e^{7.0332} = 1{,}134$ (software reports $\\ln\\sigma$). Take a woman with 12.29 years of schooling, 10.63 years of experience, aged 42.54, with one young child. Her index is $\\beta_1 + \\beta_2x = -397$ hours, so $z = -397/1{,}134 = -0.350$."
+      }
+     ],
+     "words": 68,
+     "symbols": [
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$z$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-5",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "For that woman, $\\Phi(z) = 0.363$. By how many hours does another year of education raise her expected hours of work?",
+       "answer": 26.6,
+       "tol": 0.2,
+       "wrong": [
+        {
+         "answer": 73.29,
+         "tol": 0.0,
+         "md": "that is the effect on the latent desired hours, not on observed hours"
+        },
+        {
+         "answer": 46.7,
+         "tol": 0.2,
+         "md": "that scales by $1 - \\Phi(z) = 0.637$, the probability of zero hours, instead of $\\Phi(z)$"
+        }
+       ],
+       "why": "$73.29 \\times 0.363 = 26.6$ hours a year: 7.8 hours from women already working (intensive) and 18.8 from women drawn into work (extensive).",
+       "objectives": [
+        2
+       ]
+      }
+     ],
+     "words": 18,
+     "symbols": [
+      "$\\Phi$, $\\phi$",
+      "$z$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-6",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Corrections to the lecture notebook",
+       "md": "The text gives the scale factor as $\\hat\\Phi = 0.3638$ and the effect as $73.29 \\times 0.3638 = 26.34$; that product is 26.66. The R cell's comment says $\\Phi = 0.3630$ and then \"$73.29 \\times 0.360 = 27$\". Evaluating at the stated values gives $\\Phi = 0.3630$ and an effect of 26.6 hours. The R output labelled \"Marginal effects\" prints the latent coefficients unchanged, as the comment notes.",
+       "folded": false
+      },
+      {
+       "t": "prose",
+       "md": "The additional example re-estimates with Wooldridge's specification (adding non-wife income, experience squared and older children): education 80.6, $\\hat\\sigma = e^{7.023}$."
+      }
+     ],
+     "words": 74,
+     "symbols": [
+      "$e_i$",
+      "$\\Phi$, $\\phi$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-7",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Censored versus truncated.** Two situations look alike but need different models:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Censored:** everyone is in the sample with their $x$, but $y$ is recorded at the limit when it goes beyond it. Zero hours for non-workers is censoring *below*. In a study of how long released prisoners stay out of prison (1,445 men), those not re-arrested by the end of the study are censored *above*: we only know their time is at least the study length. In that study, more prior convictions and longer time served shorten the time to re-arrest; felons and married men take longer."
+      }
+     ],
+     "words": 97,
+     "symbols": [
+      "$y_i$",
+      "$x_i$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-8",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Truncated:** people beyond the limit are not in the sample at all, neither their $y$ nor their $x$. Each remaining observation's likelihood must then use the truncated distribution. Censored data are more informative, because they keep those people."
+      }
+     ],
+     "words": 37,
+     "symbols": [
+      "$y_i$",
+      "$x_i$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-9",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "Which situation calls for a truncated rather than a censored regression?",
+       "options": [
+        {
+         "md": "A survey of charitable giving that only interviews people who gave something",
+         "correct": true
+        },
+        {
+         "md": "A survey of all households that records zero for those who gave nothing",
+         "correct": false,
+         "feedback": "Everyone is in the sample with their $x$; the non-givers are recorded at the limit: censored."
+        },
+        {
+         "md": "A study of time to re-arrest in which some released prisoners are not re-arrested before the study ends",
+         "correct": false,
+         "feedback": "They are in the sample with a known lower bound on their time: right-censored."
+        },
+        {
+         "md": "Hours worked for all 753 women, 325 of them zero",
+         "correct": false,
+         "feedback": "The zeros and their characteristics are observed: censored, the Tobit case."
+        }
+       ],
+       "why": "Truncation removes the limit observations and their $x$'s from the sample altogether, so every observation's likelihood must use the truncated density. Censored data keep them and are more informative.",
+       "objectives": [
+        3
+       ]
+      }
+     ],
+     "words": 64,
+     "symbols": [
+      "$x_i$"
+     ]
+    },
+    {
+     "id": "2-the-tobit-model-10",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Correction to the lecture notebook",
+       "md": "The additional example headed \"Truncated regression simulation\" censors the simulated data at zero (it keeps the zeros) and fits a Tobit, so it is a censored-regression example, and its legend's \"truncated data\" are censored observations.",
+       "folded": false
+      }
+     ],
+     "words": 40,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "3-sample-selection",
+   "heading": "3. Sample selection",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "3-sample-selection-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Market wages are observed only for women who work, so a wage regression on workers uses a non-random sample. Two equations describe the situation ([Heckman Selection Model](note:heckman-selection-model)):"
+      },
+      {
+       "t": "prose",
+       "md": "- **selection:** $z_i^{*} = \\gamma_1 + \\gamma_2w_i + u_i$, and she works if $z_i^{*} > 0$;\n- **wage:** $y_i = \\beta_1 + \\beta_2x_i + e_i$, observed only if she works."
+      },
+      {
+       "t": "prose",
+       "md": "If the two errors $u$ and $e$ are correlated (correlation $\\rho$; the wage error has standard deviation $\\sigma$), then among workers the wage error does not average zero:"
+      },
+      {
+       "t": "math",
+       "tex": "E(y_i \\mid z_i^{*} > 0) = \\beta_1 + \\beta_2x_i + \\beta_\\lambda\\lambda_i, \\qquad \\lambda_i = \\frac{\\phi(\\gamma_1 + \\gamma_2w_i)}{\\Phi(\\gamma_1 + \\gamma_2w_i)}, \\quad \\beta_\\lambda = \\rho\\sigma ."
+      },
+      {
+       "t": "prose",
+       "md": "OLS on workers leaves out the $\\beta_\\lambda\\lambda_i$ term, an [Omitted Variable Bias](note:omitted-variable-bias), so it is biased and inconsistent."
+      }
+     ],
+     "words": 81,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$",
+      "$z_i^{*}$, $z_i$",
+      "$w_i$",
+      "$\\gamma_1$, $\\gamma_2$",
+      "$u_i$",
+      "$\\rho$"
+     ]
+    },
+    {
+     "id": "3-sample-selection-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Who has a large $\\lambda_i$?** $\\lambda$ is the inverse Mills ratio from §1, evaluated at the selection index. It is close to 0 for women almost certain to work (high index, $\\Phi \\approx 1$), and large for women the model thought unlikely to work. A woman who works despite a low index must have had a large selection error $u_i$, and if $\\rho \\ne 0$ that also shifts her wage error."
+      },
+      {
+       "t": "figure",
+       "src": "assets/Attachments/Inverse Mills ratio.png",
+       "alt": "Inverse Mills ratio"
+      },
+      {
+       "t": "prose",
+       "md": "**Heckit, the two-step correction:**"
+      },
+      {
+       "t": "prose",
+       "md": "1. Fit a probit for working on all 753 women, and compute each worker's $\\hat\\lambda_i$ from it.\n2. Run OLS of the wage on $x$ and $\\hat\\lambda_i$ for the 428 workers. The coefficient on $\\hat\\lambda_i$ estimates $\\beta_\\lambda = \\rho\\sigma$."
+      }
+     ],
+     "words": 98,
+     "symbols": [
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$\\lambda(z)$",
+      "$u_i$",
+      "$\\rho$"
+     ]
+    },
+    {
+     "id": "3-sample-selection-3",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "mcq",
+       "prompt": "The inverse Mills ratio is large for some working women and near zero for others. Which women have the largest $\\hat\\lambda$?",
+       "options": [
+        {
+         "md": "Those the probit thought unlikely to work (a low selection index) but who work anyway: their selection error must have been unusually large",
+         "correct": true
+        },
+        {
+         "md": "Those with the highest wages",
+         "correct": false,
+         "feedback": "$\\hat\\lambda$ comes from the selection probit, which does not use wages."
+        },
+        {
+         "md": "Those almost certain to work",
+         "correct": false,
+         "feedback": "For them $\\Phi \\approx 1$ and $\\phi \\approx 0$, so $\\lambda \\approx 0$: little selection."
+        },
+        {
+         "md": "Every working woman has the same $\\hat\\lambda$",
+         "correct": false,
+         "feedback": "It varies with the selection index; here from 0.23 to 1.24."
+        }
+       ],
+       "why": "$\\lambda(z) = \\phi(z)/\\Phi(z)$ falls with $z$. A woman with a low participation index who works must have had a large $u_i$; with $\\rho \\ne 0$ that also shifts her wage error, which is the bias $\\lambda$ corrects.",
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 59,
+     "symbols": [
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$\\lambda(z)$",
+      "$u_i$",
+      "$\\rho$"
+     ]
+    },
+    {
+     "id": "3-sample-selection-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Married women's wages.** OLS on the 428 workers gives $\\widehat{\\ln(WAGE)} = -0.400 + 0.1095\\,EDUC + 0.0157\\,EXPER$. The selection probit uses age, education, the number of children and the marginal tax rate. Children and the tax rate affect whether she works but are left out of the wage equation, which helps separate the two equations. The second step gives"
+      },
+      {
+       "t": "math",
+       "tex": "\\widehat{\\ln(WAGE)} = 0.597 + 0.0672\\,EDUC + 0.0159\\,EXPER - 0.705\\,\\hat\\lambda ,"
+      },
+      {
+       "t": "prose",
+       "md": "with an adjusted $t = -2.18$ on $\\hat\\lambda$, $\\hat\\rho = -0.829$ and $\\hat\\sigma = 0.850$."
+      },
+      {
+       "t": "prose",
+       "md": "Two practical notes. Running the two steps by hand reproduces the coefficients exactly, but its standard error for $\\hat\\lambda$ (0.282) is too small, because it treats $\\hat\\lambda$ as data; the correct one is 0.323. Estimating both equations together by maximum likelihood is usually better still, with smaller standard errors."
+      }
+     ],
+     "words": 105,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$l$, $t$, $z$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "3-sample-selection-5",
+     "blocks": [
+      {
+       "t": "check",
+       "kind": "numeric",
+       "prompt": "In the Heckit wage equation, $\\hat\\rho = -0.829$ and $\\hat\\sigma = 0.850$. What coefficient on the inverse Mills ratio do they imply?",
+       "answer": -0.705,
+       "tol": 0.002,
+       "wrong": [
+        {
+         "answer": 0.705,
+         "tol": 0.002,
+         "md": "the sign: $\\beta_\\lambda = \\rho\\sigma$ and $\\rho$ is negative"
+        },
+        {
+         "answer": -0.975,
+         "tol": 0.002,
+         "md": "that divides $\\rho$ by $\\sigma$ instead of multiplying"
+        }
+       ],
+       "why": "$\\beta_\\lambda = \\rho\\sigma = -0.829 \\times 0.850 = -0.705$, the second-step coefficient. A negative $\\rho$ means women with unobserved traits that make them likely to work tend to have lower wage errors, so OLS on workers overstated the return to schooling (0.110 against 0.067).",
+       "objectives": [
+        4
+       ]
+      }
+     ],
+     "words": 16,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\rho$"
+     ]
+    },
+    {
+     "id": "3-sample-selection-6",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "warning",
+       "title": "Corrections to the lecture notebook",
+       "md": "- The text's selection probit, $\\Phi(1.1923 - 0.0206AGE + 0.0838EDUC - 0.3139MTR)$, lists three regressors although the model uses four (age, education, children and the tax rate), and its $t$ statistics have signs that do not match the coefficients. It and the text's second step ($0.8105 + 0.0585EDUC + 0.0163EXPER - 0.8664IMR$) are textbook figures that do not match the notebook's code; the code's estimates (above) reproduce exactly from Wooldridge's `mroz` data.\n- In the selection simulation, 988 of the 1,000 simulated people work, so selection is mild: naive OLS (education 0.796, experience 0.292) is already close to the truth (0.8 and 0.3), and the inverse Mills ratio's coefficient (0.93, against a true $\\rho\\sigma = 0.5$) is insignificant ($p = 0.077$). The \"downward-biased\" label in the summary table overstates what this simulation shows.",
+       "folded": false
+      }
+     ],
+     "words": 123,
+     "symbols": [
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$E(y \\mid x)$",
+      "$\\rho$",
+      "$p$",
+      "$l$, $t$, $z$",
+      "$R_k^2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-to-be-able-to-do",
+   "heading": "What to be able to do",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "what-to-be-able-to-do-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. Explain why OLS on censored data, or on its positive part only, is inconsistent, using $E(y \\mid x)$.\n2. Write the Tobit likelihood and compute the marginal effect on observed $y$ and its McDonald-Moffitt split.\n3. Distinguish censored from truncated data.\n4. Explain sample selection bias, carry out the Heckit two steps, and interpret the inverse Mills ratio and its coefficient."
+      }
+     ],
+     "words": 58,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "concepts-in-this-lecture",
+   "heading": "Concepts in this lecture",
+   "role": "coverage",
+   "steps": [
+    {
+     "id": "concepts-in-this-lecture-1",
+     "blocks": [
+      {
+       "t": "links",
+       "role": "concepts",
+       "items": [
+        "tobit-model",
+        "heckman-selection-model",
+        "maximum-likelihood-estimation",
+        "probit-and-logit-models",
+        "omitted-variable-bias",
+        "consistency-and-probability-limits"
+       ]
+      }
+     ],
+     "words": 0,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

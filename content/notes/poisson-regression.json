@@ -1,0 +1,286 @@
+{
+ "slug": "poisson-regression",
+ "notation": [
+  {
+   "tex": "$Y$, $y_i$",
+   "meaning": "Count",
+   "kind": "Data",
+   "typical": "Arrests, days",
+   "keys": [
+    "Y",
+    "y"
+   ]
+  },
+  {
+   "tex": "$\\lambda$, $\\lambda_i$",
+   "meaning": "Mean count (= variance under Poisson)",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ]
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$D_i$",
+   "meaning": "Indicator variable",
+   "kind": "Data",
+   "typical": "Urgent admission",
+   "keys": [
+    "D"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Coefficients on the log scale",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\beta$, $\\beta_k$",
+   "meaning": "Coefficient vector and the $k$-th coefficient",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\delta$",
+   "meaning": "Coefficient on an indicator",
+   "kind": "Parameter",
+   "typical": "0.333",
+   "keys": [
+    "delta"
+   ]
+  },
+  {
+   "tex": "$\\phi$",
+   "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+   "kind": "Parameter",
+   "typical": "1.52",
+   "keys": [
+    "phi"
+   ]
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$e$",
+   "meaning": "Error term in the quadratic example",
+   "kind": "Unobserved",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "functional-forms-and-elasticities"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Some outcomes are counts: doctor visits in a year, arrests, days in hospital. They cannot be negative, often bunch at zero or small numbers, and a straight line can predict impossible negative counts. Poisson regression models the average count as an exponential of the explanatory variables, which is always positive, and turns each coefficient into a percentage effect: a coefficient of 0.33 on urgent admission means stays about 40% longer. The Poisson distribution itself has one quirk: its variance equals its mean. Real counts are usually more spread out than that, and then the standard errors must be made larger."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "It is the baseline model for count outcomes, and its percentage reading of coefficients is the one exams ask for.",
+       "folded": false
+      }
+     ],
+     "words": 124,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "\\Pr(Y = y) = \\frac{e^{-\\lambda}\\lambda^y}{y!}, \\quad y = 0, 1, 2, \\dots, \\qquad E(Y) = \\mathrm{Var}(Y) = \\lambda,"
+      },
+      {
+       "t": "math",
+       "tex": "E(y_i \\mid x_i) = \\lambda_i = \\exp(\\beta_1 + \\beta_2x_i) ."
+      },
+      {
+       "t": "prose",
+       "md": "The log-likelihood is $\\ln L = \\sum_i [y_i(\\beta_1 + \\beta_2x_i) - e^{\\beta_1 + \\beta_2x_i} - \\ln(y_i!)]$, with first-order conditions $\\sum_i(y_i - \\lambda_i) = 0$ and $\\sum_i x_i(y_i - \\lambda_i) = 0$."
+      }
+     ],
+     "words": 7,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\beta$, $\\beta_k$",
+      "$L$, $\\ln L$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interpretation",
+   "heading": "Interpretation",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "interpretation-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Marginal effect**: $\\partial E(y)/\\partial x = \\lambda\\beta_2$.\n- **Semi-elasticity**: $100\\beta_2$% change in $E(y)$ per unit of $x$ (approximately).\n- **Indicator**: $E(y \\mid D = 1)/E(y \\mid D = 0) = e^{\\delta}$, a $100(e^{\\delta} - 1)$% change. In general $e^{\\beta_k}$ is the **incidence rate ratio**.\n- **Prediction**: $\\hat\\lambda_0 = \\exp(\\hat\\beta_1 + \\hat\\beta_2x_0)$ and $\\widehat{\\Pr}(Y = y) = e^{-\\hat\\lambda_0}\\hat\\lambda_0^y/y!$."
+      }
+     ],
+     "words": 25,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$x_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\beta$, $\\beta_k$",
+      "$\\delta$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overdispersion",
+   "heading": "Overdispersion",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "overdispersion-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "If $\\mathrm{Var}(y \\mid x) > E(y \\mid x)$, the Poisson estimates of $\\beta$ stay consistent as long as the mean is right ([Poisson Pseudo-Maximum Likelihood](note:poisson-pseudo-maximum-likelihood)), but the usual standard errors are too small. A quasi-Poisson fit scales them by $\\sqrt{\\hat\\phi}$; negative binomial models model the extra variance."
+      }
+     ],
+     "words": 38,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\beta$, $\\beta_k$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-examples",
+   "heading": "Worked examples",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-examples-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Hospital stays** (3,589 cardiac patients; length of stay in days): $\\hat\\lambda = \\exp(1.4914 + 0.9574\\,CABG + 0.3331\\,URGENT - 0.1302\\,MALE)$. Incidence rate ratios: CABG 2.60 (stays 160% longer than PTCA), urgent 1.40 (+40%), male 0.878 (−12%); the reference patient (PTCA, elective, female) stays $e^{1.4914} = 4.44$ days on average."
+      },
+      {
+       "t": "prose",
+       "md": "**Arrests** (2,725 young men; arrests in 1986, mean 0.404, variance 0.738): Poisson coefficient on black 0.661, so expected arrests are $e^{0.661} - 1 = 94$% higher, other things equal. The quasi-Poisson dispersion is 1.52, so standard errors rise by $\\sqrt{1.52} = 1.23$."
+      }
+     ],
+     "words": 79,
+     "symbols": [
+      "$L$, $\\ln L$",
+      "$N$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Reading $\\beta_2$ as a change in the count rather than a proportional change.\n- Using $100\\delta$% for a large indicator coefficient instead of $100(e^{\\delta} - 1)$%.\n- Ignoring overdispersion in the standard errors."
+      }
+     ],
+     "words": 29,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$\\beta$, $\\beta_k$",
+      "$\\delta$",
+      "$e$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Maximum Likelihood Estimation](note:maximum-likelihood-estimation) · [Poisson Pseudo-Maximum Likelihood](note:poisson-pseudo-maximum-likelihood) · [Functional Forms and Elasticities](note:functional-forms-and-elasticities) · [Heteroskedasticity-Consistent Standard Errors](note:heteroskedasticity-consistent-standard-errors)"
+      }
+     ],
+     "words": 14,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

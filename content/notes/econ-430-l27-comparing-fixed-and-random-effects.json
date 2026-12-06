@@ -170,8 +170,15 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**Random effects has real advantages over fixed effects: it respects random sampling, estimates the effects of things that never change, and is more efficient. But it assumes the personal effect is unrelated to the regressors, and if that fails it is inconsistent. Fixed effects removes the personal effect altogether and is consistent either way. The Hausman test asks whether the two sets of estimates differ by more than sampling noise; for the wage panel they do, so fixed effects is preferred.**"
-      },
+       "md": "**Random effects has real advantages over fixed effects: it matches how the data were sampled, it can estimate the effects of things that never change (such as education or race), and it is more precise. But it assumes each person's personal effect is unrelated to the regressors, and if that is false it gives the wrong answer however much data you have. Fixed effects removes the personal effect altogether, so it is right either way. The Hausman test asks whether the two sets of estimates differ by more than chance. In the wage panel they do, so fixed effects is preferred.**"
+      }
+     ],
+     "words": 101,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
       {
        "t": "callout",
        "kind": "info",
@@ -180,7 +187,7 @@
        "folded": false
       }
      ],
-     "words": 111,
+     "words": 30,
      "symbols": []
     }
    ]
@@ -195,10 +202,14 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "If random effects are present, the random effects estimator is preferred because it (1) takes into account the random sampling by which the data were obtained; (2) can estimate the effects of individually time-invariant variables, such as education or race; and (3) is a GLS estimator, whereas fixed effects is least squares on transformed data that ignores the error structure, so random effects is more efficient in large samples ([Random Effects Model](note:random-effects-model))."
+       "md": "When personal effects are present and the random effects assumptions hold, random effects is the better choice because it ([Random Effects Model](note:random-effects-model)):"
+      },
+      {
+       "t": "prose",
+       "md": "1. **matches the sampling:** the people really were drawn at random from a population;\n2. **keeps time-invariant variables:** it can estimate the effect of education or race, which fixed effects wipes out;\n3. **is more efficient:** it is a GLS estimator that uses the error structure, while fixed effects just runs OLS on demeaned data, so random effects has smaller variances in large samples."
       }
      ],
-     "words": 72,
+     "words": 86,
      "symbols": []
     },
     {
@@ -206,18 +217,22 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "But if $v_{it} = u_i + e_{it}$ is correlated with a regressor, random effects is biased and inconsistent. The problem is common, because $u_i$ may well be correlated with the regressors: in a wage equation, the unmeasured ability in $u_i$ is likely related to education. Averaging the model over time and subtracting, as in fixed effects,"
-      },
-      {
-       "t": "math",
-       "tex": "y_{it} - \\bar y_i = \\beta_2(x_{2it} - \\bar x_{2i}) + \\beta_3(x_{3it} - \\bar x_{3i}) + (e_{it} - \\bar e_i) ,"
+       "md": "**Where it fails.** Random effects puts the personal effect $u_i$ inside the error, $v_{it} = u_i + e_{it}$. If $u_i$ is correlated with a regressor, the regressor is correlated with the error, and random effects is biased and inconsistent. This is a real risk: in a wage equation, $u_i$ includes unmeasured ability, which probably goes with more education."
       },
       {
        "t": "prose",
-       "md": "removes $u_i$ along with $\\bar\\beta_1$, so fixed effects is consistent whether or not $u_i$ is correlated with the regressors ([Fixed Effects Regression](note:fixed-effects-regression))."
+       "md": "**Why fixed effects survives.** Fixed effects subtracts each person's averages. Because $u_i$ is the same in every year, it equals its own average and disappears, along with the common intercept $\\bar\\beta_1$:"
+      },
+      {
+       "t": "math",
+       "tex": "y_{it} - \\bar y_i = \\beta_2(x_{2it} - \\bar x_{2i}) + \\beta_3(x_{3it} - \\bar x_{3i}) + (e_{it} - \\bar e_i) ."
+      },
+      {
+       "t": "prose",
+       "md": "Only $e_{it}$ is left in the error, so fixed effects is consistent whether or not $u_i$ is correlated with the regressors ([Fixed Effects Regression](note:fixed-effects-regression))."
       }
      ],
-     "words": 68,
+     "words": 101,
      "symbols": [
       "$x$",
       "$v$, $\\hat v$",
@@ -282,18 +297,26 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "$H_0$: $u_i$ is uncorrelated with the regressors, so both estimators are consistent and random effects is preferred; $H_1$: it is correlated, so only fixed effects is consistent ([Hausman Test](note:hausman-test)). For a single coefficient $\\beta_k$,"
-      },
-      {
-       "t": "math",
-       "tex": "t = \\frac{b_{FE,k} - b_{RE,k}}{\\sqrt{\\widehat{\\mathrm{Var}}(b_{FE,k}) - \\widehat{\\mathrm{Var}}(b_{RE,k})}} = \\frac{b_{FE,k} - b_{RE,k}}{\\sqrt{se(b_{FE,k})^2 - se(b_{RE,k})^2}} ."
+       "md": "The test compares the two estimates ([Hausman Test](note:hausman-test)):"
       },
       {
        "t": "prose",
-       "md": "The denominator is a *difference* of variances, because of a result due to Hausman."
+       "md": "- **$H_0$:** $u_i$ is uncorrelated with the regressors. Both estimators are consistent, so they should be close, and random effects (more precise) is preferred.\n- **$H_1$:** $u_i$ is correlated with the regressors. Only fixed effects is consistent, so the two can differ a lot."
+      },
+      {
+       "t": "prose",
+       "md": "A large gap between them is therefore evidence against $H_0$. For one coefficient $\\beta_k$ the test statistic is"
+      },
+      {
+       "t": "math",
+       "tex": "t = \\frac{b_{FE,k} - b_{RE,k}}{\\sqrt{\\widehat{\\mathrm{Var}}(b_{FE,k}) - \\widehat{\\mathrm{Var}}(b_{RE,k})}} = \\frac{b_{FE,k} - b_{RE,k}}{\\sqrt{se(b_{FE,k})^2 - se(b_{RE,k})^2}} ,"
+      },
+      {
+       "t": "prose",
+       "md": "compared with the usual normal critical values (1.96 at 5%)."
       }
      ],
-     "words": 44,
+     "words": 75,
      "symbols": [
       "$H$",
       "$t$",
@@ -305,6 +328,19 @@
     },
     {
      "id": "2-the-hausman-test-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Notice the *minus* sign under the square root. Normally the variance of a difference adds the variances, but these two estimates come from the same data and are strongly correlated. Hausman showed that, under $H_0$, the covariance between an efficient estimator and any other consistent estimator equals the efficient one's variance. The derivation shows what that does:"
+      }
+     ],
+     "words": 56,
+     "symbols": [
+      "$H$"
+     ]
+    },
+    {
+     "id": "2-the-hausman-test-3",
      "blocks": [
       {
        "t": "derive",
@@ -362,18 +398,18 @@
      ]
     },
     {
-     "id": "2-the-hausman-test-3",
+     "id": "2-the-hausman-test-4",
      "blocks": [
       {
        "t": "prose",
-       "md": "Because random effects is efficient under $H_0$, $\\widehat{\\mathrm{Var}}(b_{FE,k}) - \\widehat{\\mathrm{Var}}(b_{RE,k}) > 0$ is expected."
+       "md": "Random effects is the more precise estimator under $H_0$, so the fixed effects variance should be the larger one and the difference under the square root should be positive."
       },
       {
        "t": "prose",
        "md": "**Example.** For $SOUTH$ in the wage equation, $b_{FE} = -0.01632$ (se 0.03615) and $b_{RE} = -0.08181$ (se 0.02241)."
       }
      ],
-     "words": 21,
+     "words": 41,
      "symbols": [
       "$H$",
       "$N$, $T$",
@@ -381,7 +417,7 @@
      ]
     },
     {
-     "id": "2-the-hausman-test-4",
+     "id": "2-the-hausman-test-5",
      "blocks": [
       {
        "t": "check",
@@ -415,21 +451,21 @@
      ]
     },
     {
-     "id": "2-the-hausman-test-5",
+     "id": "2-the-hausman-test-6",
      "blocks": [
       {
        "t": "prose",
-       "md": "Jointly over the six slope coefficients (experience, tenure, their squares, south and union), the $\\chi^2$ form gives $H = 36.22$ on 6 degrees of freedom, $p = 2.5 \\times 10^{-6}$ (the notebook computes it by hand in Python and with `phtest` in R, with the same result). Random effects is rejected."
+       "md": "**All coefficients at once.** Testing the six slope coefficients together (experience, tenure, their squares, south and union) uses a $\\chi^2$ version of the same idea. It gives $H = 36.22$ on 6 degrees of freedom, $p = 2.5 \\times 10^{-6}$. The notebook computes it by hand in Python and with `phtest` in R, with the same result. Random effects is rejected."
       }
      ],
-     "words": 42,
+     "words": 52,
      "symbols": [
       "$H$",
       "$\\chi^2_{(J)}$"
      ]
     },
     {
-     "id": "2-the-hausman-test-6",
+     "id": "2-the-hausman-test-7",
      "blocks": [
       {
        "t": "check",
@@ -470,19 +506,15 @@
      ]
     },
     {
-     "id": "2-the-hausman-test-7",
+     "id": "2-the-hausman-test-8",
      "blocks": [
       {
        "t": "prose",
-       "md": "**A caution.** The $t$ form and its $\\chi^2$ equivalent are not valid with cluster-robust standard errors, because the result $\\mathrm{Var}(b_{FE,k} - b_{RE,k}) = \\mathrm{Var}(b_{FE,k}) - \\mathrm{Var}(b_{RE,k})$ relies on random effects being efficient, which is not assumed when errors are clustered."
+       "md": "**A caution.** Do not use this test with cluster-robust standard errors. The \"difference of variances\" formula relies on random effects being the efficient estimator, and clustering is used precisely when we do not assume that."
       }
      ],
-     "words": 31,
-     "symbols": [
-      "$\\chi^2_{(J)}$",
-      "$t$",
-      "$\\beta_{1i}$, $b_{1i}$"
-     ]
+     "words": 35,
+     "symbols": []
     }
    ]
   },

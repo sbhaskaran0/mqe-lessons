@@ -1,0 +1,329 @@
+{
+ "slug": "tobit-model",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent outcome",
+   "kind": "Latent",
+   "typical": "Desired hours",
+   "keys": [
+    "y*"
+   ]
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ]
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ]
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ]
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ]
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ]
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ]
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ]
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ]
+  },
+  {
+   "tex": "$\\lambda(z)$",
+   "meaning": "Inverse Mills ratio $\\phi(z)/\\Phi(z)$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ]
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$N$",
+   "meaning": "Sample size",
+   "kind": "Data",
+   "typical": "—",
+   "keys": [
+    "N"
+   ],
+   "from": "maximum-likelihood-estimation"
+  }
+ ],
+ "sections": [
+  {
+   "id": "in-plain-english",
+   "heading": "In plain English",
+   "role": "intuition",
+   "steps": [
+    {
+     "id": "in-plain-english-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Hours worked by married women are zero for many and positive for the rest. A wish to work that is \"less than zero\" shows up as exactly zero, so the data pile up at the limit. A straight line through such data is pulled flat: the zeros at low values of the explanatory variable hold the line up, and the slope comes out too small. Tobit treats the zeros as women whose underlying desire to work fell below the threshold, and uses both pieces of information: how likely a zero is, and how large the positive values are. A related but different problem arises when the zeros are not in the sample at all: that is truncation, not censoring."
+      },
+      {
+       "t": "callout",
+       "kind": "why",
+       "title": "Why it matters",
+       "md": "Spending, hours, donations and other outcomes with many zeros need it, and its marginal effects must be scaled before being read as effects on the observed outcome.",
+       "folded": false
+      }
+     ],
+     "words": 149,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "definition",
+   "heading": "Definition",
+   "role": "definition",
+   "steps": [
+    {
+     "id": "definition-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "y_i^{*} = \\beta_1 + \\beta_2x_i + e_i, \\quad e_i \\sim N(0, \\sigma^2), \\qquad y_i = \\begin{cases} 0 & y_i^{*} \\le 0 \\\\ y_i^{*} & y_i^{*} > 0 \\end{cases}"
+      },
+      {
+       "t": "prose",
+       "md": "Likelihood: censored observations contribute $\\Pr(y_i = 0) = 1 - \\Phi\\big((\\beta_1 + \\beta_2x_i)/\\sigma\\big)$, the others the normal density,"
+      },
+      {
+       "t": "math",
+       "tex": "L = \\prod_{y_i = 0}\\Big[1 - \\Phi\\Big(\\tfrac{\\beta_1 + \\beta_2x_i}{\\sigma}\\Big)\\Big] \\times \\prod_{y_i > 0}\\frac{1}{\\sigma}\\phi\\Big(\\tfrac{y_i - \\beta_1 - \\beta_2x_i}{\\sigma}\\Big)."
+      }
+     ],
+     "words": 9,
+     "symbols": [
+      "$y_i^{*}$",
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$L$, $\\ln L$",
+      "$N$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why-ols-fails",
+   "heading": "Why OLS fails",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "why-ols-fails-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "$E(y \\mid x) = \\Pr(y > 0 \\mid x)\\,E(y \\mid x, y > 0) = \\Phi(z)\\,[\\beta_1 + \\beta_2x + \\sigma\\lambda(z)]$, a nonlinear function of $x$. OLS fits a line to it and omits the nonlinear part, so it is biased and inconsistent, usually with a slope too small in magnitude. Dropping the zeros does not help: the positive observations have $E(e \\mid y > 0) = \\sigma\\lambda(z) \\ne 0$, correlated with $x$."
+      }
+     ],
+     "words": 41,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marginal-effects",
+   "heading": "Marginal effects",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "marginal-effects-1",
+     "blocks": [
+      {
+       "t": "math",
+       "tex": "\\frac{\\partial E(y \\mid x)}{\\partial x} = \\beta_2\\Phi(z) ."
+      },
+      {
+       "t": "prose",
+       "md": "**McDonald-Moffitt decomposition**: $\\frac{\\partial E(y \\mid x)}{\\partial x} = \\Pr(y > 0)\\frac{\\partial E(y \\mid x, y > 0)}{\\partial x} + E(y \\mid x, y > 0)\\frac{\\partial \\Pr(y > 0)}{\\partial x}$, the effect on those already positive (intensive margin, $\\beta_2\\Phi(z)[1 - \\lambda(z)(z + \\lambda(z))]$) plus the effect of moving people from zero to positive (extensive margin, $E(y \\mid y > 0)\\,\\phi(z)\\beta_2/\\sigma$)."
+      }
+     ],
+     "words": 22,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$\\lambda(z)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "censored-versus-truncated",
+   "heading": "Censored versus truncated",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "censored-versus-truncated-1",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| | Censored | Truncated |\n| --- | --- | --- |\n| Limit observations in the sample | Yes, with their $x$ | No |\n| Likelihood | Probability for $y = 0$, density for $y > 0$ | Truncated density $\\phi(\\cdot)/[\\sigma\\Phi(z)]$ for every observation |\n| Efficiency | More information | Less |"
+      }
+     ],
+     "words": 28,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "worked-examples",
+   "heading": "Worked examples",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "worked-examples-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Monte Carlo** ($y^{*} = -9 + x + e$, $\\sigma = 4$, 200 observations, half censored): OLS on all data $\\hat y = -2.15 + 0.516x$; on the positive half $-3.14 + 0.639x$; Tobit $-10.28 + 1.049x$, close to the truth."
+      },
+      {
+       "t": "prose",
+       "md": "**Hours of married women** (753, 325 at zero): Tobit $\\hat\\beta_{EDUC} = 73.29$, $\\hat\\sigma = e^{7.0332} = 1{,}134$. For a woman with 12.29 years of education, 10.63 years of experience, aged 42.54 with one young child, $z = -0.350$ and $\\Phi(z) = 0.363$, so another year of education raises expected hours by $73.29 \\times 0.363 = 26.6$: 7.8 hours from women already working, 18.8 from new entrants."
+      }
+     ],
+     "words": 71,
+     "symbols": [
+      "$y_i^{*}$",
+      "$x_i$",
+      "$\\sigma$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "common-mistakes",
+   "heading": "Common mistakes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "common-mistakes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- Reporting the latent $\\beta_2$ as the effect on observed hours.\n- Running OLS on the positive observations only.\n- Confusing censoring (zeros observed) with truncation (zeros missing)."
+      }
+     ],
+     "words": 27,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "heading": "Links",
+   "role": "other",
+   "steps": [
+    {
+     "id": "links-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- [Maximum Likelihood Estimation](note:maximum-likelihood-estimation) · [Heckman Selection Model](note:heckman-selection-model) · [Probit and Logit Models](note:probit-and-logit-models) · [Top Coding](note:top-coding) · [Consistency and Probability Limits](note:consistency-and-probability-limits)"
+      }
+     ],
+     "words": 17,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

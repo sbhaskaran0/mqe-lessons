@@ -51,47 +51,6 @@
     "M"
    ],
    "from": "identification-in-simultaneous-equations"
-  },
-  {
-   "tex": "$y$",
-   "meaning": "Outcome",
-   "kind": "Data",
-   "typical": "—",
-   "keys": [
-    "y"
-   ],
-   "from": "instrumental-variables-and-2sls"
-  },
-  {
-   "tex": "$x$",
-   "meaning": "Endogenous explanatory variable",
-   "kind": "Data",
-   "typical": "—",
-   "keys": [
-    "x"
-   ],
-   "from": "instrumental-variables-and-2sls"
-  },
-  {
-   "tex": "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$",
-   "meaning": "IV estimates and the OLS slope",
-   "kind": "Estimator",
-   "typical": "—",
-   "keys": [
-    "hat(beta)",
-    "b"
-   ],
-   "from": "instrumental-variables-and-2sls"
-  },
-  {
-   "tex": "$r_{zx}$",
-   "meaning": "Sample correlation of $z$ and $x$",
-   "kind": "Statistic",
-   "typical": "0.39",
-   "keys": [
-    "r"
-   ],
-   "from": "instrumental-variables-and-2sls"
   }
  ],
  "sections": [
@@ -105,7 +64,7 @@
      "blocks": [
       {
        "t": "prose",
-       "md": "**The truffle market puts the whole method to work. Demand depends on price, the price of a substitute and income; supply depends on price and the price of a factor of production. Each curve leaves out a variable that shifts the other, so both are identified, and two-stage least squares estimates a downward-sloping demand curve and an upward-sloping supply curve.**"
+       "md": "**The truffle market puts the whole method to work. Demand depends on the price, the price of a substitute and income. Supply depends on the price and the price of an input. Each curve leaves out a variable that shifts the other curve, so both are identified, and two-stage least squares finds a demand curve that slopes down and a supply curve that slopes up.**"
       },
       {
        "t": "callout",
@@ -115,7 +74,7 @@
        "folded": false
       }
      ],
-     "words": 101,
+     "words": 106,
      "symbols": []
     }
    ]
@@ -137,15 +96,19 @@
        "tex": "\\text{Supply: } Q_i = \\beta_1 + \\beta_2P_i + \\beta_3PF_i + e_{si}"
       },
       {
-       "t": "prose",
-       "md": "$Q$ is the quantity traded (ounces) and $P$ the market price per ounce, both endogenous. The exogenous variables are $PS$, the price of a substitute for truffles, and $DI$, per-capita disposable income, which shift demand, and $PF$, the price of a factor of production, which shifts supply. Demand should slope down ($\\alpha_2 < 0$); a dearer substitute and higher income raise demand ($\\alpha_3, \\alpha_4 > 0$); a dearer factor reduces supply ($\\beta_3 < 0$)."
+       "t": "table",
+       "md": "| Variable | Meaning | Role | Expected sign |\n| --- | --- | --- | --- |\n| $Q$ | Quantity traded (ounces) | Endogenous | — |\n| $P$ | Market price per ounce | Endogenous | Demand $\\alpha_2 < 0$, supply $\\beta_2 > 0$ |\n| $PS$ | Price of a substitute | Exogenous, shifts demand | $\\alpha_3 > 0$: a dearer substitute raises demand |\n| $DI$ | Disposable income per person | Exogenous, shifts demand | $\\alpha_4 > 0$ |\n| $PF$ | Price of an input to production | Exogenous, shifts supply | $\\beta_3 < 0$: a dearer input reduces supply |"
       },
       {
        "t": "prose",
-       "md": "With $M = 2$, each equation needs at least one exclusion ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)). Demand excludes $PF$: exactly identified. Supply excludes $PS$ and $DI$: overidentified."
+       "md": "With $M = 2$ equations, each needs at least one excluded variable ([Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)):"
+      },
+      {
+       "t": "prose",
+       "md": "- Demand leaves out $PF$: one exclusion, **exactly identified**.\n- Supply leaves out $PS$ and $DI$: two exclusions, **overidentified**."
       }
      ],
-     "words": 79,
+     "words": 82,
      "symbols": [
       "$Q$, $P$",
       "$\\alpha_1$, $\\alpha_2$, $\\alpha_3$",
@@ -214,10 +177,18 @@
       },
       {
        "t": "prose",
-       "md": "All three shift the equilibrium price in the expected direction: a dearer substitute and higher income raise demand and so price; a dearer factor reduces supply and so raises price ([Simultaneous Equations Model](note:simultaneous-equations-model)). Strength matters here as in [Econ 430 L16 Specification Tests for Instrumental Variables](note:econ-430-l16-specification-tests-for-instrumental-variables): $PF$ must be significant in this equation for the demand curve to be estimated reliably."
+       "md": "All three push the equilibrium price the expected way ([Simultaneous Equations Model](note:simultaneous-equations-model)):"
+      },
+      {
+       "t": "prose",
+       "md": "- a dearer substitute or higher income raises demand, and so the price;\n- a dearer input reduces supply, and so raises the price."
+      },
+      {
+       "t": "prose",
+       "md": "As in [Econ 430 L16 Specification Tests for Instrumental Variables](note:econ-430-l16-specification-tests-for-instrumental-variables), the instrument must be strong: $PF$ has to be clearly significant in this equation for the demand curve to be estimated reliably."
       }
      ],
-     "words": 72,
+     "words": 79,
      "symbols": [
       "$Q$, $P$"
      ]
@@ -274,17 +245,16 @@
       },
       {
        "t": "prose",
-       "md": "Every sign matches theory. A $1 rise in the price per ounce lowers the quantity demanded by 0.37 ounces and raises the quantity supplied by 0.34 ounces, holding the shifters fixed. Higher income and a dearer substitute raise demand; a dearer factor cuts supply by about one ounce per $1."
+       "md": "Every sign matches theory. Reading the coefficients, each with the other variables held fixed:"
+      },
+      {
+       "t": "prose",
+       "md": "- **Moving along the curves:** a \\$1 rise in the price per ounce lowers the quantity demanded by 0.37 ounces and raises the quantity supplied by 0.34 ounces.\n- **Shifting demand:** higher income and a dearer substitute raise the quantity demanded at every price.\n- **Shifting supply:** each \\$1 rise in the input price cuts the quantity supplied by about 1 ounce at every price."
       }
      ],
-     "words": 6,
+     "words": 81,
      "symbols": [
-      "$Q$, $P$",
-      "$e_d$, $e_s$",
-      "$y$",
-      "$x$",
-      "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$",
-      "$r_{zx}$"
+      "$Q$, $P$"
      ]
     },
     {
@@ -293,14 +263,14 @@
       {
        "t": "check",
        "kind": "numeric",
-       "prompt": "In the 2SLS supply equation $\\hat Q = 20.033 + 0.338P - 1.001PF$, the factor price rises by $2 with the market price unchanged. What happens to the quantity supplied?",
+       "prompt": "In the 2SLS supply equation $\\hat Q = 20.033 + 0.338P - 1.001PF$, the factor price rises by \\$2 with the market price unchanged. What happens to the quantity supplied?",
        "answer": -2.002,
        "tol": 0.005,
        "wrong": [
         {
          "answer": 0.676,
          "tol": 0.005,
-         "md": "that is the effect of a $2 rise in the *market* price"
+         "md": "that is the effect of a \\$2 rise in the *market* price"
         },
         {
          "answer": 2.002,

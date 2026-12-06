@@ -1,0 +1,122 @@
+{
+ "slug": "poisson-count-model",
+ "notation": [
+  {
+   "tex": "$Y$, $y_i$",
+   "meaning": "Count",
+   "kind": "Data",
+   "typical": "Arrests, days",
+   "keys": [
+    "Y",
+    "y"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\lambda$, $\\lambda_i$",
+   "meaning": "Mean count (= variance under Poisson)",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$D_i$",
+   "meaning": "Indicator variable",
+   "kind": "Data",
+   "typical": "Urgent admission",
+   "keys": [
+    "D"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Coefficients on the log scale",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "beta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\delta$",
+   "meaning": "Coefficient on an indicator",
+   "kind": "Parameter",
+   "typical": "0.333",
+   "keys": [
+    "delta"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$\\phi$",
+   "meaning": "Dispersion factor $\\mathrm{Var}(y)/E(y)$ (quasi-Poisson)",
+   "kind": "Parameter",
+   "typical": "1.52",
+   "keys": [
+    "phi"
+   ],
+   "from": "poisson-regression"
+  }
+ ],
+ "sections": [
+  {
+   "id": "widget",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "widget-1",
+     "blocks": [
+      {
+       "t": "interactive",
+       "widget": "poisson-counts-and-overdispersion"
+      }
+     ],
+     "words": 0,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$\\phi$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes",
+   "heading": "Notes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "notes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The model behind [Poisson Counts and Overdispersion](note:poisson-counts-and-overdispersion). Place that view, not this note."
+      },
+      {
+       "t": "prose",
+       "md": "- **Model.** [Poisson Regression](note:poisson-regression): $E(y \\mid D) = \\exp(\\beta_1 + \\delta D)$. The comparison is a negative binomial with the same mean $\\lambda$ and variance $\\phi\\lambda$: $r = \\lambda/(\\phi - 1)$, $q = 1/\\phi$, $\\Pr(y = k) = \\frac{\\Gamma(k + r)}{\\Gamma(r)k!}q^r(1 - q)^k$.\n- **Defaults.** The hospital-stay model for an elective female patient: $\\hat\\beta_1 = 1.4914$ (4.44 days for PTCA), $\\hat\\delta = 0.9574$ for CABG; $\\phi = 1.52$ is the dispersion factor estimated for the arrest data, used here only as an illustration.\n- **Tests.** $e^{1.4914} = 4.443$, $e^{0.9574} = 2.605$ (a 160% longer stay); $\\Pr(0) = e^{-4.443} = 0.0118$ under Poisson and $q^r = 0.0279$ under the overdispersed comparison."
+      }
+     ],
+     "words": 74,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\lambda$, $\\lambda_i$",
+      "$D_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\delta$",
+      "$\\phi$"
+     ]
+    }
+   ]
+  }
+ ]
+}
