@@ -457,14 +457,10 @@
       },
       {
        "t": "prose",
-       "md": "Because $r_{zx}^2 < 1$, IV is less efficient than least squares, and much less if the instrument is weak ([Weak Instruments](note:weak-instruments)). The error variance is estimated from the IV residuals of the original equation, $\\hat\\sigma^2_{IV} = \\frac{1}{N-2}\\sum (y_i - \\hat\\beta_1 - \\hat\\beta_2x_i)^2$."
-      },
-      {
-       "t": "prose",
-       "md": "The additional example computes this by hand: wage on education with the father's schooling as the instrument gives $\\widehat{\\mathrm{Cov}}(z, y)/\\widehat{\\mathrm{Cov}}(z, x) = 0.0592$ against the OLS $\\widehat{\\mathrm{Cov}}(x, y)/\\widehat{\\mathrm{Var}}(x) = 0.1086$, matching the packaged routines."
+       "md": "Here $\\mathrm{Var}(b_2)$ is the OLS variance, and $r_{zx}$ is the sample **correlation** between the instrument $z$ and the regressor $x$, a number between $-1$ and 1. The formula uses its **square**, $r_{zx}^2$. (With a single regressor, the squared correlation equals the $R^2$ from regressing $x$ on $z$ alone, so $r_{zx}^2$ is the share of the variation in $x$ that the instrument explains. The correlation itself is not an $R^2$.) So IV's variance is the OLS variance divided by $r_{zx}^2$, and its standard error is the OLS standard error divided by $|r_{zx}|$."
       }
      ],
-     "words": 78,
+     "words": 99,
      "symbols": [
       "$Y$, $y_i$",
       "$\\sigma^2$",
@@ -472,14 +468,34 @@
       "$\\hat\\beta_1$, $\\hat\\beta_2$",
       "$x$, $z$",
       "$e$",
-      "$N$",
-      "$\\hat{\\sigma}$",
       "$r_{zx}$",
       "$\\bar{x}$, $\\bar{y}$"
      ]
     },
     {
      "id": "2-instruments-and-the-iv-estimator-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Because $r_{zx}^2 < 1$, IV is less efficient than least squares, and much less if the instrument is weak ([Weak Instruments](note:weak-instruments)). The error variance is estimated from the IV residuals of the original equation, $\\hat\\sigma^2_{IV} = \\frac{1}{N-2}\\sum (y_i - \\hat\\beta_1 - \\hat\\beta_2x_i)^2$."
+      },
+      {
+       "t": "prose",
+       "md": "The additional example computes this by hand: wage on education with the father's schooling as the instrument gives $\\widehat{\\mathrm{Cov}}(z, y)/\\widehat{\\mathrm{Cov}}(z, x) = 0.0592$ against the OLS $\\widehat{\\mathrm{Cov}}(x, y)/\\widehat{\\mathrm{Var}}(x) = 0.1086$, matching the packaged routines."
+      }
+     ],
+     "words": 56,
+     "symbols": [
+      "$Y$, $y_i$",
+      "$\\hat\\beta_1$, $\\hat\\beta_2$",
+      "$x$, $z$",
+      "$N$",
+      "$\\hat{\\sigma}$",
+      "$r_{zx}$"
+     ]
+    },
+    {
+     "id": "2-instruments-and-the-iv-estimator-5",
      "blocks": [
       {
        "t": "check",

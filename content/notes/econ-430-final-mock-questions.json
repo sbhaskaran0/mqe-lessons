@@ -1,0 +1,1804 @@
+{
+ "slug": "econ-430-final-mock-questions",
+ "notation": [
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\lambda(z)$",
+   "meaning": "Inverse Mills ratio $\\phi(z)/\\Phi(z)$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\gamma_1$, $\\gamma_2$",
+   "meaning": "Selection (probit) coefficients",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$u_i$",
+   "meaning": "Selection error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "u"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$N$, $n$",
+   "meaning": "All and selected observations",
+   "kind": "Data",
+   "typical": "753, 428",
+   "keys": [
+    "N",
+    "n"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$\\chi^2_{(J)}$",
+   "meaning": "Chi-square distribution",
+   "kind": "Distribution",
+   "typical": "—",
+   "keys": [
+    "chi"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$R_k^2$",
+   "meaning": "$R^2$ from regressing $x_k$ on the other regressors",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "R"
+   ],
+   "from": "omitted-variable-bias"
+  },
+  {
+   "tex": "$D$, $D_1$, $D_2$",
+   "meaning": "Indicator variables (1 in the group, 0 otherwise)",
+   "kind": "Data",
+   "typical": "$UTOWN$, $BLACK$, $FEMALE$",
+   "keys": [
+    "D"
+   ],
+   "from": "interaction-terms"
+  },
+  {
+   "tex": "$\\sigma$, $\\widehat{\\sigma}$",
+   "meaning": "Standard deviation of the errors and its estimate",
+   "kind": "Parameter / statistic",
+   "typical": "89.5 in the food regression",
+   "keys": [
+    "sigma",
+    "hat(sigma)"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$T$",
+   "meaning": "A random variable with the $t_{N-K}$ distribution",
+   "kind": "Random variable",
+   "typical": "—",
+   "keys": [
+    "T"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$N$, $K$",
+   "meaning": "Observations and estimated coefficients",
+   "kind": "Counts",
+   "typical": "$K = 2$ in simple regression",
+   "keys": [
+    "N",
+    "K"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$H_0$, $H_1$",
+   "meaning": "Null and alternative hypotheses",
+   "kind": "—",
+   "typical": "—",
+   "keys": [
+    "H"
+   ],
+   "from": "hypothesis-tests-on-regression-coefficients"
+  },
+  {
+   "tex": "$A$",
+   "meaning": "Advertising level where the marginal effect equals the marginal cost",
+   "kind": "Constant",
+   "typical": "2.014",
+   "keys": [
+    "A"
+   ],
+   "from": "marginal-effects"
+  },
+  {
+   "tex": "$y_i$, $\\hat{y}_i$",
+   "meaning": "Actual and fitted outcome",
+   "kind": "Data / computed",
+   "typical": "—",
+   "keys": [
+    "y",
+    "hat(y)"
+   ],
+   "from": "coefficient-of-determination"
+  },
+  {
+   "tex": "$\\bar{R}^2$",
+   "meaning": "Adjusted $R^2$",
+   "kind": "Statistic",
+   "typical": "0.369 for the food regression",
+   "keys": [
+    "bar(R)"
+   ],
+   "from": "coefficient-of-determination"
+  },
+  {
+   "tex": "$r_{xy}$",
+   "meaning": "Sample correlation between $x$ and $y$",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "r"
+   ],
+   "from": "coefficient-of-determination"
+  },
+  {
+   "tex": "$t$, $F$",
+   "meaning": "The slope's $t$ statistic and the regression $F$ statistic",
+   "kind": "Statistics",
+   "typical": "—",
+   "keys": [
+    "t",
+    "F"
+   ],
+   "from": "coefficient-of-determination"
+  },
+  {
+   "tex": "$h(\\cdot)$",
+   "meaning": "Variance function",
+   "kind": "Function",
+   "typical": "linear, exponential",
+   "keys": [
+    "h"
+   ],
+   "from": "heteroskedasticity-tests"
+  },
+  {
+   "tex": "$S$",
+   "meaning": "Coefficients in the variance function, intercept included",
+   "kind": "Count",
+   "typical": "2 for BP on income",
+   "keys": [
+    "S"
+   ],
+   "from": "heteroskedasticity-tests"
+  },
+  {
+   "tex": "$G(\\cdot)$",
+   "meaning": "The model's solution: outcomes as a function of inputs",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "G"
+   ],
+   "from": "endogenous-and-exogenous-variables"
+  },
+  {
+   "tex": "$s$, $\\alpha$, $\\delta$",
+   "meaning": "Saving rate, capital share and depreciation rate in the growth example",
+   "kind": "Parameter",
+   "typical": "0.2, 1/3, 0.05",
+   "keys": [
+    "s",
+    "alpha",
+    "delta"
+   ],
+   "from": "endogenous-and-exogenous-variables"
+  },
+  {
+   "tex": "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$",
+   "meaning": "IV estimates and the OLS slope",
+   "kind": "Estimator",
+   "typical": "—",
+   "keys": [
+    "hat(beta)",
+    "b"
+   ],
+   "from": "instrumental-variables-and-2sls"
+  },
+  {
+   "tex": "$M$",
+   "meaning": "Number of equations (= endogenous variables) in the system",
+   "kind": "Index",
+   "typical": "2 for supply and demand",
+   "keys": [
+    "M"
+   ],
+   "from": "identification-in-simultaneous-equations"
+  },
+  {
+   "tex": "$Q$, $P$",
+   "meaning": "Quantity and price",
+   "kind": "Endogenous",
+   "typical": "—",
+   "keys": [
+    "Q",
+    "P"
+   ],
+   "from": "identification-in-simultaneous-equations"
+  },
+  {
+   "tex": "$X$",
+   "meaning": "Income",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "X"
+   ],
+   "from": "identification-in-simultaneous-equations"
+  },
+  {
+   "tex": "$Y$, $y_i$",
+   "meaning": "Count",
+   "kind": "Data",
+   "typical": "Arrests, days",
+   "keys": [
+    "Y",
+    "y"
+   ],
+   "from": "poisson-regression"
+  },
+  {
+   "tex": "$v$, $\\hat v$",
+   "meaning": "First-stage error and residual",
+   "kind": "Exogenous, statistic",
+   "typical": "—",
+   "keys": [
+    "v",
+    "hat(v)"
+   ],
+   "from": "hausman-test"
+  },
+  {
+   "tex": "$i$, $j$, $k$, $\\ell$",
+   "meaning": "Individual and alternatives",
+   "kind": "Index",
+   "typical": "—",
+   "keys": [
+    "i",
+    "j",
+    "k",
+    "ell"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$V_{ij}$",
+   "meaning": "Systematic utility (score)",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "V"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  },
+  {
+   "tex": "$U_{ij}$, $\\epsilon_{ij}$",
+   "meaning": "Random utility and its error",
+   "kind": "Latent",
+   "typical": "—",
+   "keys": [
+    "U",
+    "epsilon"
+   ],
+   "from": "multinomial-and-conditional-logit"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A full practice final in the format of the Fall 2025 paper: **10 short-answer questions worth 75%** (items 1–40, one numbered item per part) and **10 multiple-choice questions worth 25%** (items 41–50). Questions 1–3 and multiple choice 41–43 are pre-midterm material (30%); the rest is post-midterm (70%). The numbers are new; the question types are the ones in [Econ 430 Final Review Guide](note:econ-430-final-review-guide)."
+      }
+     ],
+     "words": 67,
+     "symbols": []
+    },
+    {
+     "id": "intro-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Sit it as an exam:** closed book, calculator, about 2 hours (roughly 9 minutes per short-answer question and 3 per multiple choice). As on the real paper, **show all your work and the formula(s) used**. Assume a 5% significance level, and use 1.96 (two-sided) or 1.645 (one-sided) when no other critical value is given. Then grade yourself with [Econ 430 Final Mock Answers](note:econ-430-final-mock-answers)."
+      }
+     ],
+     "words": 66,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "part-i-short-answer-75",
+   "heading": "Part I: Short answer (75%)",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "part-i-short-answer-75-1",
+     "heading": "Q1: union membership, gender and the return to education",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A wage equation is estimated for $N = 2{,}140$ workers. $WAGE$ is the hourly wage in dollars, $EDUC$ and $EXPER$ are years of education and experience, $FEMALE = 1$ for women and $UNION = 1$ for union members (both 0 otherwise):"
+      },
+      {
+       "t": "math",
+       "tex": "\\widehat{\\ln(WAGE)} = 1.284 + 0.0912\\,EDUC + 0.0310\\,EXPER - 0.00118\\,(EDUC \\times EXPER) - 0.162\\,FEMALE + 0.118\\,UNION + 0.071\\,(FEMALE \\times UNION)"
+      },
+      {
+       "t": "prose",
+       "md": "with standard errors (0.088), (0.0064), (0.0049), (0.00041), (0.024), (0.029) and (0.046) in the same order, and $R^2 = 0.284$."
+      }
+     ],
+     "words": 52,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$R_k^2$",
+      "$D$, $D_1$, $D_2$",
+      "$A$",
+      "$t$, $F$",
+      "$G(\\cdot)$",
+      "$M$",
+      "$Q$, $P$",
+      "$X$",
+      "$U_{ij}$, $\\epsilon_{ij}$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. (a) Holding education and experience fixed, what is the estimated percentage wage difference between women who are union members and women who are not? Give the approximate and the exact figure. → [Interaction Terms](note:interaction-terms)\n2. (b) Test the null hypothesis that union membership has no effect on women's wages, against the alternative that it does. The estimated covariance between the $UNION$ and $FEMALE \\times UNION$ coefficients is $-0.00071$. → [Hypothesis Tests on Regression Coefficients](note:hypothesis-tests-on-regression-coefficients)\n3. (c) Using the same model, compute the estimated effect of one more year of education on the wage for a worker with 10 years of experience. → [Marginal Effects](note:marginal-effects)"
+      }
+     ],
+     "words": 97,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$A$",
+      "$t$, $F$",
+      "$M$",
+      "$U_{ij}$, $\\epsilon_{ij}$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "4. (d) At what level of experience does an extra year of education have zero effect on the wage? Is this economically plausible? → [Marginal Effects](note:marginal-effects)"
+      }
+     ],
+     "words": 25,
+     "symbols": []
+    },
+    {
+     "id": "part-i-short-answer-75-4",
+     "heading": "Q2: fit, overall significance and RESET",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Using $N = 64$ observations, you estimate $y = \\beta_1 + \\beta_2x_2 + \\beta_3x_3 + \\beta_4x_4 + \\beta_5x_5 + e$ and obtain $SSE = 2846.3$. The sample standard deviation of $y$ is $s_y = 11.92$."
+      },
+      {
+       "t": "prose",
+       "md": "5. (a) Compute $R^2$. Note: $SST = s_y^2(N - 1)$. → [Coefficient of Determination](note:coefficient-of-determination)\n6. (b) Compute the $F$ statistic for $H_0\\!: \\beta_2 = \\beta_3 = \\beta_4 = \\beta_5 = 0$. Do you reject? Assume $F_{0.95,4,59} = 2.53$. → [F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)\n7. (c) Adding only $\\hat y^2$ to the model gives $SSE = 2512.8$. Use RESET to test for misspecification. Assume $F_{0.95,1,58} = 4.01$. → [Ramsey RESET](note:ramsey-reset)\n8. (d) Compute the adjusted $R^2$ of the original model, $\\bar R^2 = 1 - \\dfrac{SSE/(N - K)}{SST/(N - 1)}$. → [Coefficient of Determination](note:coefficient-of-determination)"
+      }
+     ],
+     "words": 63,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$R_k^2$",
+      "$T$",
+      "$N$, $K$",
+      "$H_0$, $H_1$",
+      "$y_i$, $\\hat{y}_i$",
+      "$\\bar{R}^2$",
+      "$t$, $F$",
+      "$S$",
+      "$s$, $\\alpha$, $\\delta$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-5",
+     "heading": "Q3: food spending and household size",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For 300 households, weekly food spending ($FOOD$, dollars) is regressed on weekly income ($INCOME$, hundreds of dollars) and household size ($HHSIZE$, number of people): $FOOD = \\beta_1 + \\beta_2INCOME + \\beta_3HHSIZE + e$."
+      },
+      {
+       "t": "prose",
+       "md": "9. (a) Plotted against household size, the least squares residuals spread out more and more as household size rises; against income their spread looks roughly constant. What do these plots suggest? → [Heteroskedasticity Tests](note:heteroskedasticity-tests)\n10. (b) The observations are sorted by descending household size; least squares on the first 150 and on the last 150 gives $SSE_1 = 5.874 \\times 10^5$ and $SSE_2 = 3.912 \\times 10^5$. Use the Goldfeld-Quandt test, stating the null and alternative hypotheses. Assume $F_{0.95,147,147} = 1.31$. → [Heteroskedasticity Tests](note:heteroskedasticity-tests)\n11. (c)(i) The table below gives least squares estimates, least squares with White standard errors, and generalized least squares assuming $\\sigma_i^2 = \\sigma^2 \\times HHSIZE_i$. How does food spending depend on income and household size? → [Generalized Least Squares](note:generalized-least-squares)"
+      }
+     ],
+     "words": 124,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$\\sigma$",
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$D$, $D_1$, $D_2$",
+      "$H_0$, $H_1$",
+      "$t$, $F$",
+      "$S$",
+      "$M$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-6",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| Variable | Coefficient | Std. Error | $t$ | $p$ |\n| --- | --- | --- | --- | --- |\n| *Least squares* | | | | |\n| C | 41.62 | 9.84 | 4.23 | 0.000 |\n| INCOME | 6.84 | 0.71 | 9.63 | 0.000 |\n| HHSIZE | 18.37 | 2.95 | 6.23 | 0.000 |\n| *Least squares, White standard errors* | | | | |\n| C | 41.62 | 8.12 | 5.13 | 0.000 |\n| INCOME | 6.84 | 0.88 | 7.77 | 0.000 |\n| HHSIZE | 18.37 | 3.86 | 4.76 | 0.000 |\n| *Generalized least squares* | | | | |\n| C | 44.05 | 8.47 | 5.20 | 0.000 |\n| INCOME | 6.61 | 0.63 | 10.49 | 0.000 |\n| HHSIZE | 17.92 | 2.41 | 7.44 | 0.000 |"
+      }
+     ],
+     "words": 100,
+     "symbols": [
+      "$p$",
+      "$l$, $t$, $z$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-7",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "12. (c)(ii) In the table of item 11, how do the White standard errors compare with the least squares standard errors? Do they change your assessment of the precision of estimation? → [Heteroskedasticity-Consistent Standard Errors](note:heteroskedasticity-consistent-standard-errors)\n13. (c)(iii) In the table of item 11, is there evidence that the generalized least squares estimates are better? → [Generalized Least Squares](note:generalized-least-squares)"
+      }
+     ],
+     "words": 58,
+     "symbols": []
+    },
+    {
+     "id": "part-i-short-answer-75-8",
+     "heading": "Q4: fixed effects with a variable that never changes",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A panel of $N = 120$ firms observed for $T = 5$ years is used to estimate $y_{it} = \\alpha_i + \\beta_2x_{it} + \\beta_3z_i + u_{it}$, where $x_{it}$ changes over time and $z_i$ (the firm's founding region) does not."
+      },
+      {
+       "t": "prose",
+       "md": "14. (a) Derive the within (fixed effects) transformed model and show what happens to $z_i$. → [Fixed Effects Regression](note:fixed-effects-regression)\n15. (b) With two time-varying slope coefficients in the fixed effects model, pooled least squares gives $SSE = 1843.2$ and the fixed effects model $SSE = 1102.6$. Test whether the firm effects are needed. Assume $F_{0.95,119,478} = 1.26$. → [Fixed Effects Regression](note:fixed-effects-regression)\n16. (c) The researcher's main interest is the effect of $z_i$. Explain why the fixed effects estimator cannot give it, and name an estimator that can, with the assumption it needs. → [Hausman-Taylor Estimator](note:hausman-taylor-estimator)"
+      }
+     ],
+     "words": 103,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$z$",
+      "$E(y \\mid x)$",
+      "$u_i$",
+      "$N$, $n$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$T$",
+      "$t$, $F$",
+      "$S$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-9",
+     "heading": "Q5: loan approvals",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For 1,250 mortgage applications, $APPROVE = 1$ if the loan was approved. A logit model gives the index"
+      },
+      {
+       "t": "math",
+       "tex": "\\hat\\beta_1 + \\hat\\beta_2DTI + \\hat\\beta_3GOOD + \\hat\\beta_4SELFEMP = 2.41 - 3.82\\,DTI + 0.95\\,GOOD - 0.58\\,SELFEMP ,"
+      },
+      {
+       "t": "prose",
+       "md": "where $DTI$ is the debt-to-income ratio (a fraction, 0.35 means 35%), $GOOD = 1$ for a good credit history and $SELFEMP = 1$ for self-employed applicants. The log-likelihood is $-612.40$; without $SELFEMP$ it is $-617.92$."
+      }
+     ],
+     "words": 42,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$L$, $\\ln L$",
+      "$R_k^2$",
+      "$D$, $D_1$, $D_2$",
+      "$T$",
+      "$A$",
+      "$t$, $F$",
+      "$S$",
+      "$G(\\cdot)$",
+      "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$",
+      "$M$",
+      "$Q$, $P$",
+      "$V_{ij}$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-10",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "17. (a) Compute the predicted probability of approval for an applicant with $DTI = 0.35$, good credit and not self-employed. → [Probit and Logit Models](note:probit-and-logit-models)\n18. (b) For that applicant, compute the marginal effect of $DTI$ and say what a 10-point rise in the debt ratio (from 0.35 to 0.45) does, approximately. → [Probit and Logit Models](note:probit-and-logit-models)\n19. (c) Interpret the coefficient on $SELFEMP$ in terms of the odds of approval. → [Probit and Logit Models](note:probit-and-logit-models)\n20. (d) Test whether self-employment affects approval, using a likelihood ratio test. Assume $\\chi^2_{0.95,1} = 3.84$. → [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)\n21. (e) Give two reasons a linear probability model would be a poorer choice for this question. → [Linear Probability Model](note:linear-probability-model)"
+      }
+     ],
+     "words": 106,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$L$, $\\ln L$",
+      "$\\chi^2_{(J)}$",
+      "$D$, $D_1$, $D_2$",
+      "$T$",
+      "$t$, $F$",
+      "$S$",
+      "$M$",
+      "$Q$, $P$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-11",
+     "heading": "Q6: police and crime",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Across 420 cities, a researcher specifies"
+      },
+      {
+       "t": "math",
+       "tex": "CRIME = \\gamma_1 + \\gamma_2POLICE + \\gamma_3INCOME + \\gamma_4UNEMP + \\gamma_5YOUNG + e ,"
+      },
+      {
+       "t": "prose",
+       "md": "where $CRIME$ is crimes per 1,000 residents, $POLICE$ officers per 1,000 residents, $INCOME$ median household income, $UNEMP$ the unemployment rate and $YOUNG$ the share of residents aged 15–24. Cities with more crime tend to hire more police."
+      }
+     ],
+     "words": 41,
+     "symbols": [
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$\\gamma_1$, $\\gamma_2$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$R_k^2$",
+      "$G(\\cdot)$",
+      "$M$",
+      "$Q$, $P$",
+      "$Y$, $y_i$",
+      "$U_{ij}$, $\\epsilon_{ij}$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-12",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "22. (a) Discuss the signs you expect for $\\gamma_2$ to $\\gamma_5$. → [Endogenous and Exogenous Variables](note:endogenous-and-exogenous-variables)\n23. (b) Explain why this equation cannot be consistently estimated by least squares, and in which direction you expect the least squares estimate of $\\gamma_2$ to be biased. → [Endogenous and Exogenous Variables](note:endogenous-and-exogenous-variables)\n24. (c) Two instruments are proposed for $POLICE$: $ELECTION$, equal to 1 in years with a mayoral election (mayors tend to hire police before elections), and $GRANT$, a state police-funding grant allocated by a population formula. Explain how these variables satisfy the logic of instrumental variables. → [Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls)\n25. (d) Is the equation identified? Explain. → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)"
+      }
+     ],
+     "words": 102,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$\\gamma_1$, $\\gamma_2$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$R_k^2$",
+      "$T$",
+      "$A$",
+      "$G(\\cdot)$",
+      "$Q$, $P$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-13",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "26. (e) The first-stage $F$ statistic for the two instruments is 23.4, and the Sargan test's auxiliary regression has $R^2 = 0.0071$. What do these tell you? Assume $\\chi^2_{0.95,1} = 3.84$. → [Overidentifying Restrictions Test](note:overidentifying-restrictions-test)"
+      }
+     ],
+     "words": 28,
+     "symbols": [
+      "$\\chi^2_{(J)}$",
+      "$R_k^2$",
+      "$t$, $F$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-14",
+     "heading": "Q7: advertising and sales",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A researcher models firms' sales and advertising as a system:"
+      },
+      {
+       "t": "math",
+       "tex": "SALES = \\beta_1 + \\beta_2ADVERT + \\beta_3PRICE + \\beta_4INCOME + e"
+      },
+      {
+       "t": "math",
+       "tex": "ADVERT = \\alpha_1 + \\alpha_2SALES + \\alpha_3COMPADV + u"
+      },
+      {
+       "t": "prose",
+       "md": "where $COMPADV$ is competitors' advertising and firms set their advertising budgets partly from their sales."
+      },
+      {
+       "t": "prose",
+       "md": "27. (a) Which variables are endogenous and which exogenous? Write down the general form of the reduced-form equations. You do not need to solve for the reduced-form coefficients. → [Simultaneous Equations Model](note:simultaneous-equations-model)\n28. (b) Is each equation identified? Explain. → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)\n29. (c) Describe, step by step (not as a computer command), how to estimate the advertising equation by two-stage least squares. → [Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls)\n30. (d) Why would least squares applied to the sales equation be inconsistent? → [Simultaneous Equations Model](note:simultaneous-equations-model)"
+      }
+     ],
+     "words": 107,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$u_i$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$R_k^2$",
+      "$D$, $D_1$, $D_2$",
+      "$T$",
+      "$A$",
+      "$S$",
+      "$M$",
+      "$Q$, $P$",
+      "$V_{ij}$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-15",
+     "heading": "Q8: doctor visits",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "For individual $i$, the number of doctor visits in a year follows a Poisson distribution, $\\Pr(Y_i = y_i) = \\dfrac{e^{-\\lambda_i}\\lambda_i^{y_i}}{y_i!}$, with $\\lambda_i = \\exp(\\beta_1 + \\beta_2x_i + \\beta_3d_i)$, where $x_i$ is the number of chronic conditions and $d_i = 1$ for people with insurance."
+      },
+      {
+       "t": "prose",
+       "md": "31. (a) Derive the log-likelihood function for $N$ independent observations. → [Poisson Regression](note:poisson-regression)\n32. (b) Show that the first-order condition for $\\beta_2$ is $\\sum_{i=1}^N (y_i - \\lambda_i)x_i = 0$. → [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)\n33. (c) The estimates are $\\hat\\beta_1 = -0.42$, $\\hat\\beta_2 = 0.137$ and $\\hat\\beta_3 = 0.31$. Interpret $\\hat\\beta_2$ as an exact percentage, and compute the expected number of visits and the probability of no visits for an insured person with 3 chronic conditions. → [Poisson Regression](note:poisson-regression)"
+      }
+     ],
+     "words": 84,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\lambda(z)$",
+      "$N$, $n$",
+      "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$",
+      "$Y$, $y_i$",
+      "$i$, $j$, $k$, $\\ell$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-16",
+     "heading": "Q9: union wages in a panel",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "A panel of 545 men observed for 8 years is used to estimate a log-wage equation by fixed effects and by random effects. For the union coefficient, fixed effects gives 0.0800 (se 0.0193) and random effects 0.1059 (se 0.0179). The joint Hausman test on the five time-varying coefficients gives $\\chi^2_{(5)} = 31.4$, $p = 0.00001$."
+      }
+     ],
+     "words": 53,
+     "symbols": [
+      "$\\chi^2_{(J)}$",
+      "$p$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-17",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "34. (a) State the null and alternative hypotheses of the Hausman test, and compute the Hausman $t$ statistic for the union coefficient. → [Hausman Test](note:hausman-test)\n35. (b) Using the joint test, which model do you choose? Explain what the result says about the individual effects. → [Hausman Test](note:hausman-test)\n36. (c) The random effects variance estimates are $\\hat\\sigma_u = 0.325$ and $\\hat\\sigma_e = 0.351$. Compute the GLS demeaning weight $\\alpha = 1 - \\sigma_e/\\sqrt{T\\sigma_u^2 + \\sigma_e^2}$ and say where random effects sits between pooled least squares and fixed effects. → [Random Effects Model](note:random-effects-model)\n37. (d) The fixed effects output has no coefficients for years of education or for race. Why? → [Fixed Effects Regression](note:fixed-effects-regression)"
+      }
+     ],
+     "words": 95,
+     "symbols": [
+      "$\\sigma$",
+      "$l$, $t$, $z$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$\\sigma$, $\\widehat{\\sigma}$",
+      "$T$"
+     ]
+    },
+    {
+     "id": "part-i-short-answer-75-18",
+     "heading": "Q10: censored spending and selected wages",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "38. (a) Annual spending on home renovation is zero for 38% of households in a survey. Explain why least squares on all households, or on those with positive spending only, gives inconsistent estimates. → [Tobit Model](note:tobit-model)\n39. (b) A Tobit model of renovation spending (thousands of dollars) gives a coefficient of 0.214 on income (thousands of dollars) and, for a typical household, $\\Phi(z) = 0.57$. What is the effect of \\$1,000 more income on expected observed spending? How does it differ from the coefficient itself? → [Tobit Model](note:tobit-model)\n40. (c) Wages are observed only for women who work. Describe the two steps of Heckman's method, and interpret a coefficient of $-0.52$ (standard error 0.19) on the inverse Mills ratio. → [Heckman Selection Model](note:heckman-selection-model)"
+      }
+     ],
+     "words": 119,
+     "symbols": [
+      "$\\Phi$, $\\phi$",
+      "$z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "part-ii-multiple-choice-25",
+   "heading": "Part II: Multiple choice (25%)",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "part-ii-multiple-choice-25-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "41. A model with an intercept and three regressors is fitted to $N = 45$ observations and has $R^2 = 0.38$. Using $F = \\dfrac{R^2/(K - 1)}{(1 - R^2)/(N - K)}$ and $F_{0.95,3,41} = 2.83$, which is correct? → [F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)\n    - (a) $F = 0.61$; do not reject that all slopes are zero\n    - (b) $F = 8.38$; reject that all slopes are zero\n    - (c) $F = 25.1$; reject that all slopes are zero\n    - (d) $F = 8.38$; do not reject, since $R^2 < 0.5$\n    - (e) None of the above"
+      }
+     ],
+     "words": 63,
+     "symbols": [
+      "$N$, $n$",
+      "$R_k^2$",
+      "$N$, $K$",
+      "$t$, $F$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "42. A wage model is tested for heteroskedasticity with Breusch-Pagan, assuming $\\mathrm{var}(e) = \\alpha_1 + \\alpha_2hours + \\alpha_3age + \\alpha_4tenure$. The auxiliary regression prints: Intercept 0.842 (se 0.211), hours 0.0214 (0.0062), age $-0.0081$ (0.0047), tenure 0.0357 (0.0071); \"Residual standard error: 0.912 on 496 degrees of freedom; Multiple R-squared: 0.0947\". Which is correct? → [Heteroskedasticity Tests](note:heteroskedasticity-tests)\n    - (a) $\\chi^2 = 46.97 > 7.81$; reject $H_0$; heteroskedasticity is present\n    - (b) $\\chi^2 = 47.35 > 7.81$; reject $H_0$; heteroskedasticity is present\n    - (c) $\\chi^2 = 47.35 > 7.81$; do not reject $H_0$; heteroskedasticity is not present\n    - (d) $\\chi^2 = 0.0947 < 7.81$; do not reject $H_0$\n    - (e) None of the above"
+      }
+     ],
+     "words": 85,
+     "symbols": [
+      "$e_i$",
+      "$u_i$",
+      "$N$, $n$",
+      "$\\chi^2_{(J)}$",
+      "$l$, $t$, $z$",
+      "$\\alpha_1$, $\\alpha_2$",
+      "$H_0$, $H_1$",
+      "$r_{xy}$",
+      "$h(\\cdot)$",
+      "$s$, $\\alpha$, $\\delta$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "43. A WLS regression with weights $1/x$ prints, for the slope on $x$: coef 0.6412, std err 0.0835. What is the 95% confidence interval for the slope? → [Generalized Least Squares](note:generalized-least-squares)\n    - (a) $[0.5577, 0.7247]$\n    - (b) $[0.4775, 0.8049]$\n    - (c) $[0.5038, 0.7786]$\n    - (d) $[0.6412 \\pm 0.0835^2]$\n    - (e) None of the above"
+      }
+     ],
+     "words": 44,
+     "symbols": [
+      "$x_i$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "44. In a 2SLS regression with one endogenous regressor and one instrument, the first-stage $F$ statistic is 4.1. Which is the most appropriate conclusion? → [Weak Instruments](note:weak-instruments)\n    - (a) The instrument is strong, satisfying the relevance condition\n    - (b) The instrument is weak, so the 2SLS estimate is unreliable and biased toward least squares\n    - (c) The instrument is valid, satisfying the exogeneity condition\n    - (d) The equation is overidentified, so a Sargan test is needed\n    - (e) None of the above"
+      }
+     ],
+     "words": 81,
+     "symbols": [
+      "$t$, $F$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-5",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "45. In the regression-based Hausman test for the endogeneity of $x$, the first-stage residual $\\hat v$ added to the equation has $t = 2.47$, $p = 0.014$. Which is correct? → [Hausman Test](note:hausman-test)\n    - (a) Do not reject $H_0$; $x$ is exogenous, so use least squares\n    - (b) Reject $H_0$; $x$ is endogenous, so use instrumental variables\n    - (c) Reject $H_0$; the instruments are invalid\n    - (d) Reject $H_0$; the instruments are weak\n    - (e) None of the above"
+      }
+     ],
+     "words": 63,
+     "symbols": [
+      "$x_i$",
+      "$p$",
+      "$l$, $t$, $z$",
+      "$H_0$, $H_1$",
+      "$v$, $\\hat v$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-6",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "46. A three-equation system has endogenous $y_1, y_2, y_3$ and exogenous $x_1, x_2, x_3$. Equation 1 is $y_1 = \\alpha_1 + \\alpha_2y_2 + \\alpha_3x_1 + e_1$; equation 2 is $y_2 = \\beta_1 + \\beta_2y_1 + \\beta_3y_3 + \\beta_4x_1 + \\beta_5x_2 + \\beta_6x_3 + e_2$. By the order condition: → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)\n    - (a) Both equations are identified\n    - (b) Equation 1 is overidentified; equation 2 is not identified\n    - (c) Equation 1 is exactly identified; equation 2 is overidentified\n    - (d) Neither equation is identified\n    - (e) None of the above"
+      }
+     ],
+     "words": 62,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\alpha_1$, $\\alpha_2$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-7",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "47. In a logit model the coefficient on $x$ is 0.35. Which statement is correct? → [Probit and Logit Models](note:probit-and-logit-models)\n    - (a) One more unit of $x$ raises the probability that $y = 1$ by 0.35\n    - (b) One more unit of $x$ multiplies the odds that $y = 1$ by $e^{0.35} = 1.42$\n    - (c) One more unit of $x$ raises the probability that $y = 1$ by 35%\n    - (d) The marginal effect of $x$ is $0.35\\,\\Lambda(\\text{index})$\n    - (e) None of the above"
+      }
+     ],
+     "words": 68,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$e_i$",
+      "$\\Lambda$, $\\lambda$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-8",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "48. A multinomial logit of study mode has *full-time* as the base. For *part-time*: intercept $-2.104$, age 0.061, employed 1.215. For *online*: intercept $-3.385$, age 0.094, employed 0.862 (all significant). For an employed 30-year-old, which is correct? → [Multinomial and Conditional Logit](note:multinomial-and-conditional-logit)\n    - (a) Part-time is $e^{1.215} = 3.37$ times as likely as full-time\n    - (b) Part-time is $e^{-2.104 + 0.061 \\times 30 + 1.215} = 2.56$ times as likely as full-time\n    - (c) Online is less likely than part-time because its intercept is more negative, whatever the person's age\n    - (d) Part-time is 1.215 more likely than full-time\n    - (e) None of the above"
+      }
+     ],
+     "words": 95,
+     "symbols": [
+      "$e_i$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-9",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "49. An ordered probit has $\\hat\\beta = 0.42$ and thresholds $\\hat\\mu_1 = -0.85$, $\\hat\\mu_2 = 0.60$. For a person with $x = 1$, what is the probability of the lowest category? → [Ordered Probit](note:ordered-probit)\n    - (a) $\\Phi(-0.85) = 0.198$\n    - (b) $\\Phi(-0.85 + 0.42) = 0.334$\n    - (c) $\\Phi(-0.85 - 0.42) = 0.102$\n    - (d) $1 - \\Phi(0.60 - 0.42) = 0.429$\n    - (e) None of the above"
+      }
+     ],
+     "words": 35,
+     "symbols": [
+      "$x_i$",
+      "$\\Phi$, $\\phi$",
+      "$\\hat\\beta_1$, $\\hat\\beta_2$, $b_2$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-25-10",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "50. A Poisson model of workplace accidents prints `Intercept` $-0.512$, `C(industry)[T.Metal]` 0.405, `C(industry)[T.Textile]` $-0.223$ and `night` 0.318; the industries are Chemical, Metal and Textile, and $night = 1$ for night-shift plants. Which statement is correct? → [Poisson Regression](note:poisson-regression)\n    - (a) Holding the shift fixed, Metal plants' expected accidents are $e^{0.405} = 1.50$ times Chemical plants'\n    - (b) Holding the shift fixed, Metal plants' expected accidents are $e^{0.405 - 0.223} = 1.20$ times Textile plants'\n    - (c) Textile plants have exactly 22.3% fewer expected accidents than Chemical plants\n    - (d) Night-shift plants have 0.318 more expected accidents\n    - (e) None of the above"
+      }
+     ],
+     "words": 98,
+     "symbols": [
+      "$e_i$",
+      "$N$, $n$",
+      "$l$, $t$, $z$",
+      "$h(\\cdot)$",
+      "$i$, $j$, $k$, $\\ell$"
+     ]
+    }
+   ]
+  }
+ ],
+ "practice": {
+  "answers": "econ-430-final-mock-answers",
+  "items": [
+   {
+    "id": "q1",
+    "number": "1",
+    "group": "Q1: union membership, gender and the return to education",
+    "prompt": "(a) Holding education and experience fixed, what is the estimated percentage wage difference between women who are union members and women who are not? Give the approximate and the exact figure. → [Interaction Terms](note:interaction-terms)",
+    "answer": "Holding education and experience fixed, women who are union members earn about **18.9%** more than women who are not (exactly **20.8%**).\n\n*How to get there*\n1. Women in a union: $FEMALE = 1$, $UNION = 1$, so the dummy terms are $-0.162 + 0.118 + 0.071$. Women not in a union: $-0.162$.\n2. Difference $= \\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0.118 + 0.071 = 0.189$ in $\\ln(WAGE)$.\n3. Log on the left: about $100 \\times 0.189 = 18.9\\%$; exactly $100(e^{0.189} - 1) = 20.8\\%$.\n\n*Watch out:* giving 0.118 alone (that is the union premium for *men*), or reporting \"0.189 dollars\".\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#a-indicator-variables-and-interactions).",
+    "rubric": [
+     "Writes both groups' terms; the difference is $\\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0.189$",
+     "About 18.9% higher wage (log model, so a percentage)",
+     "Exact $100(e^{0.189} - 1) = 20.8\\%$",
+     "Holding education and experience fixed"
+    ],
+    "links": [
+     "interaction-terms",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q2",
+    "number": "2",
+    "group": "Q1: union membership, gender and the return to education",
+    "prompt": "(b) Test the null hypothesis that union membership has no effect on women's wages, against the alternative that it does. The estimated covariance between the $UNION$ and $FEMALE \\times UNION$ coefficients is $-0.00071$. → [Hypothesis Tests on Regression Coefficients](note:hypothesis-tests-on-regression-coefficients)",
+    "answer": "$H_0\\!: \\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0$ against $H_1\\!: \\beta_{UNION} + \\beta_{FEMALE \\times UNION} \\ne 0$. $t = 4.82 > 1.96$: **reject**; union membership raises women's wages.\n\n*How to get there*\n1. $se(b_6 + b_7) = \\sqrt{se_6^2 + se_7^2 + 2\\mathrm{Cov}} = \\sqrt{0.029^2 + 0.046^2 + 2(-0.00071)} = \\sqrt{0.001537} = 0.0392$.\n2. $t = 0.189/0.0392 = 4.82$.\n3. Large sample: compare with 1.96. $4.82 > 1.96$, reject $H_0$ at 5%.\n\n*Watch out:* dropping the covariance gives $se = 0.0544$ and $t = 3.48$: still a rejection here, but the wrong formula loses marks.\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#a-indicator-variables-and-interactions), recipe step 3.",
+    "rubric": [
+     "States $H_0$ and $H_1$ on the sum of the two coefficients",
+     "$se = \\sqrt{\\mathrm{Var} + \\mathrm{Var} + 2\\mathrm{Cov}} = 0.0392$, using the given covariance",
+     "$t = 4.82$ compared with 1.96",
+     "Reject: union membership affects women's wages"
+    ],
+    "links": [
+     "hypothesis-tests-on-regression-coefficients",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q3",
+    "number": "3",
+    "group": "Q1: union membership, gender and the return to education",
+    "prompt": "(c) Using the same model, compute the estimated effect of one more year of education on the wage for a worker with 10 years of experience. → [Marginal Effects](note:marginal-effects)",
+    "answer": "About **7.9%** per extra year of education at 10 years of experience.\n\n*How to get there*\n1. $\\partial\\ln(WAGE)/\\partial EDUC = \\beta_2 + \\beta_4EXPER = 0.0912 - 0.00118 \\times EXPER$.\n2. At $EXPER = 10$: $0.0912 - 0.0118 = 0.0794$.\n3. Log on the left: about $7.94\\%$ higher wage per year of education.\n\n*Watch out:* reporting 0.0912 (ignores the interaction) or 0.0794 \"dollars\".\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#b-log-models-with-a-continuous-interaction).",
+    "rubric": [
+     "Differentiates: $\\beta_2 + \\beta_4 EXPER$",
+     "$0.0912 - 0.00118 \\times 10 = 0.0794$",
+     "Reads it as about 7.9% higher wage per year of education"
+    ],
+    "links": [
+     "marginal-effects",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q4",
+    "number": "4",
+    "group": "Q1: union membership, gender and the return to education",
+    "prompt": "(d) At what level of experience does an extra year of education have zero effect on the wage? Is this economically plausible? → [Marginal Effects](note:marginal-effects)",
+    "answer": "Zero at $EXPER = 0.0912/0.00118 = 77.3$ years. **Not plausible**: no one has 77 years of work experience, so the zero point lies far outside the data. The interaction is significant ($t = -0.00118/0.00041 = -2.88$), so the return to education does fall with experience, but the straight-line interaction should not be extrapolated that far.\n\n*How to get there*\n1. Set $0.0912 - 0.00118\\,EXPER = 0$ and solve.\n2. Compare with a realistic range (0–45 years).\n3. Check the interaction's significance before drawing conclusions.\n\n*Watch out:* dividing the other way ($0.00118/0.0912$), or calling 77 years plausible.\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#b-log-models-with-a-continuous-interaction), recipe steps 4–5.",
+    "rubric": [
+     "Sets the marginal effect to zero: $EXPER^{*} = 0.0912/0.00118 = 77.3$",
+     "Not plausible: far beyond any working life, outside the data",
+     "Notes the interaction's significance ($t = -2.88$) and the danger of extrapolating a linear interaction"
+    ],
+    "links": [
+     "marginal-effects",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q5",
+    "number": "5",
+    "group": "Q2: fit, overall significance and RESET",
+    "prompt": "(a) Compute $R^2$. Note: $SST = s_y^2(N - 1)$. → [Coefficient of Determination](note:coefficient-of-determination)",
+    "answer": "$R^2 = 0.682$.\n\n*How to get there*\n1. $SST = s_y^2(N - 1) = 11.92^2 \\times 63 = 8951.4$.\n2. $R^2 = 1 - SSE/SST = 1 - 2846.3/8951.4 = 0.682$.\n\n*Watch out:* $s_y^2 \\times N$ instead of $N - 1$; or using $s_y$ unsquared.\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares).",
+    "rubric": [
+     "$SST = s_y^2(N - 1) = 8951.4$",
+     "$R^2 = 1 - SSE/SST = 0.682$"
+    ],
+    "links": [
+     "coefficient-of-determination",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q6",
+    "number": "6",
+    "group": "Q2: fit, overall significance and RESET",
+    "prompt": "(b) Compute the $F$ statistic for $H_0\\!: \\beta_2 = \\beta_3 = \\beta_4 = \\beta_5 = 0$. Do you reject? Assume $F_{0.95,4,59} = 2.53$. → [F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)",
+    "answer": "$F = 31.6 > 2.53$: **reject** $H_0$; the four regressors are jointly significant.\n\n*How to get there*\n1. $F = \\dfrac{(SST - SSE)/(K - 1)}{SSE/(N - K)} = \\dfrac{(8951.4 - 2846.3)/4}{2846.3/59} = \\dfrac{1526.3}{48.24} = 31.6$.\n2. Compare with $F_{0.95,4,59} = 2.53$.\n\n*Watch out:* dividing by $K = 5$ instead of the 4 slopes; or $N - 4$ in the denominator.\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares), recipe step 4.",
+    "rubric": [
+     "$H_0$: all four slopes are zero",
+     "$F = \\frac{(SST - SSE)/4}{SSE/59} = 31.6$",
+     "Reject, since $31.6 > 2.53$: the model is jointly significant"
+    ],
+    "links": [
+     "f-test-of-joint-hypotheses",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q7",
+    "number": "7",
+    "group": "Q2: fit, overall significance and RESET",
+    "prompt": "(c) Adding only $\\hat y^2$ to the model gives $SSE = 2512.8$. Use RESET to test for misspecification. Assume $F_{0.95,1,58} = 4.01$. → [Ramsey RESET](note:ramsey-reset)",
+    "answer": "$F_{RESET} = 7.70 > 4.01$: **reject** $H_0$ of correct functional form; the model is misspecified.\n\n*How to get there*\n1. $J = 1$ (only $\\hat y^2$ added), $K_U = 5 + 1 = 6$, $N - K_U = 58$.\n2. $F = \\dfrac{(2846.3 - 2512.8)/1}{2512.8/58} = \\dfrac{333.5}{43.32} = 7.70$.\n3. Conclusion: important nonlinear terms or variables are probably missing.\n\n*Watch out:* using $J = 2$ out of habit (last year's paper added two powers; this one adds one).\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares), recipe step 5.",
+    "rubric": [
+     "$H_0$: correct functional form; $J = 1$, $K_U = 6$",
+     "$F = 7.70$ compared with 4.01",
+     "Reject: evidence of misspecification"
+    ],
+    "links": [
+     "ramsey-reset",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q8",
+    "number": "8",
+    "group": "Q2: fit, overall significance and RESET",
+    "prompt": "(d) Compute the adjusted $R^2$ of the original model, $\\bar R^2 = 1 - \\dfrac{SSE/(N - K)}{SST/(N - 1)}$. → [Coefficient of Determination](note:coefficient-of-determination)",
+    "answer": "$\\bar R^2 = 1 - \\dfrac{2846.3/59}{8951.4/63} = 1 - \\dfrac{48.24}{142.09} = 0.660$, a little below $R^2 = 0.682$ because it charges for the four regressors.",
+    "rubric": [
+     "Uses $SSE/(N - K)$ with $N - K = 59$ and $SST/(N - 1)$ with 63",
+     "$\\bar R^2 = 0.660$"
+    ],
+    "links": [
+     "coefficient-of-determination"
+    ]
+   },
+   {
+    "id": "q9",
+    "number": "9",
+    "group": "Q3: food spending and household size",
+    "prompt": "(a) Plotted against household size, the least squares residuals spread out more and more as household size rises; against income their spread looks roughly constant. What do these plots suggest? → [Heteroskedasticity Tests](note:heteroskedasticity-tests)",
+    "answer": "The residuals fan out as household size rises: the error variance grows with household size, so the errors are **heteroskedastic**, related to $HHSIZE$. Against income there is no clear pattern. Least squares is still unbiased, but its usual standard errors are unreliable and it is not efficient.",
+    "rubric": [
+     "Identifies the widening spread as heteroskedasticity",
+     "Links it to household size, not income",
+     "Consequence: usual standard errors wrong, OLS not efficient"
+    ],
+    "links": [
+     "heteroskedasticity-tests"
+    ]
+   },
+   {
+    "id": "q10",
+    "number": "10",
+    "group": "Q3: food spending and household size",
+    "prompt": "(b) The observations are sorted by descending household size; least squares on the first 150 and on the last 150 gives $SSE_1 = 5.874 \\times 10^5$ and $SSE_2 = 3.912 \\times 10^5$. Use the Goldfeld-Quandt test, stating the null and alternative hypotheses. Assume $F_{0.95,147,147} = 1.31$. → [Heteroskedasticity Tests](note:heteroskedasticity-tests)",
+    "answer": "$H_0\\!: \\sigma_1^2 = \\sigma_2^2$ against $H_1\\!: \\sigma_1^2 > \\sigma_2^2$ (group 1 = larger households). $GQ = 1.50 > 1.31$: **reject**; the error variance is larger for larger households.\n\n*How to get there*\n1. $GQ = \\dfrac{SSE_1/(150 - 3)}{SSE_2/(150 - 3)} = \\dfrac{5.874 \\times 10^5}{3.912 \\times 10^5} = 1.50$.\n2. Compare with $F_{0.95,147,147} = 1.31$.\n\n*Watch out:* putting the smaller half on top ($0.67$) or using 150 instead of $150 - 3$ (it cancels here, but write it).\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#d-heteroskedasticity), recipe step 2.",
+    "rubric": [
+     "States $H_0$ and the one-sided $H_1$",
+     "$GQ = \\frac{SSE_1/(n_1 - K)}{SSE_2/(n_2 - K)} = 1.50$",
+     "Reject at 5%: heteroskedasticity related to household size"
+    ],
+    "links": [
+     "heteroskedasticity-tests",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q11",
+    "number": "11",
+    "group": "Q3: food spending and household size",
+    "prompt": "(c)(i) The table below gives least squares estimates, least squares with White standard errors, and generalized least squares assuming $\\sigma_i^2 = \\sigma^2 \\times HHSIZE_i$. How does food spending depend on income and household size? → [Generalized Least Squares](note:generalized-least-squares)\n\n| Variable | Coefficient | Std. Error | $t$ | $p$ |\n| --- | --- | --- | --- | --- |\n| *Least squares* | | | | |\n| C | 41.62 | 9.84 | 4.23 | 0.000 |\n| INCOME | 6.84 | 0.71 | 9.63 | 0.000 |\n| HHSIZE | 18.37 | 2.95 | 6.23 | 0.000 |\n| *Least squares, White standard errors* | | | | |\n| C | 41.62 | 8.12 | 5.13 | 0.000 |\n| INCOME | 6.84 | 0.88 | 7.77 | 0.000 |\n| HHSIZE | 18.37 | 3.86 | 4.76 | 0.000 |\n| *Generalized least squares* | | | | |\n| C | 44.05 | 8.47 | 5.20 | 0.000 |\n| INCOME | 6.61 | 0.63 | 10.49 | 0.000 |\n| HHSIZE | 17.92 | 2.41 | 7.44 | 0.000 |",
+    "answer": "Food spending rises with both: each extra \\$100 of weekly income adds about \\$6.6–\\$6.8 of food spending, and each extra household member about \\$18–\\$18.4 a week, holding the other fixed. Both are highly significant under every method.",
+    "rubric": [
+     "Income: positive, about \\$6.6–6.8 per \\$100 of income",
+     "Household size: positive, about \\$18 per extra person",
+     "Significant in all three sets of estimates"
+    ],
+    "links": [
+     "generalized-least-squares"
+    ]
+   },
+   {
+    "id": "q12",
+    "number": "12",
+    "group": "Q3: food spending and household size",
+    "prompt": "(c)(ii) In the table of item 11, how do the White standard errors compare with the least squares standard errors? Do they change your assessment of the precision of estimation? → [Heteroskedasticity-Consistent Standard Errors](note:heteroskedasticity-consistent-standard-errors)",
+    "answer": "The White standard errors are **larger** for $INCOME$ (0.88 vs 0.71) and $HHSIZE$ (3.86 vs 2.95), and smaller for the constant (8.12 vs 9.84). So least squares overstated the precision of the slopes. Both slopes stay highly significant ($t = 7.77$ and $4.76$), so the conclusions do not change, but the intervals should be wider.",
+    "rubric": [
+     "Compares coefficient by coefficient: slopes' White se larger, constant's smaller",
+     "Coefficients identical; only the standard errors differ",
+     "Precision was overstated, but significance survives"
+    ],
+    "links": [
+     "heteroskedasticity-consistent-standard-errors"
+    ]
+   },
+   {
+    "id": "q13",
+    "number": "13",
+    "group": "Q3: food spending and household size",
+    "prompt": "(c)(iii) In the table of item 11, is there evidence that the generalized least squares estimates are better? → [Generalized Least Squares](note:generalized-least-squares)",
+    "answer": "Yes. The Goldfeld-Quandt test (item 10) found heteroskedasticity related to household size, and GLS uses that variance form ($\\sigma_i^2 = \\sigma^2HHSIZE_i$). If the form is right, GLS is BLUE: its standard errors (0.63 and 2.41) are smaller than both the least squares and the White ones, so the estimates are more precise. The coefficients themselves barely move, as expected, since both estimators are unbiased.",
+    "rubric": [
+     "Heteroskedasticity was detected (item 10)",
+     "GLS with the right variance form is BLUE (efficient)",
+     "Smaller standard errors than OLS and White; similar coefficients"
+    ],
+    "links": [
+     "generalized-least-squares"
+    ]
+   },
+   {
+    "id": "q14",
+    "number": "14",
+    "group": "Q4: fixed effects with a variable that never changes",
+    "prompt": "(a) Derive the within (fixed effects) transformed model and show what happens to $z_i$. → [Fixed Effects Regression](note:fixed-effects-regression)",
+    "answer": "Average each firm's equation over its 5 years: $\\bar y_i = \\alpha_i + \\beta_2\\bar x_i + \\beta_3z_i + \\bar u_i$, since $z_i$ and $\\alpha_i$ do not change over time, so they equal their own averages. Subtract it from the original:\n\n$$y_{it} - \\bar y_i = \\beta_2(x_{it} - \\bar x_i) + \\beta_3(z_i - z_i) + (u_{it} - \\bar u_i) = \\beta_2(x_{it} - \\bar x_i) + (u_{it} - \\bar u_i) .$$\n\nBoth $\\alpha_i$ and $\\beta_3z_i$ drop out. OLS on the demeaned data is the within estimator of $\\beta_2$; $\\beta_3$ cannot be estimated.\n\n*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#g-panel-data), the derivation.",
+    "rubric": [
+     "Time-averages the equation for each firm",
+     "Subtracts it: $\\alpha_i$ cancels",
+     "$z_i - z_i = 0$, so $\\beta_3z_i$ drops out too",
+     "OLS on the demeaned model gives the within estimator"
+    ],
+    "links": [
+     "fixed-effects-regression",
+     "econ-430-final-review-guide"
+    ]
+   },
+   {
+    "id": "q15",
+    "number": "15",
+    "group": "Q4: fixed effects with a variable that never changes",
+    "prompt": "(b) With two time-varying slope coefficients in the fixed effects model, pooled least squares gives $SSE = 1843.2$ and the fixed effects model $SSE = 1102.6$. Test whether the firm effects are needed. Assume $F_{0.95,119,478} = 1.26$. → [Fixed Effects Regression](note:fixed-effects-regression)",
+    "answer": "$H_0$: all 120 firm intercepts are equal. $F = 2.70 > 1.26$: **reject**; the firm effects are needed.\n\n*How to get there*\n1. $J = N - 1 = 119$; residual df $= NT - N - K_s = 600 - 120 - 2 = 478$.\n2. $F = \\dfrac{(1843.2 - 1102.6)/119}{1102.6/478} = \\dfrac{6.224}{2.307} = 2.70$.\n\n*Watch out:* $J = 120$, or residual df $600 - 2$.",
+    "rubric": [
+     "$H_0$: equal intercepts; $J = 119$ restrictions",
+     "Denominator df $600 - 120 - 2 = 478$",
+     "$F = 2.70 > 1.26$: reject; use fixed effects rather than pooled OLS"
+    ],
+    "links": [
+     "fixed-effects-regression"
+    ]
+   },
+   {
+    "id": "q16",
+    "number": "16",
+    "group": "Q4: fixed effects with a variable that never changes",
+    "prompt": "(c) The researcher's main interest is the effect of $z_i$. Explain why the fixed effects estimator cannot give it, and name an estimator that can, with the assumption it needs. → [Hausman-Taylor Estimator](note:hausman-taylor-estimator)",
+    "answer": "Fixed effects removes everything that is constant within a firm, including $z_i$, so it has no variation left to estimate $\\beta_3$ (item 14). Random effects can estimate it, but only if the firm effects are uncorrelated with all the regressors; the **Hausman-Taylor** estimator can estimate it even when some regressors are correlated with the firm effect, provided some time-varying regressors are uncorrelated with it and can serve as instruments.",
+    "rubric": [
+     "Within transformation wipes out time-invariant $z_i$",
+     "Random effects estimates it if effects are uncorrelated with the regressors",
+     "Hausman-Taylor if some regressors are correlated with the effect, using exogenous time-varying variables as instruments"
+    ],
+    "links": [
+     "hausman-taylor-estimator"
+    ]
+   },
+   {
+    "id": "q17",
+    "number": "17",
+    "group": "Q5: loan approvals",
+    "prompt": "(a) Compute the predicted probability of approval for an applicant with $DTI = 0.35$, good credit and not self-employed. → [Probit and Logit Models](note:probit-and-logit-models)",
+    "answer": "Index $= 2.41 - 3.82(0.35) + 0.95 = 2.023$; $\\hat p = \\Lambda(2.023) = 1/(1 + e^{-2.023}) = 0.883$.\n\n*Watch out:* using $\\Phi(2.023) = 0.978$ (probit), or reporting the index.",
+    "rubric": [
+     "Index $= 2.023$ at the given values",
+     "Logistic CDF: $\\hat p = 1/(1 + e^{-2.023}) = 0.883$"
+    ],
+    "links": [
+     "probit-and-logit-models"
+    ]
+   },
+   {
+    "id": "q18",
+    "number": "18",
+    "group": "Q5: loan approvals",
+    "prompt": "(b) For that applicant, compute the marginal effect of $DTI$ and say what a 10-point rise in the debt ratio (from 0.35 to 0.45) does, approximately. → [Probit and Logit Models](note:probit-and-logit-models)",
+    "answer": "Marginal effect $= \\hat p(1 - \\hat p)\\hat\\beta_{DTI} = 0.883 \\times 0.117 \\times (-3.82) = -0.394$. A rise of 0.10 in the debt ratio lowers the approval probability by about $0.394 \\times 0.10 = 0.039$, about **3.9 percentage points**.\n\n*Watch out:* reporting $-3.82$ (the effect on the index) or forgetting that a 10-point rise is $\\Delta DTI = 0.10$.",
+    "rubric": [
+     "Logit ME $= \\lambda(\\text{index})\\beta = p(1 - p)\\beta = -0.394$",
+     "Scales by $\\Delta DTI = 0.10$: about 3.9 points lower"
+    ],
+    "links": [
+     "probit-and-logit-models"
+    ]
+   },
+   {
+    "id": "q19",
+    "number": "19",
+    "group": "Q5: loan approvals",
+    "prompt": "(c) Interpret the coefficient on $SELFEMP$ in terms of the odds of approval. → [Probit and Logit Models](note:probit-and-logit-models)",
+    "answer": "Self-employment multiplies the odds of approval by $e^{-0.58} = 0.560$: the odds are about **44% lower** for self-employed applicants, holding the debt ratio and credit history fixed.",
+    "rubric": [
+     "Odds multiplier $e^{\\beta} = 0.560$",
+     "A 44% fall in the odds (not in the probability)"
+    ],
+    "links": [
+     "probit-and-logit-models"
+    ]
+   },
+   {
+    "id": "q20",
+    "number": "20",
+    "group": "Q5: loan approvals",
+    "prompt": "(d) Test whether self-employment affects approval, using a likelihood ratio test. Assume $\\chi^2_{0.95,1} = 3.84$. → [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)",
+    "answer": "$H_0\\!: \\beta_4 = 0$. $LR = 2(\\ln L_U - \\ln L_R) = 2(-612.40 + 617.92) = 11.04 > 3.84$: **reject**; self-employment affects approval.",
+    "rubric": [
+     "$LR = 2(\\ln L_U - \\ln L_R) = 11.04$",
+     "Compared with $\\chi^2_{0.95,1} = 3.84$; reject"
+    ],
+    "links": [
+     "maximum-likelihood-estimation"
+    ]
+   },
+   {
+    "id": "q21",
+    "number": "21",
+    "group": "Q5: loan approvals",
+    "prompt": "(e) Give two reasons a linear probability model would be a poorer choice for this question. → [Linear Probability Model](note:linear-probability-model)",
+    "answer": "Any two of: (1) its predictions can fall below 0 or above 1 (an applicant with a very low debt ratio and good credit could get a \"probability\" above 1); (2) it forces a constant marginal effect of $DTI$, while the true effect must shrink as the probability nears 0 or 1; (3) its errors are heteroskedastic by construction, $\\mathrm{Var}(e) = p(1 - p)$, so the usual standard errors are wrong.",
+    "rubric": [
+     "Predictions outside $[0, 1]$",
+     "Constant marginal effect / heteroskedastic errors (either earns the second point)"
+    ],
+    "links": [
+     "linear-probability-model"
+    ]
+   },
+   {
+    "id": "q22",
+    "number": "22",
+    "group": "Q6: police and crime",
+    "prompt": "(a) Discuss the signs you expect for $\\gamma_2$ to $\\gamma_5$. → [Endogenous and Exogenous Variables](note:endogenous-and-exogenous-variables)",
+    "answer": "$\\gamma_2$ (police): negative, since more police deter and catch criminals. $\\gamma_3$ (income): ambiguous; richer cities have fewer economic motives for crime but more to steal. $\\gamma_4$ (unemployment): positive, as legitimate earning opportunities fall. $\\gamma_5$ (share aged 15–24): positive, since crime rates peak in that age group.",
+    "rubric": [
+     "A sign with a reason for each coefficient",
+     "Police negative; unemployment and young share positive; income ambiguous (with both forces) or a defended sign"
+    ],
+    "links": [
+     "endogenous-and-exogenous-variables"
+    ]
+   },
+   {
+    "id": "q23",
+    "number": "23",
+    "group": "Q6: police and crime",
+    "prompt": "(b) Explain why this equation cannot be consistently estimated by least squares, and in which direction you expect the least squares estimate of $\\gamma_2$ to be biased. → [Endogenous and Exogenous Variables](note:endogenous-and-exogenous-variables)",
+    "answer": "$POLICE$ is endogenous: cities hire more police *because* crime is high (simultaneity), so $POLICE$ is correlated with the error $e$. Least squares is then **biased and inconsistent**: the bias does not disappear as the sample grows. The correlation is positive (a high-crime shock raises both crime and police), so least squares biases $\\gamma_2$ **upward**: toward zero, possibly even positive (\"more police, more crime\").",
+    "rubric": [
+     "Simultaneity: police respond to crime",
+     "$\\mathrm{Cov}(POLICE, e) \\ne 0$, so OLS biased and inconsistent",
+     "Direction: positive correlation biases $\\gamma_2$ upward, toward zero or positive"
+    ],
+    "links": [
+     "endogenous-and-exogenous-variables"
+    ]
+   },
+   {
+    "id": "q24",
+    "number": "24",
+    "group": "Q6: police and crime",
+    "prompt": "(c) Two instruments are proposed for $POLICE$: $ELECTION$, equal to 1 in years with a mayoral election (mayors tend to hire police before elections), and $GRANT$, a state police-funding grant allocated by a population formula. Explain how these variables satisfy the logic of instrumental variables. → [Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls)",
+    "answer": "*Relevance:* both move police numbers. Mayors hire before elections, and the grant formula funds officers; check with a first-stage $F$ above 10. *Exogeneity (exclusion):* they should affect crime only through police. An election year or a population-based grant does not change criminals' behaviour directly, and neither is driven by this year's crime shock. This is an assumption: it would fail if, say, election years also bring other crime policies.",
+    "rubric": [
+     "Relevance: each instrument changes $POLICE$ (first-stage check)",
+     "Exogeneity: affects crime only through police, uncorrelated with $e$",
+     "States it as an assumption, with a way it could fail"
+    ],
+    "links": [
+     "instrumental-variables-and-2sls"
+    ]
+   },
+   {
+    "id": "q25",
+    "number": "25",
+    "group": "Q6: police and crime",
+    "prompt": "(d) Is the equation identified? Explain. → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)",
+    "answer": "Yes. One endogenous regressor ($POLICE$) and two excluded instruments ($ELECTION$, $GRANT$): $L = 2 > B = 1$, so the equation is **overidentified**. It can be estimated by 2SLS, and the extra instrument allows a Sargan test.",
+    "rubric": [
+     "Counts 1 endogenous regressor and 2 instruments",
+     "Order condition met: overidentified"
+    ],
+    "links": [
+     "identification-in-simultaneous-equations"
+    ]
+   },
+   {
+    "id": "q26",
+    "number": "26",
+    "group": "Q6: police and crime",
+    "prompt": "(e) The first-stage $F$ statistic for the two instruments is 23.4, and the Sargan test's auxiliary regression has $R^2 = 0.0071$. What do these tell you? Assume $\\chi^2_{0.95,1} = 3.84$. → [Overidentifying Restrictions Test](note:overidentifying-restrictions-test)",
+    "answer": "First stage: $F = 23.4 > 10$, so the instruments are **strong** (relevant). Sargan: $NR^2 = 420 \\times 0.0071 = 2.98$ on $L - B = 1$ degree of freedom, below 3.84 ($p = 0.084$): do not reject $H_0$ that the instruments are valid. Together, no evidence against the instruments.",
+    "rubric": [
+     "$F = 23.4 > 10$: strong instruments",
+     "$NR^2 = 2.98$, df $= 1$, below 3.84: instruments not rejected",
+     "Notes that Sargan tests only the overidentifying restriction"
+    ],
+    "links": [
+     "overidentifying-restrictions-test"
+    ]
+   },
+   {
+    "id": "q27",
+    "number": "27",
+    "group": "Q7: advertising and sales",
+    "prompt": "(a) Which variables are endogenous and which exogenous? Write down the general form of the reduced-form equations. You do not need to solve for the reduced-form coefficients. → [Simultaneous Equations Model](note:simultaneous-equations-model)",
+    "answer": "Endogenous: $SALES$ and $ADVERT$ (each is on the left of an equation). Exogenous: $PRICE$, $INCOME$, $COMPADV$. Reduced forms:\n\n$$SALES = \\pi_{10} + \\pi_{11}PRICE + \\pi_{12}INCOME + \\pi_{13}COMPADV + v_1$$\n$$ADVERT = \\pi_{20} + \\pi_{21}PRICE + \\pi_{22}INCOME + \\pi_{23}COMPADV + v_2$$",
+    "rubric": [
+     "Classifies endogenous and exogenous variables correctly",
+     "Each endogenous variable on *all three* exogenous variables, with its own error"
+    ],
+    "links": [
+     "simultaneous-equations-model"
+    ]
+   },
+   {
+    "id": "q28",
+    "number": "28",
+    "group": "Q7: advertising and sales",
+    "prompt": "(b) Is each equation identified? Explain. → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)",
+    "answer": "Each equation has one right-hand endogenous variable, so each needs at least one excluded exogenous variable. The sales equation excludes $COMPADV$: **exactly identified**. The advertising equation excludes $PRICE$ and $INCOME$: **overidentified**.",
+    "rubric": [
+     "Order condition applied equation by equation",
+     "Sales: 1 exclusion, exactly identified; advertising: 2 exclusions, overidentified"
+    ],
+    "links": [
+     "identification-in-simultaneous-equations"
+    ]
+   },
+   {
+    "id": "q29",
+    "number": "29",
+    "group": "Q7: advertising and sales",
+    "prompt": "(c) Describe, step by step (not as a computer command), how to estimate the advertising equation by two-stage least squares. → [Instrumental Variables and 2SLS](note:instrumental-variables-and-2sls)",
+    "answer": "Stage 1: regress $SALES$ on all the exogenous variables, $PRICE$, $INCOME$ and $COMPADV$, by least squares, and save the fitted values $\\widehat{SALES}$. Stage 2: regress $ADVERT$ on $\\widehat{SALES}$ and $COMPADV$ by least squares; these are the 2SLS estimates. Compute the standard errors from the residuals $ADVERT - \\hat\\alpha_1 - \\hat\\alpha_2SALES - \\hat\\alpha_3COMPADV$, using the actual $SALES$ (2SLS software does this); the stage-2 OLS standard errors are wrong.",
+    "rubric": [
+     "Stage 1: the endogenous regressor on all exogenous variables; save fitted values",
+     "Stage 2: replace it with the fitted values; OLS",
+     "Standard errors corrected (original residuals)"
+    ],
+    "links": [
+     "instrumental-variables-and-2sls"
+    ]
+   },
+   {
+    "id": "q30",
+    "number": "30",
+    "group": "Q7: advertising and sales",
+    "prompt": "(d) Why would least squares applied to the sales equation be inconsistent? → [Simultaneous Equations Model](note:simultaneous-equations-model)",
+    "answer": "$ADVERT$ is determined partly by $SALES$, so a shock $e$ to sales also changes advertising through the second equation. $ADVERT$ is therefore correlated with $e$ (simultaneity), and least squares on the sales equation is biased and inconsistent.",
+    "rubric": [
+     "Feedback: sales shocks change advertising",
+     "$\\mathrm{Cov}(ADVERT, e) \\ne 0$: OLS inconsistent"
+    ],
+    "links": [
+     "simultaneous-equations-model"
+    ]
+   },
+   {
+    "id": "q31",
+    "number": "31",
+    "group": "Q8: doctor visits",
+    "prompt": "(a) Derive the log-likelihood function for $N$ independent observations. → [Poisson Regression](note:poisson-regression)",
+    "answer": "Independent observations multiply:\n\n$$L = \\prod_{i=1}^N \\frac{e^{-\\lambda_i}\\lambda_i^{y_i}}{y_i!}, \\qquad \\ln L = \\sum_{i=1}^N\\big[-\\lambda_i + y_i\\ln\\lambda_i - \\ln(y_i!)\\big] .$$\n\nWith $\\ln\\lambda_i = \\beta_1 + \\beta_2x_i + \\beta_3d_i$:\n\n$$\\ln L = \\sum_{i=1}^N\\big[y_i(\\beta_1 + \\beta_2x_i + \\beta_3d_i) - e^{\\beta_1 + \\beta_2x_i + \\beta_3d_i}\\big] - \\sum_{i=1}^N\\ln(y_i!) .$$",
+    "rubric": [
+     "Likelihood is the product of the $N$ probabilities",
+     "Logs: $-\\lambda_i + y_i\\ln\\lambda_i - \\ln(y_i!)$ summed",
+     "Substitutes $\\lambda_i = \\exp(\\beta_1 + \\beta_2x_i + \\beta_3d_i)$"
+    ],
+    "links": [
+     "poisson-regression"
+    ]
+   },
+   {
+    "id": "q32",
+    "number": "32",
+    "group": "Q8: doctor visits",
+    "prompt": "(b) Show that the first-order condition for $\\beta_2$ is $\\sum_{i=1}^N (y_i - \\lambda_i)x_i = 0$. → [Maximum Likelihood Estimation](note:maximum-likelihood-estimation)",
+    "answer": "Differentiate each term with respect to $\\beta_2$: $\\partial[y_i(\\beta_1 + \\beta_2x_i + \\beta_3d_i)]/\\partial\\beta_2 = y_ix_i$ and $\\partial e^{\\beta_1 + \\beta_2x_i + \\beta_3d_i}/\\partial\\beta_2 = x_ie^{\\beta_1 + \\beta_2x_i + \\beta_3d_i} = x_i\\lambda_i$; the last sum has no parameters. So $\\partial\\ln L/\\partial\\beta_2 = \\sum_i(y_ix_i - \\lambda_ix_i) = \\sum_i(y_i - \\lambda_i)x_i$, and setting it to zero gives the condition.",
+    "rubric": [
+     "Differentiates the $y_i(\\cdot)$ term to $y_ix_i$",
+     "Chain rule on the exponential: $x_i\\lambda_i$",
+     "Sets the sum to zero"
+    ],
+    "links": [
+     "maximum-likelihood-estimation"
+    ]
+   },
+   {
+    "id": "q33",
+    "number": "33",
+    "group": "Q8: doctor visits",
+    "prompt": "(c) The estimates are $\\hat\\beta_1 = -0.42$, $\\hat\\beta_2 = 0.137$ and $\\hat\\beta_3 = 0.31$. Interpret $\\hat\\beta_2$ as an exact percentage, and compute the expected number of visits and the probability of no visits for an insured person with 3 chronic conditions. → [Poisson Regression](note:poisson-regression)",
+    "answer": "Each extra chronic condition multiplies expected visits by $e^{0.137} = 1.147$: **14.7% more** visits. For an insured person with 3 conditions, $\\hat\\lambda = \\exp(-0.42 + 0.137 \\times 3 + 0.31) = \\exp(0.301) = 1.35$ visits, and $\\Pr(Y = 0) = e^{-1.35} = 0.259$.",
+    "rubric": [
+     "IRR $e^{0.137} = 1.147$: 14.7% more visits per condition",
+     "$\\hat\\lambda = e^{0.301} = 1.35$",
+     "$\\Pr(Y = 0) = e^{-\\hat\\lambda} = 0.259$"
+    ],
+    "links": [
+     "poisson-regression"
+    ]
+   },
+   {
+    "id": "q34",
+    "number": "34",
+    "group": "Q9: union wages in a panel",
+    "prompt": "(a) State the null and alternative hypotheses of the Hausman test, and compute the Hausman $t$ statistic for the union coefficient. → [Hausman Test](note:hausman-test)",
+    "answer": "$H_0$: the individual effects are uncorrelated with the regressors (random effects consistent and efficient); $H_1$: they are correlated (only fixed effects consistent). $t = \\dfrac{0.0800 - 0.1059}{\\sqrt{0.0193^2 - 0.0179^2}} = \\dfrac{-0.0259}{0.00722} = -3.59$; $|t| > 1.96$, so reject.\n\n*Watch out:* adding the variances in the denominator.",
+    "rubric": [
+     "$H_0$ and $H_1$ stated in terms of the effects and the regressors",
+     "Denominator $\\sqrt{se_{FE}^2 - se_{RE}^2} = 0.00722$",
+     "$t = -3.59$: reject"
+    ],
+    "links": [
+     "hausman-test"
+    ]
+   },
+   {
+    "id": "q35",
+    "number": "35",
+    "group": "Q9: union wages in a panel",
+    "prompt": "(b) Using the joint test, which model do you choose? Explain what the result says about the individual effects. → [Hausman Test](note:hausman-test)",
+    "answer": "$p = 0.00001 < 0.05$: reject $H_0$. The individual effects (such as unmeasured ability) are correlated with the regressors, so random effects is inconsistent; choose **fixed effects**. Random effects overstates the union premium (0.106 vs 0.080).",
+    "rubric": [
+     "Reject $H_0$ since $p < 0.05$",
+     "Choose fixed effects; random effects inconsistent"
+    ],
+    "links": [
+     "hausman-test"
+    ]
+   },
+   {
+    "id": "q36",
+    "number": "36",
+    "group": "Q9: union wages in a panel",
+    "prompt": "(c) The random effects variance estimates are $\\hat\\sigma_u = 0.325$ and $\\hat\\sigma_e = 0.351$. Compute the GLS demeaning weight $\\alpha = 1 - \\sigma_e/\\sqrt{T\\sigma_u^2 + \\sigma_e^2}$ and say where random effects sits between pooled least squares and fixed effects. → [Random Effects Model](note:random-effects-model)",
+    "answer": "$\\alpha = 1 - 0.351/\\sqrt{8 \\times 0.325^2 + 0.351^2} = 1 - 0.351/0.984 = 0.643$. Random effects subtracts 64% of each man's averages: between pooled least squares ($\\alpha = 0$) and fixed effects ($\\alpha = 1$), somewhat closer to fixed effects.",
+    "rubric": [
+     "$\\alpha = 0.643$",
+     "$0 < \\alpha < 1$: between pooled OLS and fixed effects"
+    ],
+    "links": [
+     "random-effects-model"
+    ]
+   },
+   {
+    "id": "q37",
+    "number": "37",
+    "group": "Q9: union wages in a panel",
+    "prompt": "(d) The fixed effects output has no coefficients for years of education or for race. Why? → [Fixed Effects Regression](note:fixed-effects-regression)",
+    "answer": "Education and race do not change over the 8 years for these men, so their deviations from each man's averages are zero: the within transformation wipes them out, and their effects are absorbed into the fixed effects.",
+    "rubric": [
+     "Time-invariant variables",
+     "Demeaning makes them zero, so no within variation to estimate them"
+    ],
+    "links": [
+     "fixed-effects-regression"
+    ]
+   },
+   {
+    "id": "q38",
+    "number": "38",
+    "group": "Q10: censored spending and selected wages",
+    "prompt": "(a) Annual spending on home renovation is zero for 38% of households in a survey. Explain why least squares on all households, or on those with positive spending only, gives inconsistent estimates. → [Tobit Model](note:tobit-model)",
+    "answer": "Spending is censored at zero. The mean of observed spending is not $\\beta_1 + \\beta_2x$ but a curve that flattens toward zero, so a straight line through all households is too flat. Using only the households with positive spending does not help: among them, those with low $x$ got in only because their error was large, so the error is correlated with $x$. Either way least squares is biased and inconsistent; the Tobit model is needed.",
+    "rubric": [
+     "Censoring at zero makes $E(y \\mid x)$ nonlinear",
+     "Positive-only sample: error correlated with $x$",
+     "OLS inconsistent either way; Tobit"
+    ],
+    "links": [
+     "tobit-model"
+    ]
+   },
+   {
+    "id": "q39",
+    "number": "39",
+    "group": "Q10: censored spending and selected wages",
+    "prompt": "(b) A Tobit model of renovation spending (thousands of dollars) gives a coefficient of 0.214 on income (thousands of dollars) and, for a typical household, $\\Phi(z) = 0.57$. What is the effect of \\$1,000 more income on expected observed spending? How does it differ from the coefficient itself? → [Tobit Model](note:tobit-model)",
+    "answer": "The effect on observed spending is $\\beta\\Phi(z) = 0.214 \\times 0.57 = 0.122$ thousand dollars: about **\\$122** more renovation spending per \\$1,000 of income. The coefficient 0.214 (\\$214) is the effect on *desired* spending $y^{*}$; observed spending responds less, because 43% of such households spend nothing.",
+    "rubric": [
+     "Marginal effect $= \\beta\\Phi(z) = 0.122$ (\\$122)",
+     "Distinguishes latent (desired) from observed spending"
+    ],
+    "links": [
+     "tobit-model"
+    ]
+   },
+   {
+    "id": "q40",
+    "number": "40",
+    "group": "Q10: censored spending and selected wages",
+    "prompt": "(c) Wages are observed only for women who work. Describe the two steps of Heckman's method, and interpret a coefficient of $-0.52$ (standard error 0.19) on the inverse Mills ratio. → [Heckman Selection Model](note:heckman-selection-model)",
+    "answer": "Step 1: estimate a probit for working on all women and compute each worker's inverse Mills ratio $\\hat\\lambda_i = \\phi(\\cdot)/\\Phi(\\cdot)$ from it. Step 2: regress the wage on its regressors and $\\hat\\lambda_i$, for working women only. The coefficient on $\\hat\\lambda$ estimates $\\rho\\sigma$. Here $t = -0.52/0.19 = -2.74$, significant: there is **selection bias**. Unobserved factors that make women more likely to work go with lower wage errors, so least squares on workers alone would have been biased.",
+    "rubric": [
+     "Step 1: participation probit, inverse Mills ratio",
+     "Step 2: wage regression on workers with $\\hat\\lambda$ added",
+     "$t = -2.74$: selection bias present; interprets the sign"
+    ],
+    "links": [
+     "heckman-selection-model"
+    ]
+   },
+   {
+    "id": "q41",
+    "number": "41",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A model with an intercept and three regressors is fitted to $N = 45$ observations and has $R^2 = 0.38$. Using $F = \\dfrac{R^2/(K - 1)}{(1 - R^2)/(N - K)}$ and $F_{0.95,3,41} = 2.83$, which is correct? → [F Test of Joint Hypotheses](note:f-test-of-joint-hypotheses)\n- (a) $F = 0.61$; do not reject that all slopes are zero\n- (b) $F = 8.38$; reject that all slopes are zero\n- (c) $F = 25.1$; reject that all slopes are zero\n- (d) $F = 8.38$; do not reject, since $R^2 < 0.5$\n- (e) None of the above",
+    "answer": "**(b).** $F = \\dfrac{0.38/3}{0.62/41} = \\dfrac{0.1267}{0.0151} = 8.38 > 2.83$: reject that all slopes are zero. A low $R^2$ does not stop the regressors being jointly significant.",
+    "rubric": [
+     "$F = 8.38$ from the $R^2$ form",
+     "Reject: compares with 2.83"
+    ],
+    "links": [
+     "f-test-of-joint-hypotheses"
+    ]
+   },
+   {
+    "id": "q42",
+    "number": "42",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A wage model is tested for heteroskedasticity with Breusch-Pagan, assuming $\\mathrm{var}(e) = \\alpha_1 + \\alpha_2hours + \\alpha_3age + \\alpha_4tenure$. The auxiliary regression prints: Intercept 0.842 (se 0.211), hours 0.0214 (0.0062), age $-0.0081$ (0.0047), tenure 0.0357 (0.0071); \"Residual standard error: 0.912 on 496 degrees of freedom; Multiple R-squared: 0.0947\". Which is correct? → [Heteroskedasticity Tests](note:heteroskedasticity-tests)\n- (a) $\\chi^2 = 46.97 > 7.81$; reject $H_0$; heteroskedasticity is present\n- (b) $\\chi^2 = 47.35 > 7.81$; reject $H_0$; heteroskedasticity is present\n- (c) $\\chi^2 = 47.35 > 7.81$; do not reject $H_0$; heteroskedasticity is not present\n- (d) $\\chi^2 = 0.0947 < 7.81$; do not reject $H_0$\n- (e) None of the above",
+    "answer": "**(b).** $N = 496 + 4 = 500$, so $\\chi^2 = 500 \\times 0.0947 = 47.35 > \\chi^2_{0.95,3} = 7.81$: reject constant variance. Option (a) uses the residual df (496) as $N$.",
+    "rubric": [
+     "$N$ = residual df + 4 coefficients = 500",
+     "$\\chi^2 = 47.35 > 7.81$: reject; heteroskedasticity"
+    ],
+    "links": [
+     "heteroskedasticity-tests"
+    ]
+   },
+   {
+    "id": "q43",
+    "number": "43",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A WLS regression with weights $1/x$ prints, for the slope on $x$: coef 0.6412, std err 0.0835. What is the 95% confidence interval for the slope? → [Generalized Least Squares](note:generalized-least-squares)\n- (a) $[0.5577, 0.7247]$\n- (b) $[0.4775, 0.8049]$\n- (c) $[0.5038, 0.7786]$\n- (d) $[0.6412 \\pm 0.0835^2]$\n- (e) None of the above",
+    "answer": "**(b).** $0.6412 \\pm 1.96 \\times 0.0835 = [0.4775, 0.8049]$. Option (a) uses $\\pm 1$ standard error; (c) uses 1.645.",
+    "rubric": [
+     "$b \\pm 1.96\\,se$ with the WLS numbers",
+     "$[0.4775, 0.8049]$"
+    ],
+    "links": [
+     "generalized-least-squares"
+    ]
+   },
+   {
+    "id": "q44",
+    "number": "44",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "In a 2SLS regression with one endogenous regressor and one instrument, the first-stage $F$ statistic is 4.1. Which is the most appropriate conclusion? → [Weak Instruments](note:weak-instruments)\n- (a) The instrument is strong, satisfying the relevance condition\n- (b) The instrument is weak, so the 2SLS estimate is unreliable and biased toward least squares\n- (c) The instrument is valid, satisfying the exogeneity condition\n- (d) The equation is overidentified, so a Sargan test is needed\n- (e) None of the above",
+    "answer": "**(b).** $F = 4.1 < 10$: a weak instrument. The first-stage $F$ says nothing about exogeneity, and one instrument for one regressor is exactly identified.",
+    "rubric": [
+     "$F < 10$: weak",
+     "Weak IV: unreliable, biased toward OLS"
+    ],
+    "links": [
+     "weak-instruments"
+    ]
+   },
+   {
+    "id": "q45",
+    "number": "45",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "In the regression-based Hausman test for the endogeneity of $x$, the first-stage residual $\\hat v$ added to the equation has $t = 2.47$, $p = 0.014$. Which is correct? → [Hausman Test](note:hausman-test)\n- (a) Do not reject $H_0$; $x$ is exogenous, so use least squares\n- (b) Reject $H_0$; $x$ is endogenous, so use instrumental variables\n- (c) Reject $H_0$; the instruments are invalid\n- (d) Reject $H_0$; the instruments are weak\n- (e) None of the above",
+    "answer": "**(b).** $H_0$: $x$ is exogenous. $p = 0.014 < 0.05$: reject; $x$ is endogenous, so instrumental variables is needed. The test assumes the instruments are valid; it does not test them.",
+    "rubric": [
+     "$H_0$ exogeneity; reject at $p = 0.014$",
+     "Use IV"
+    ],
+    "links": [
+     "hausman-test"
+    ]
+   },
+   {
+    "id": "q46",
+    "number": "46",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A three-equation system has endogenous $y_1, y_2, y_3$ and exogenous $x_1, x_2, x_3$. Equation 1 is $y_1 = \\alpha_1 + \\alpha_2y_2 + \\alpha_3x_1 + e_1$; equation 2 is $y_2 = \\beta_1 + \\beta_2y_1 + \\beta_3y_3 + \\beta_4x_1 + \\beta_5x_2 + \\beta_6x_3 + e_2$. By the order condition: → [Identification in Simultaneous Equations](note:identification-in-simultaneous-equations)\n- (a) Both equations are identified\n- (b) Equation 1 is overidentified; equation 2 is not identified\n- (c) Equation 1 is exactly identified; equation 2 is overidentified\n- (d) Neither equation is identified\n- (e) None of the above",
+    "answer": "**(b).** Equation 1: one right-hand endogenous variable ($y_2$), and it excludes $x_2$ and $x_3$: two exclusions, overidentified. Equation 2: two right-hand endogenous variables ($y_1$, $y_3$), and it excludes no exogenous variable: not identified.",
+    "rubric": [
+     "Counts exclusions against right-hand endogenous variables for each equation",
+     "Equation 1 over-, equation 2 not identified"
+    ],
+    "links": [
+     "identification-in-simultaneous-equations"
+    ]
+   },
+   {
+    "id": "q47",
+    "number": "47",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "In a logit model the coefficient on $x$ is 0.35. Which statement is correct? → [Probit and Logit Models](note:probit-and-logit-models)\n- (a) One more unit of $x$ raises the probability that $y = 1$ by 0.35\n- (b) One more unit of $x$ multiplies the odds that $y = 1$ by $e^{0.35} = 1.42$\n- (c) One more unit of $x$ raises the probability that $y = 1$ by 35%\n- (d) The marginal effect of $x$ is $0.35\\,\\Lambda(\\text{index})$\n- (e) None of the above",
+    "answer": "**(b).** In logit, a one-unit rise in $x$ adds 0.35 to the log-odds, so it multiplies the odds by $e^{0.35} = 1.42$. (a) and (c) treat the coefficient as an effect on the probability; (d) uses the CDF $\\Lambda$ where the marginal effect needs the density $\\lambda$.",
+    "rubric": [
+     "Odds multiplied by $e^{0.35} = 1.42$",
+     "Rejects probability readings and the CDF-based marginal effect"
+    ],
+    "links": [
+     "probit-and-logit-models"
+    ]
+   },
+   {
+    "id": "q48",
+    "number": "48",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A multinomial logit of study mode has *full-time* as the base. For *part-time*: intercept $-2.104$, age 0.061, employed 1.215. For *online*: intercept $-3.385$, age 0.094, employed 0.862 (all significant). For an employed 30-year-old, which is correct? → [Multinomial and Conditional Logit](note:multinomial-and-conditional-logit)\n- (a) Part-time is $e^{1.215} = 3.37$ times as likely as full-time\n- (b) Part-time is $e^{-2.104 + 0.061 \\times 30 + 1.215} = 2.56$ times as likely as full-time\n- (c) Online is less likely than part-time because its intercept is more negative, whatever the person's age\n- (d) Part-time is 1.215 more likely than full-time\n- (e) None of the above",
+    "answer": "**(b).** Part-time's score for an employed 30-year-old is $-2.104 + 0.061 \\times 30 + 1.215 = 0.941$, and full-time (the base) scores 0, so $p_{part}/p_{full} = e^{0.941} = 2.56$. (a) uses only the employment term; (c) ignores that online's age coefficient is larger, so the comparison depends on age.",
+    "rubric": [
+     "Builds the full score for the person: 0.941",
+     "Ratio against the base: $e^{0.941} = 2.56$"
+    ],
+    "links": [
+     "multinomial-and-conditional-logit"
+    ]
+   },
+   {
+    "id": "q49",
+    "number": "49",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "An ordered probit has $\\hat\\beta = 0.42$ and thresholds $\\hat\\mu_1 = -0.85$, $\\hat\\mu_2 = 0.60$. For a person with $x = 1$, what is the probability of the lowest category? → [Ordered Probit](note:ordered-probit)\n- (a) $\\Phi(-0.85) = 0.198$\n- (b) $\\Phi(-0.85 + 0.42) = 0.334$\n- (c) $\\Phi(-0.85 - 0.42) = 0.102$\n- (d) $1 - \\Phi(0.60 - 0.42) = 0.429$\n- (e) None of the above",
+    "answer": "**(c).** $P(y = 1) = \\Phi(\\mu_1 - \\beta x) = \\Phi(-0.85 - 0.42) = \\Phi(-1.27) = 0.102$.",
+    "rubric": [
+     "Lowest category: $\\Phi(\\mu_1 - \\beta x)$",
+     "$\\Phi(-1.27) = 0.102$"
+    ],
+    "links": [
+     "ordered-probit"
+    ]
+   },
+   {
+    "id": "q50",
+    "number": "50",
+    "group": "Part II: Multiple choice (25%)",
+    "prompt": "A Poisson model of workplace accidents prints `Intercept` $-0.512$, `C(industry)[T.Metal]` 0.405, `C(industry)[T.Textile]` $-0.223$ and `night` 0.318; the industries are Chemical, Metal and Textile, and $night = 1$ for night-shift plants. Which statement is correct? → [Poisson Regression](note:poisson-regression)\n- (a) Holding the shift fixed, Metal plants' expected accidents are $e^{0.405} = 1.50$ times Chemical plants'\n- (b) Holding the shift fixed, Metal plants' expected accidents are $e^{0.405 - 0.223} = 1.20$ times Textile plants'\n- (c) Textile plants have exactly 22.3% fewer expected accidents than Chemical plants\n- (d) Night-shift plants have 0.318 more expected accidents\n- (e) None of the above",
+    "answer": "**(a).** The base industry is Chemical (not printed), so Metal vs Chemical is $e^{0.405} = 1.50$. (b) is wrong: Metal vs Textile is $e^{0.405 - (-0.223)} = e^{0.628} = 1.87$. (c) is the approximation; exactly $100(e^{-0.223} - 1) = -20.0\\%$. (d) reads a log-rate coefficient as a count; night shifts multiply expected accidents by $e^{0.318} = 1.37$.",
+    "rubric": [
+     "Identifies Chemical as the base",
+     "$e^{0.405} = 1.50$; rules out (b)–(d)"
+    ],
+    "links": [
+     "poisson-regression"
+    ]
+   }
+  ]
+ }
+}

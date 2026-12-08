@@ -1,0 +1,261 @@
+{
+ "slug": "econ-430-final-cram-sheet",
+ "notation": [],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "The night-before page. Everything here is taught step by step in [Econ 430 Final Review Guide](note:econ-430-final-review-guide); practise it with [Econ 430 Final Mock Questions](note:econ-430-final-mock-questions). A printable copy is in `Claude outputs/Econ 430 Final Cram Sheet.pdf`."
+      }
+     ],
+     "words": 37,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "on-the-day",
+   "heading": "On the day",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "on-the-day-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Show the formula, then the numbers.** The cover page says full credit needs \"all your work and the formula(s) used\".\n- **Every test answer has five lines:** $H_0$ and $H_1$ → formula → value → compare with the critical value → one sentence in words.\n- **No df given and a large sample:** use 1.96 (two-sided) or 1.645 (one-sided).\n- **\"Explain\" answers:** name the concept, say what goes wrong, tie it to this model's variables."
+      }
+     ],
+     "words": 73,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "critical-values-5",
+   "heading": "Critical values (5%)",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "critical-values-5-1",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| Distribution | Value |\n| --- | --- |\n| $z$, two-sided / one-sided | 1.96 / 1.645 (1% two-sided: 2.576) |\n| $\\chi^2$ with 1, 2, 3, 4, 5 df | 3.84, 5.99, 7.81, 9.49, 11.07 |\n| $F$ | Always given on the paper; roughly 3.0 for $F(2, \\text{large})$, 2.6 for $F(3, \\text{large})$ |\n| Weak-instrument rule of thumb | First-stage $F < 10$ is weak |"
+      }
+     ],
+     "words": 50,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "the-tests",
+   "heading": "The tests",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "the-tests-1",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| Test | Use it to ask | $H_0$ | Statistic | df / reference | Reject when | If rejected |\n| --- | --- | --- | --- | --- | --- | --- |\n| $t$ on one coefficient | Is $\\beta_k$ zero (or $c$)? | $\\beta_k = c$ | $t = (b_k - c)/se(b_k)$ | $t_{N-K}$ ≈ normal | $\\lvert t\\rvert > 1.96$ (one-sided: $t > 1.645$ in $H_1$'s direction) | $x_k$ matters |\n| $t$ on a sum | Is a group gap like $\\beta_5 + \\beta_6$ zero? | $\\beta_5 + \\beta_6 = 0$ | $t = \\dfrac{b_5 + b_6}{\\sqrt{se_5^2 + se_6^2 + 2\\mathrm{Cov}}}$ | normal | $\\lvert t\\rvert > 1.96$ | The groups differ |\n| Overall $F$ | Do the regressors matter at all? | All slopes $= 0$ | $\\dfrac{(SST - SSE)/(K - 1)}{SSE/(N - K)} = \\dfrac{R^2/(K-1)}{(1 - R^2)/(N - K)}$ | $F(K - 1, N - K)$ | $F > F_{crit}$ | Jointly significant |\n| Joint $F$ | Do several coefficients matter together? | Those $J$ coefficients $= 0$ | $\\dfrac{(SSE_R - SSE_U)/J}{SSE_U/(N - K_U)}$ | $F(J, N - K_U)$ | $F > F_{crit}$ | Keep them |\n| RESET | Is the functional form right? | Correct specification | Joint $F$ after adding $\\hat y^2$ (and $\\hat y^3$); $J$ = powers added, $K_U = K + J$ | $F(J, N - K_U)$ | $F > F_{crit}$ | Misspecified: missing nonlinear terms or variables |\n| Chow | Same coefficients in two groups? | All dummy and interaction terms $= 0$ | Joint $F$ | $F(J, N - K_U)$ | $F > F_{crit}$ | Coefficients differ |\n| Goldfeld-Quandt | Larger variance in one part of the sample? | $\\sigma_1^2 = \\sigma_2^2$ ($H_1$: $\\sigma_1^2 > \\sigma_2^2$) | $\\dfrac{SSE_1/(n_1 - K)}{SSE_2/(n_2 - K)}$, larger-variance part on top | $F(n_1 - K, n_2 - K)$ | $GQ > F_{crit}$ | Heteroskedasticity |\n| Breusch-Pagan | Does the variance depend on chosen $z$'s? | $\\alpha_2 = \\dots = \\alpha_S = 0$ (constant variance) | $N \\times R^2$ of $\\hat e^2$ on the $z$'s; $N$ = residual df + coefficients | $\\chi^2_{S-1}$ (number of $z$'s) | $\\chi^2 > \\chi^2_{crit}$ | Heteroskedasticity |\n| White | Same, without choosing $z$'s | Constant variance | $N \\times R^2$ of $\\hat e^2$ on regressors, squares (and cross-products) | $\\chi^2$, df = number of those terms | $\\chi^2 > \\chi^2_{crit}$ | Heteroskedasticity |\n| First-stage $F$ | Are the instruments strong? | Instruments' first-stage coefficients $= 0$ | $F$ in the regression of $x$ on all exogenous variables | rule of thumb | Weak if $F < 10$ | ($F > 10$: relevant/strong; says nothing about exogeneity) |\n| Hausman (endogeneity) | Is $x$ endogenous? | $x$ exogenous: OLS fine | $t$ on the first-stage residual $\\hat v$ added to the equation | normal | $\\lvert t\\rvert > 1.96$ | $x$ endogenous: use IV |\n| Sargan | Are the extra instruments valid? | All instruments valid | $NR^2$ of IV residuals on all exogenous variables and instruments | $\\chi^2_{L-B}$ (instruments − endogenous) | $NR^2 > \\chi^2_{crit}$ | At least one instrument is invalid |\n| LSDV $F$ | Are fixed effects needed? | All $N$ intercepts equal | $\\dfrac{(SSE_{pooled} - SSE_{FE})/(N - 1)}{SSE_{FE}/(NT - N - K_s)}$ | $F(N - 1, NT - N - K_s)$ | $F > F_{crit}$ | Use fixed effects, not pooled OLS |\n| LM (random effects) | Are there random effects? | $\\sigma_u^2 = 0$ | LM from pooled residuals | $N(0,1)$, one-sided | $LM > 1.645$ | Random effects present; pooled OLS inefficient |\n| Hausman (FE vs RE) | Fixed or random effects? | Effects uncorrelated with regressors: RE consistent and efficient | $t = \\dfrac{b_{FE} - b_{RE}}{\\sqrt{se_{FE}^2 - se_{RE}^2}}$ or joint $\\chi^2$ | normal / $\\chi^2_{\\#\\text{coefs}}$ | small $p$ | **Use fixed effects** (not rejecting: use random effects) |\n| Likelihood ratio | Restriction in an ML model (logit, probit, Poisson) | The restriction holds | $LR = 2(\\ln L_U - \\ln L_R)$ | $\\chi^2_J$ | $LR > \\chi^2_{crit}$ | The restricted variables matter |\n| LM (SUR) | Are the equations' errors correlated? | $\\sigma_{12} = 0$ | $T \\times r_{12}^2$, $r_{12}^2 = \\hat\\sigma_{12}^2/(\\hat\\sigma_1^2\\hat\\sigma_2^2)$ | $\\chi^2_1$ (two equations) | $> 3.84$ | Estimate jointly by SUR |\n| Heckit $t$ | Is there selection bias? | Coefficient on $\\hat\\lambda$ ($= \\rho\\sigma$) is 0 | $t$ on the inverse Mills ratio | normal | $\\lvert t\\rvert > 1.96$ | Selection bias: OLS on the selected sample is biased |"
+      }
+     ],
+     "words": 339,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "formulas",
+   "heading": "Formulas",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "formulas-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**Fit**"
+      },
+      {
+       "t": "prose",
+       "md": "- $SST = s_y^2(N - 1)$, $R^2 = 1 - SSE/SST$, $\\bar R^2 = 1 - \\dfrac{SSE/(N - K)}{SST/(N - 1)}$.\n- $\\mathrm{Var}(b_j + b_k) = \\mathrm{Var}(b_j) + \\mathrm{Var}(b_k) + 2\\,\\mathrm{Cov}(b_j, b_k)$; a 95% interval is $b \\pm 1.96\\,se$."
+      },
+      {
+       "t": "prose",
+       "md": "**Marginal effects**"
+      },
+      {
+       "t": "prose",
+       "md": "- With an interaction $\\beta_2x + \\beta_4(x \\times z)$: $\\partial y/\\partial x = \\beta_2 + \\beta_4z$; zero at $z^{*} = -\\beta_2/\\beta_4$.\n- Quadratic $\\beta_2x + \\beta_3x^2$: $\\beta_2 + 2\\beta_3x$; turning point $-\\beta_2/(2\\beta_3)$."
+      },
+      {
+       "t": "prose",
+       "md": "**Instruments**"
+      },
+      {
+       "t": "prose",
+       "md": "- IV slope $\\hat\\beta_2 = \\dfrac{\\sum(z_i - \\bar z)(y_i - \\bar y)}{\\sum(z_i - \\bar z)(x_i - \\bar x)}$.\n- $\\mathrm{Var}(\\hat\\beta_{IV}) = \\mathrm{Var}(b_{OLS})/r_{zx}^2$, where $r_{zx}$ is the correlation between $z$ and $x$.\n- Order condition: excluded exogenous variables $\\ge$ right-hand endogenous variables."
+      },
+      {
+       "t": "prose",
+       "md": "**Panels**"
+      },
+      {
+       "t": "prose",
+       "md": "- Within: $y_{it} - \\bar y_i = \\beta_2(x_{it} - \\bar x_i) + (u_{it} - \\bar u_i)$.\n- Random effects: $\\alpha = 1 - \\dfrac{\\sigma_e}{\\sqrt{T\\sigma_u^2 + \\sigma_e^2}}$ ($0$ = pooled OLS, $1$ = fixed effects); $\\rho = \\dfrac{\\sigma_u^2}{\\sigma_u^2 + \\sigma_e^2}$."
+      },
+      {
+       "t": "prose",
+       "md": "**Binary choice**"
+      },
+      {
+       "t": "prose",
+       "md": "- LPM: $\\Delta p = b\\,\\Delta x$ (percentage points).\n- Probit: $p = \\Phi(\\text{index})$, ME $= \\phi(\\text{index})\\beta$.\n- Logit: $p = 1/(1 + e^{-\\text{index}})$, ME $= p(1 - p)\\beta$ (at most $\\beta/4$); the odds $p/(1 - p) = e^{\\text{index}}$, multiplied by $e^{\\beta}$ per unit of $x$."
+      },
+      {
+       "t": "prose",
+       "md": "**Several choices**"
+      },
+      {
+       "t": "prose",
+       "md": "- Multinomial / conditional logit: $p_j/p_k = e^{V_j - V_k}$; against the base, $e^{V_j}$.\n- Ordered probit: $P_1 = \\Phi(\\mu_1 - \\beta x)$, $P_2 = \\Phi(\\mu_2 - \\beta x) - \\Phi(\\mu_1 - \\beta x)$, $P_3 = 1 - \\Phi(\\mu_2 - \\beta x)$."
+      },
+      {
+       "t": "prose",
+       "md": "**Counts**"
+      },
+      {
+       "t": "prose",
+       "md": "- Poisson: $\\Pr(Y = y) = e^{-\\lambda}\\lambda^y/y!$, $\\lambda = e^{x'\\beta}$, $\\Pr(Y = 0) = e^{-\\lambda}$.\n- IRR $e^{\\beta}$; exact change $100(e^{\\beta} - 1)$%.\n- Two categorical levels against each other: $e^{b_a - b_b}$."
+      },
+      {
+       "t": "prose",
+       "md": "**Censoring and selection**"
+      },
+      {
+       "t": "prose",
+       "md": "- Tobit: effect on observed $y$ $= \\beta\\,\\Phi(z)$, $z = x'\\beta/\\sigma$; $\\beta$ alone is the effect on desired $y^{*}$.\n- Heckit: inverse Mills ratio $\\lambda = \\phi/\\Phi$; its coefficient is $\\rho\\sigma$."
+      }
+     ],
+     "words": 118,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "reading-coefficients",
+   "heading": "Reading coefficients",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "reading-coefficients-1",
+     "blocks": [
+      {
+       "t": "table",
+       "md": "| Model | One-unit change in $x$ | Say |\n| --- | --- | --- |\n| $y$ on $x$ | $b$ units of $y$ | \"holding the others fixed, one more <unit> is associated with $b$ more <units of $y$>\" |\n| $\\ln y$ on $x$ | about $100b$% (exact $100(e^{b} - 1)$%) | Use the exact form for dummies and large $b$ |\n| $\\ln y$ on $\\ln x$ | 1% more $x$ → $b$% more $y$ | An elasticity |\n| $y$ on $\\ln x$ | 1% more $x$ → $b/100$ units of $y$ | |\n| Dummy $D$ in $\\ln y$ | Group gap $100(e^{b} - 1)$% | Relative to the omitted group |\n| LPM | $b$ = change in probability | \"percentage points\", not % |\n| Logit | Odds × $e^{b}$ | About odds, not probability |\n| Poisson | Expected count × $e^{b}$ | \"incidence rate ratio\" |\n| Tobit | $\\beta\\Phi(z)$ on observed $y$ | $\\beta$ is for desired $y^{*}$ |"
+      }
+     ],
+     "words": 80,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "derivations-to-know-cold",
+   "heading": "Derivations to know cold",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "derivations-to-know-cold-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. **Within estimator.** Average over $t$: $\\bar y_i = \\alpha_i + \\beta_2\\bar x_{2i} + \\beta_3\\bar x_{3i} + \\bar u_i$. Subtract from the original: $\\alpha_i$ cancels, leaving $\\ddot y_{it} = \\beta_2\\ddot x_{2it} + \\beta_3\\ddot x_{3it} + \\ddot u_{it}$ (double dots = deviations from $i$'s means). OLS on it. *Advantage over dummies:* no $N$ intercepts to estimate; saves degrees of freedom and computation when $N$ is large; identical slopes. *Cost:* time-invariant variables drop out.\n2. **Poisson log-likelihood.** $L = \\prod_i e^{-\\lambda_i}\\lambda_i^{y_i}/y_i!$; $\\ln L = \\sum_i[-\\lambda_i + y_i\\ln\\lambda_i - \\ln(y_i!)] = \\sum_i[y_i(\\beta_1 + \\beta_2x_i) - e^{\\beta_1 + \\beta_2x_i}] - \\sum_i\\ln(y_i!)$. First-order condition for $\\beta_2$: $\\sum_i(y_i - \\lambda_i)x_i = 0$.\n3. **Reduced forms (general).** Each endogenous variable on *all* the system's exogenous variables: $y_1 = \\pi_{10} + \\pi_{11}x_1 + \\pi_{12}x_2 + \\pi_{13}x_3 + v_1$, and the same for $y_2$.\n4. **2SLS, step by step.** (1) Regress each right-hand endogenous variable on all exogenous variables; save the fitted values. (2) Replace it with the fitted values and run OLS. (3) Standard errors from the original equation's residuals (software does this; hand-run stage-2 errors are wrong).\n5. **Equilibrium price** in demand $Q = \\alpha_1 + \\alpha_2P + \\alpha_3X + e_d$ and supply $Q = \\beta_1 + \\beta_2P + e_s$: $P = \\dfrac{\\beta_1 - \\alpha_1 - \\alpha_3X + e_s - e_d}{\\alpha_2 - \\beta_2}$, so $\\mathrm{Cov}(P, e_d) = -\\sigma_d^2/(\\alpha_2 - \\beta_2) > 0$."
+      }
+     ],
+     "words": 119,
+     "symbols": []
+    },
+    {
+     "id": "derivations-to-know-cold-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "6. **LPM error variance:** $\\mathrm{Var}(e) = p(1 - p)$, so the errors are heteroskedastic."
+      }
+     ],
+     "words": 9,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "explain-why-answers",
+   "heading": "Explain-why answers",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "explain-why-answers-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Why OLS is inconsistent:** $x$ is correlated with $e$ because of (i) simultaneity ($y$ and $x$ determine each other), (ii) an omitted variable in $e$ that also moves $x$ (ability, motivation), or (iii) measurement error in $x$. Then $E(xe) \\ne 0$: biased and inconsistent, and more data does not help.\n- **Why an instrument works:** *relevant*, since it moves $x$ (first-stage $F > 10$); *exogenous*, since it affects $y$ only through $x$ and is uncorrelated with $e$. Exogeneity is an assumption: argue it and say how it could fail.\n- **Identified?** Count the excluded exogenous variables ($L$) and the right-hand endogenous variables ($B$). $L < B$: no; $L = B$: exactly; $L > B$: over (Sargan possible). The rank condition also needs the instruments to actually move $x$."
+      }
+     ],
+     "words": 100,
+     "symbols": []
+    },
+    {
+     "id": "explain-why-answers-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **Fixed or random effects:** RE assumes the individual effect is uncorrelated with the regressors. If true, RE is efficient and keeps time-invariant variables; if false, only FE is consistent. Hausman decides.\n- **Why not an LPM:** predictions outside $[0, 1]$; constant marginal effects; heteroskedastic errors.\n- **Why the logit/probit marginal effect varies:** it is $\\beta$ times a density that peaks at $p = 0.5$ and shrinks in the tails.\n- **Why OLS fails with censored data:** the observed mean is a curve, not a line; dropping the zeros leaves errors correlated with $x$. Use Tobit.\n- **Selection:** $y$ observed only for a selected group (workers); if the selection and outcome errors are correlated, OLS is biased; Heckit adds the inverse Mills ratio."
+      }
+     ],
+     "words": 116,
+     "symbols": []
+    },
+    {
+     "id": "explain-why-answers-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- **White vs OLS vs GLS:** White changes only the standard errors (valid either way); GLS with the right variance form changes the estimates and is BLUE (smaller standard errors).\n- **Residual plot fanning out:** the error variance grows with that variable."
+      }
+     ],
+     "words": 42,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "mistakes-that-cost-marks",
+   "heading": "Mistakes that cost marks",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "mistakes-that-cost-marks-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "- $SST = s_y^2(N - 1)$, not $s_y^2N$.\n- RESET: $K_U = K + J$.\n- Breusch-Pagan: $N$ = residual df + number of coefficients.\n- Goldfeld-Quandt: the larger-variance half on top.\n- The standard error of a sum adds *variances* plus twice the covariance.\n- Hausman FE vs RE: subtract the variances; a small $p$ means **fixed** effects.\n- Logit/probit ME uses the *density* ($\\lambda$, $\\phi$), never the CDF.\n- LPM effects are percentage points; a rate from 4% to 7% is $\\Delta x = 3$.\n- A categorical coefficient compares with the omitted base level; two printed levels compare by $e^{b_a - b_b}$.\n- First-stage $F > 10$ shows relevance, not validity.\n- The order condition counts variables *excluded* from the equation."
+      }
+     ],
+     "words": 98,
+     "symbols": []
+    }
+   ]
+  }
+ ]
+}

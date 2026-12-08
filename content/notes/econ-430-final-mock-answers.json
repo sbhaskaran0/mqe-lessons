@@ -1,0 +1,1488 @@
+{
+ "slug": "econ-430-final-mock-answers",
+ "notation": [
+  {
+   "tex": "$y_i^{*}$",
+   "meaning": "Latent outcome",
+   "kind": "Latent",
+   "typical": "Desired hours",
+   "keys": [
+    "y*"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$y_i$",
+   "meaning": "Observed outcome, censored at 0",
+   "kind": "Data",
+   "typical": "Hours worked",
+   "keys": [
+    "y"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$x_i$",
+   "meaning": "Explanatory variable",
+   "kind": "Data",
+   "typical": "Education",
+   "keys": [
+    "x"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\beta_1$, $\\beta_2$",
+   "meaning": "Latent intercept and slope",
+   "kind": "Parameter",
+   "typical": "$\\beta_2 = 73.29$",
+   "keys": [
+    "beta"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\sigma$",
+   "meaning": "Latent error standard deviation",
+   "kind": "Parameter",
+   "typical": "1,134 hours",
+   "keys": [
+    "sigma"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$e_i$",
+   "meaning": "Latent error",
+   "kind": "Exogenous",
+   "typical": "—",
+   "keys": [
+    "e"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\Phi$, $\\phi$",
+   "meaning": "Standard normal CDF and PDF",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "Phi",
+    "phi"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$z$",
+   "meaning": "Standardized index $(\\beta_1 + \\beta_2x)/\\sigma$",
+   "kind": "Variable",
+   "typical": "$-0.350$",
+   "keys": [
+    "z"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$E(y \\mid x)$",
+   "meaning": "Conditional mean (of observed $y$, or of $y$ given $y > 0$)",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "E"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\lambda(z)$",
+   "meaning": "Inverse Mills ratio $\\phi(z)/\\Phi(z)$",
+   "kind": "Function",
+   "typical": "—",
+   "keys": [
+    "lambda"
+   ],
+   "from": "tobit-model"
+  },
+  {
+   "tex": "$\\gamma_1$, $\\gamma_2$",
+   "meaning": "Selection (probit) coefficients",
+   "kind": "Parameter",
+   "typical": "—",
+   "keys": [
+    "gamma"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$u_i$",
+   "meaning": "Selection error",
+   "kind": "Exogenous",
+   "typical": "$N(0, 1)$",
+   "keys": [
+    "u"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$\\rho$",
+   "meaning": "Correlation of $u$ and $e$",
+   "kind": "Parameter",
+   "typical": "$-0.83$",
+   "keys": [
+    "rho"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$N$, $n$",
+   "meaning": "All and selected observations",
+   "kind": "Data",
+   "typical": "753, 428",
+   "keys": [
+    "N",
+    "n"
+   ],
+   "from": "heckman-selection-model"
+  },
+  {
+   "tex": "$L$, $\\ln L$",
+   "meaning": "Likelihood and log-likelihood",
+   "kind": "Function",
+   "typical": "$\\ln L = -401.3$ (probit, labour force)",
+   "keys": [
+    "L"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$LR$",
+   "meaning": "Likelihood ratio statistic",
+   "kind": "Statistic",
+   "typical": "5.42",
+   "keys": [
+    "~LR"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$J$",
+   "meaning": "Number of restrictions",
+   "kind": "Index",
+   "typical": "1",
+   "keys": [
+    "J"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$\\chi^2_{(J)}$",
+   "meaning": "Chi-square distribution",
+   "kind": "Distribution",
+   "typical": "—",
+   "keys": [
+    "chi"
+   ],
+   "from": "maximum-likelihood-estimation"
+  },
+  {
+   "tex": "$p$",
+   "meaning": "$\\Pr(y = 1 \\mid x)$",
+   "kind": "Function of $x$",
+   "typical": "—",
+   "keys": [
+    "p"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\Lambda$, $\\lambda$",
+   "meaning": "Logistic CDF and PDF",
+   "kind": "Function",
+   "typical": "$\\lambda(0) = 0.25$",
+   "keys": [
+    "Lambda",
+    "lambda"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$l$, $t$, $z$",
+   "meaning": "Arguments of the CDFs (the index)",
+   "kind": "Variable",
+   "typical": "—",
+   "keys": [
+    "l",
+    "t",
+    "z"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\pi$",
+   "meaning": "The constant 3.14159 (logistic variance $\\pi^2/3$)",
+   "kind": "Constant",
+   "typical": "—",
+   "keys": [
+    "pi"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$\\alpha_1$, $\\alpha_2$",
+   "meaning": "Linear probability model intercept and slope, for comparison",
+   "kind": "Parameter",
+   "typical": "0.4848, 0.0703 (commute)",
+   "keys": [
+    "alpha"
+   ],
+   "from": "probit-and-logit-models"
+  },
+  {
+   "tex": "$b_2$, $b_3$",
+   "meaning": "Long-regression estimates",
+   "kind": "Estimators",
+   "typical": "3,132 and 4,523",
+   "keys": [
+    "b"
+   ],
+   "from": "omitted-variable-bias"
+  },
+  {
+   "tex": "$e$, $v$",
+   "meaning": "Errors of the true and the short model",
+   "kind": "Unobserved",
+   "typical": "—",
+   "keys": [
+    "e",
+    "v"
+   ],
+   "from": "omitted-variable-bias"
+  },
+  {
+   "tex": "$R_k^2$",
+   "meaning": "$R^2$ from regressing $x_k$ on the other regressors",
+   "kind": "Statistic",
+   "typical": "—",
+   "keys": [
+    "R"
+   ],
+   "from": "omitted-variable-bias"
+  }
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "heading": "",
+   "role": "other",
+   "steps": [
+    {
+     "id": "intro-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "Answers to [Econ 430 Final Mock Questions](note:econ-430-final-mock-questions). These are model answers in the style the exam rewards: formula first, numbers in, decision against a critical value, conclusion in words. Every number was computed in Python. For \"explain\" parts the rubric lists the points a full answer makes; any clear wording that hits them earns the marks. Recipes for each question type are in [Econ 430 Final Review Guide](note:econ-430-final-review-guide)."
+      }
+     ],
+     "words": 68,
+     "symbols": []
+    }
+   ]
+  },
+  {
+   "id": "q1-union-membership-gender-and-the-return-to-education",
+   "heading": "Q1: union membership, gender and the return to education",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q1-union-membership-gender-and-the-return-to-education-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**1.** Holding education and experience fixed, women who are union members earn about **18.9%** more than women who are not (exactly **20.8%**)."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. Women in a union: $FEMALE = 1$, $UNION = 1$, so the dummy terms are $-0.162 + 0.118 + 0.071$. Women not in a union: $-0.162$.\n2. Difference $= \\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0.118 + 0.071 = 0.189$ in $\\ln(WAGE)$.\n3. Log on the left: about $100 \\times 0.189 = 18.9\\%$; exactly $100(e^{0.189} - 1) = 20.8\\%$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* giving 0.118 alone (that is the union premium for *men*), or reporting \"0.189 dollars\"."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#a-indicator-variables-and-interactions)."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Writes both groups' terms; the difference is $\\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0.189$\n- About 18.9% higher wage (log model, so a percentage)\n- Exact $100(e^{0.189} - 1) = 20.8\\%$\n- Holding education and experience fixed",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**2.** $H_0\\!: \\beta_{UNION} + \\beta_{FEMALE \\times UNION} = 0$ against $H_1\\!: \\beta_{UNION} + \\beta_{FEMALE \\times UNION} \\ne 0$. $t = 4.82 > 1.96$: **reject**; union membership raises women's wages."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      }
+     ],
+     "words": 119,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$l$, $t$, $z$"
+     ]
+    },
+    {
+     "id": "q1-union-membership-gender-and-the-return-to-education-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "1. $se(b_6 + b_7) = \\sqrt{se_6^2 + se_7^2 + 2\\mathrm{Cov}} = \\sqrt{0.029^2 + 0.046^2 + 2(-0.00071)} = \\sqrt{0.001537} = 0.0392$.\n2. $t = 0.189/0.0392 = 4.82$.\n3. Large sample: compare with 1.96. $4.82 > 1.96$, reject $H_0$ at 5%."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* dropping the covariance gives $se = 0.0544$ and $t = 3.48$: still a rejection here, but the wrong formula loses marks."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#a-indicator-variables-and-interactions), recipe step 3."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- States $H_0$ and $H_1$ on the sum of the two coefficients\n- $se = \\sqrt{\\mathrm{Var} + \\mathrm{Var} + 2\\mathrm{Cov}} = 0.0392$, using the given covariance\n- $t = 4.82$ compared with 1.96\n- Reject: union membership affects women's wages",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**3.** About **7.9%** per extra year of education at 10 years of experience."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $\\partial\\ln(WAGE)/\\partial EDUC = \\beta_2 + \\beta_4EXPER = 0.0912 - 0.00118 \\times EXPER$.\n2. At $EXPER = 10$: $0.0912 - 0.0118 = 0.0794$.\n3. Log on the left: about $7.94\\%$ higher wage per year of education."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* reporting 0.0912 (ignores the interaction) or 0.0794 \"dollars\"."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#b-log-models-with-a-continuous-interaction)."
+      }
+     ],
+     "words": 120,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$l$, $t$, $z$",
+      "$b_2$, $b_3$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q1-union-membership-gender-and-the-return-to-education-3",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Differentiates: $\\beta_2 + \\beta_4 EXPER$\n- $0.0912 - 0.00118 \\times 10 = 0.0794$\n- Reads it as about 7.9% higher wage per year of education",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**4.** Zero at $EXPER = 0.0912/0.00118 = 77.3$ years. **Not plausible**: no one has 77 years of work experience, so the zero point lies far outside the data. The interaction is significant ($t = -0.00118/0.00041 = -2.88$), so the return to education does fall with experience, but the straight-line interaction should not be extrapolated that far."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. Set $0.0912 - 0.00118\\,EXPER = 0$ and solve.\n2. Compare with a realistic range (0–45 years).\n3. Check the interaction's significance before drawing conclusions."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* dividing the other way ($0.00118/0.0912$), or calling 77 years plausible."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#b-log-models-with-a-continuous-interaction), recipe steps 4–5."
+      }
+     ],
+     "words": 111,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$E(y \\mid x)$",
+      "$l$, $t$, $z$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q1-union-membership-gender-and-the-return-to-education-4",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Sets the marginal effect to zero: $EXPER^{*} = 0.0912/0.00118 = 77.3$\n- Not plausible: far beyond any working life, outside the data\n- Notes the interaction's significance ($t = -2.88$) and the danger of extrapolating a linear interaction",
+       "folded": true
+      }
+     ],
+     "words": 33,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$l$, $t$, $z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2-fit-overall-significance-and-reset",
+   "heading": "Q2: fit, overall significance and RESET",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q2-fit-overall-significance-and-reset-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**5.** $R^2 = 0.682$."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $SST = s_y^2(N - 1) = 11.92^2 \\times 63 = 8951.4$.\n2. $R^2 = 1 - SSE/SST = 1 - 2846.3/8951.4 = 0.682$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* $s_y^2 \\times N$ instead of $N - 1$; or using $s_y$ unsquared."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares)."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $SST = s_y^2(N - 1) = 8951.4$\n- $R^2 = 1 - SSE/SST = 0.682$",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**6.** $F = 31.6 > 2.53$: **reject** $H_0$; the four regressors are jointly significant."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $F = \\dfrac{(SST - SSE)/(K - 1)}{SSE/(N - K)} = \\dfrac{(8951.4 - 2846.3)/4}{2846.3/59} = \\dfrac{1526.3}{48.24} = 31.6$.\n2. Compare with $F_{0.95,4,59} = 2.53$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* dividing by $K = 5$ instead of the 4 slopes; or $N - 4$ in the denominator."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares), recipe step 4."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $H_0$: all four slopes are zero\n- $F = \\frac{(SST - SSE)/4}{SSE/59} = 31.6$\n- Reject, since $31.6 > 2.53$: the model is jointly significant",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**7.** $F_{RESET} = 7.70 > 4.01$: **reject** $H_0$ of correct functional form; the model is misspecified."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $J = 1$ (only $\\hat y^2$ added), $K_U = 5 + 1 = 6$, $N - K_U = 58$.\n2. $F = \\dfrac{(2846.3 - 2512.8)/1}{2512.8/58} = \\dfrac{333.5}{43.32} = 7.70$.\n3. Conclusion: important nonlinear terms or variables are probably missing."
+      }
+     ],
+     "words": 109,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$J$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q2-fit-overall-significance-and-reset-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "*Watch out:* using $J = 2$ out of habit (last year's paper added two powers; this one adds one)."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#c-fit-and-specification-from-sums-of-squares), recipe step 5."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $H_0$: correct functional form; $J = 1$, $K_U = 6$\n- $F = 7.70$ compared with 4.01\n- Reject: evidence of misspecification",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**8.** $\\bar R^2 = 1 - \\dfrac{2846.3/59}{8951.4/63} = 1 - \\dfrac{48.24}{142.09} = 0.660$, a little below $R^2 = 0.682$ because it charges for the four regressors."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Uses $SSE/(N - K)$ with $N - K = 59$ and $SST/(N - 1)$ with 63\n- $\\bar R^2 = 0.660$",
+       "folded": true
+      }
+     ],
+     "words": 62,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$J$",
+      "$R_k^2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3-food-spending-and-household-size",
+   "heading": "Q3: food spending and household size",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q3-food-spending-and-household-size-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**9.** The residuals fan out as household size rises: the error variance grows with household size, so the errors are **heteroskedastic**, related to $HHSIZE$. Against income there is no clear pattern. Least squares is still unbiased, but its usual standard errors are unreliable and it is not efficient."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Identifies the widening spread as heteroskedasticity\n- Links it to household size, not income\n- Consequence: usual standard errors wrong, OLS not efficient",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**10.** $H_0\\!: \\sigma_1^2 = \\sigma_2^2$ against $H_1\\!: \\sigma_1^2 > \\sigma_2^2$ (group 1 = larger households). $GQ = 1.50 > 1.31$: **reject**; the error variance is larger for larger households."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $GQ = \\dfrac{SSE_1/(150 - 3)}{SSE_2/(150 - 3)} = \\dfrac{5.874 \\times 10^5}{3.912 \\times 10^5} = 1.50$.\n2. Compare with $F_{0.95,147,147} = 1.31$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* putting the smaller half on top ($0.67$) or using 150 instead of $150 - 3$ (it cancels here, but write it)."
+      }
+     ],
+     "words": 115,
+     "symbols": [
+      "$\\sigma$",
+      "$E(y \\mid x)$"
+     ]
+    },
+    {
+     "id": "q3-food-spending-and-household-size-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#d-heteroskedasticity), recipe step 2."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- States $H_0$ and the one-sided $H_1$\n- $GQ = \\frac{SSE_1/(n_1 - K)}{SSE_2/(n_2 - K)} = 1.50$\n- Reject at 5%: heteroskedasticity related to household size",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**11.** Food spending rises with both: each extra \\$100 of weekly income adds about \\$6.6–\\$6.8 of food spending, and each extra household member about \\$18–\\$18.4 a week, holding the other fixed. Both are highly significant under every method."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Income: positive, about \\$6.6–6.8 per \\$100 of income\n- Household size: positive, about \\$18 per extra person\n- Significant in all three sets of estimates",
+       "folded": true
+      }
+     ],
+     "words": 101,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$"
+     ]
+    },
+    {
+     "id": "q3-food-spending-and-household-size-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**12.** The White standard errors are **larger** for $INCOME$ (0.88 vs 0.71) and $HHSIZE$ (3.86 vs 2.95), and smaller for the constant (8.12 vs 9.84). So least squares overstated the precision of the slopes. Both slopes stay highly significant ($t = 7.77$ and $4.76$), so the conclusions do not change, but the intervals should be wider."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Compares coefficient by coefficient: slopes' White se larger, constant's smaller\n- Coefficients identical; only the standard errors differ\n- Precision was overstated, but significance survives",
+       "folded": true
+      }
+     ],
+     "words": 84,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$l$, $t$, $z$"
+     ]
+    },
+    {
+     "id": "q3-food-spending-and-household-size-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**13.** Yes. The Goldfeld-Quandt test (item 10) found heteroskedasticity related to household size, and GLS uses that variance form ($\\sigma_i^2 = \\sigma^2HHSIZE_i$). If the form is right, GLS is BLUE: its standard errors (0.63 and 2.41) are smaller than both the least squares and the White ones, so the estimates are more precise. The coefficients themselves barely move, as expected, since both estimators are unbiased."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Heteroskedasticity was detected (item 10)\n- GLS with the right variance form is BLUE (efficient)\n- Smaller standard errors than OLS and White; similar coefficients",
+       "folded": true
+      }
+     ],
+     "words": 92,
+     "symbols": [
+      "$\\sigma$",
+      "$E(y \\mid x)$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q4-fixed-effects-with-a-variable-that-never-changes",
+   "heading": "Q4: fixed effects with a variable that never changes",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q4-fixed-effects-with-a-variable-that-never-changes-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**14.** Average each firm's equation over its 5 years: $\\bar y_i = \\alpha_i + \\beta_2\\bar x_i + \\beta_3z_i + \\bar u_i$, since $z_i$ and $\\alpha_i$ do not change over time, so they equal their own averages. Subtract it from the original:"
+      },
+      {
+       "t": "math",
+       "tex": "y_{it} - \\bar y_i = \\beta_2(x_{it} - \\bar x_i) + \\beta_3(z_i - z_i) + (u_{it} - \\bar u_i) = \\beta_2(x_{it} - \\bar x_i) + (u_{it} - \\bar u_i) ."
+      },
+      {
+       "t": "prose",
+       "md": "Both $\\alpha_i$ and $\\beta_3z_i$ drop out. OLS on the demeaned data is the within estimator of $\\beta_2$; $\\beta_3$ cannot be estimated."
+      },
+      {
+       "t": "prose",
+       "md": "*See it:* [Econ 430 Final Review Guide](note:econ-430-final-review-guide#g-panel-data), the derivation."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Time-averages the equation for each firm\n- Subtracts it: $\\alpha_i$ cancels\n- $z_i - z_i = 0$, so $\\beta_3z_i$ drops out too\n- OLS on the demeaned model gives the within estimator",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**15.** $H_0$: all 120 firm intercepts are equal. $F = 2.70 > 1.26$: **reject**; the firm effects are needed."
+      },
+      {
+       "t": "prose",
+       "md": "*How to get there*"
+      },
+      {
+       "t": "prose",
+       "md": "1. $J = N - 1 = 119$; residual df $= NT - N - K_s = 600 - 120 - 2 = 478$.\n2. $F = \\dfrac{(1843.2 - 1102.6)/119}{1102.6/478} = \\dfrac{6.224}{2.307} = 2.70$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* $J = 120$, or residual df $600 - 2$."
+      }
+     ],
+     "words": 107,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$z$",
+      "$u_i$",
+      "$N$, $n$",
+      "$J$",
+      "$\\alpha_1$, $\\alpha_2$"
+     ]
+    },
+    {
+     "id": "q4-fixed-effects-with-a-variable-that-never-changes-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $H_0$: equal intercepts; $J = 119$ restrictions\n- Denominator df $600 - 120 - 2 = 478$\n- $F = 2.70 > 1.26$: reject; use fixed effects rather than pooled OLS",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**16.** Fixed effects removes everything that is constant within a firm, including $z_i$, so it has no variation left to estimate $\\beta_3$ (item 14). Random effects can estimate it, but only if the firm effects are uncorrelated with all the regressors; the **Hausman-Taylor** estimator can estimate it even when some regressors are correlated with the firm effect, provided some time-varying regressors are uncorrelated with it and can serve as instruments."
+      }
+     ],
+     "words": 86,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$z$",
+      "$J$"
+     ]
+    },
+    {
+     "id": "q4-fixed-effects-with-a-variable-that-never-changes-3",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Within transformation wipes out time-invariant $z_i$\n- Random effects estimates it if effects are uncorrelated with the regressors\n- Hausman-Taylor if some regressors are correlated with the effect, using exogenous time-varying variables as instruments",
+       "folded": true
+      }
+     ],
+     "words": 36,
+     "symbols": [
+      "$z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q5-loan-approvals",
+   "heading": "Q5: loan approvals",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q5-loan-approvals-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**17.** Index $= 2.41 - 3.82(0.35) + 0.95 = 2.023$; $\\hat p = \\Lambda(2.023) = 1/(1 + e^{-2.023}) = 0.883$."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* using $\\Phi(2.023) = 0.978$ (probit), or reporting the index."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Index $= 2.023$ at the given values\n- Logistic CDF: $\\hat p = 1/(1 + e^{-2.023}) = 0.883$",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**18.** Marginal effect $= \\hat p(1 - \\hat p)\\hat\\beta_{DTI} = 0.883 \\times 0.117 \\times (-3.82) = -0.394$. A rise of 0.10 in the debt ratio lowers the approval probability by about $0.394 \\times 0.10 = 0.039$, about **3.9 percentage points**."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* reporting $-3.82$ (the effect on the index) or forgetting that a 10-point rise is $\\Delta DTI = 0.10$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Logit ME $= \\lambda(\\text{index})\\beta = p(1 - p)\\beta = -0.394$\n- Scales by $\\Delta DTI = 0.10$: about 3.9 points lower",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**19.** Self-employment multiplies the odds of approval by $e^{-0.58} = 0.560$: the odds are about **44% lower** for self-employed applicants, holding the debt ratio and credit history fixed."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Odds multiplier $e^{\\beta} = 0.560$\n- A 44% fall in the odds (not in the probability)",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**20.** $H_0\\!: \\beta_4 = 0$. $LR = 2(\\ln L_U - \\ln L_R) = 2(-612.40 + 617.92) = 11.04 > 3.84$: **reject**; self-employment affects approval."
+      }
+     ],
+     "words": 118,
+     "symbols": [
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$\\lambda(z)$",
+      "$L$, $\\ln L$",
+      "$LR$",
+      "$p$",
+      "$\\Lambda$, $\\lambda$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q5-loan-approvals-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $LR = 2(\\ln L_U - \\ln L_R) = 11.04$\n- Compared with $\\chi^2_{0.95,1} = 3.84$; reject",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**21.** Any two of: (1) its predictions can fall below 0 or above 1 (an applicant with a very low debt ratio and good credit could get a \"probability\" above 1); (2) it forces a constant marginal effect of $DTI$, while the true effect must shrink as the probability nears 0 or 1; (3) its errors are heteroskedastic by construction, $\\mathrm{Var}(e) = p(1 - p)$, so the usual standard errors are wrong."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Predictions outside $[0, 1]$\n- Constant marginal effect / heteroskedastic errors (either earns the second point)",
+       "folded": true
+      }
+     ],
+     "words": 89,
+     "symbols": [
+      "$e_i$",
+      "$L$, $\\ln L$",
+      "$LR$",
+      "$\\chi^2_{(J)}$",
+      "$p$",
+      "$R_k^2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q6-police-and-crime",
+   "heading": "Q6: police and crime",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q6-police-and-crime-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**22.** $\\gamma_2$ (police): negative, since more police deter and catch criminals. $\\gamma_3$ (income): ambiguous; richer cities have fewer economic motives for crime but more to steal. $\\gamma_4$ (unemployment): positive, as legitimate earning opportunities fall. $\\gamma_5$ (share aged 15–24): positive, since crime rates peak in that age group."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- A sign with a reason for each coefficient\n- Police negative; unemployment and young share positive; income ambiguous (with both forces) or a defended sign",
+       "folded": true
+      }
+     ],
+     "words": 72,
+     "symbols": [
+      "$\\gamma_1$, $\\gamma_2$"
+     ]
+    },
+    {
+     "id": "q6-police-and-crime-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**23.** $POLICE$ is endogenous: cities hire more police *because* crime is high (simultaneity), so $POLICE$ is correlated with the error $e$. Least squares is then **biased and inconsistent**: the bias does not disappear as the sample grows. The correlation is positive (a high-crime shock raises both crime and police), so least squares biases $\\gamma_2$ **upward**: toward zero, possibly even positive (\"more police, more crime\")."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Simultaneity: police respond to crime\n- $\\mathrm{Cov}(POLICE, e) \\ne 0$, so OLS biased and inconsistent\n- Direction: positive correlation biases $\\gamma_2$ upward, toward zero or positive",
+       "folded": true
+      }
+     ],
+     "words": 84,
+     "symbols": [
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$\\gamma_1$, $\\gamma_2$",
+      "$L$, $\\ln L$"
+     ]
+    },
+    {
+     "id": "q6-police-and-crime-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**24.** *Relevance:* both move police numbers. Mayors hire before elections, and the grant formula funds officers; check with a first-stage $F$ above 10. *Exogeneity (exclusion):* they should affect crime only through police. An election year or a population-based grant does not change criminals' behaviour directly, and neither is driven by this year's crime shock. This is an assumption: it would fail if, say, election years also bring other crime policies."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Relevance: each instrument changes $POLICE$ (first-stage check)\n- Exogeneity: affects crime only through police, uncorrelated with $e$\n- States it as an assumption, with a way it could fail",
+       "folded": true
+      }
+     ],
+     "words": 99,
+     "symbols": [
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$L$, $\\ln L$"
+     ]
+    },
+    {
+     "id": "q6-police-and-crime-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**25.** Yes. One endogenous regressor ($POLICE$) and two excluded instruments ($ELECTION$, $GRANT$): $L = 2 > B = 1$, so the equation is **overidentified**. It can be estimated by 2SLS, and the extra instrument allows a Sargan test."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Counts 1 endogenous regressor and 2 instruments\n- Order condition met: overidentified",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**26.** First stage: $F = 23.4 > 10$, so the instruments are **strong** (relevant). Sargan: $NR^2 = 420 \\times 0.0071 = 2.98$ on $L - B = 1$ degree of freedom, below 3.84 ($p = 0.084$): do not reject $H_0$ that the instruments are valid. Together, no evidence against the instruments."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $F = 23.4 > 10$: strong instruments\n- $NR^2 = 2.98$, df $= 1$, below 3.84: instruments not rejected\n- Notes that Sargan tests only the overidentifying restriction",
+       "folded": true
+      }
+     ],
+     "words": 96,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$p$",
+      "$R_k^2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q7-advertising-and-sales",
+   "heading": "Q7: advertising and sales",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q7-advertising-and-sales-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**27.** Endogenous: $SALES$ and $ADVERT$ (each is on the left of an equation). Exogenous: $PRICE$, $INCOME$, $COMPADV$. Reduced forms:"
+      },
+      {
+       "t": "math",
+       "tex": "SALES = \\pi_{10} + \\pi_{11}PRICE + \\pi_{12}INCOME + \\pi_{13}COMPADV + v_1"
+      },
+      {
+       "t": "math",
+       "tex": "ADVERT = \\pi_{20} + \\pi_{21}PRICE + \\pi_{22}INCOME + \\pi_{23}COMPADV + v_2"
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Classifies endogenous and exogenous variables correctly\n- Each endogenous variable on *all three* exogenous variables, with its own error",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**28.** Each equation has one right-hand endogenous variable, so each needs at least one excluded exogenous variable. The sales equation excludes $COMPADV$: **exactly identified**. The advertising equation excludes $PRICE$ and $INCOME$: **overidentified**."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Order condition applied equation by equation\n- Sales: 1 exclusion, exactly identified; advertising: 2 exclusions, overidentified",
+       "folded": true
+      }
+     ],
+     "words": 84,
+     "symbols": [
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$\\pi$",
+      "$e$, $v$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q7-advertising-and-sales-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**29.** Stage 1: regress $SALES$ on all the exogenous variables, $PRICE$, $INCOME$ and $COMPADV$, by least squares, and save the fitted values $\\widehat{SALES}$. Stage 2: regress $ADVERT$ on $\\widehat{SALES}$ and $COMPADV$ by least squares; these are the 2SLS estimates. Compute the standard errors from the residuals $ADVERT - \\hat\\alpha_1 - \\hat\\alpha_2SALES - \\hat\\alpha_3COMPADV$, using the actual $SALES$ (2SLS software does this); the stage-2 OLS standard errors are wrong."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Stage 1: the endogenous regressor on all exogenous variables; save fitted values\n- Stage 2: replace it with the fitted values; OLS\n- Standard errors corrected (original residuals)",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**30.** $ADVERT$ is determined partly by $SALES$, so a shock $e$ to sales also changes advertising through the second equation. $ADVERT$ is therefore correlated with $e$ (simultaneity), and least squares on the sales equation is biased and inconsistent."
+      }
+     ],
+     "words": 116,
+     "symbols": [
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "q7-advertising-and-sales-3",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Feedback: sales shocks change advertising\n- $\\mathrm{Cov}(ADVERT, e) \\ne 0$: OLS inconsistent",
+       "folded": true
+      }
+     ],
+     "words": 11,
+     "symbols": [
+      "$e_i$",
+      "$E(y \\mid x)$",
+      "$R_k^2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q8-doctor-visits",
+   "heading": "Q8: doctor visits",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q8-doctor-visits-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**31.** Independent observations multiply:"
+      },
+      {
+       "t": "math",
+       "tex": "L = \\prod_{i=1}^N \\frac{e^{-\\lambda_i}\\lambda_i^{y_i}}{y_i!}, \\qquad \\ln L = \\sum_{i=1}^N\\big[-\\lambda_i + y_i\\ln\\lambda_i - \\ln(y_i!)\\big] ."
+      },
+      {
+       "t": "prose",
+       "md": "With $\\ln\\lambda_i = \\beta_1 + \\beta_2x_i + \\beta_3d_i$:"
+      },
+      {
+       "t": "math",
+       "tex": "\\ln L = \\sum_{i=1}^N\\big[y_i(\\beta_1 + \\beta_2x_i + \\beta_3d_i) - e^{\\beta_1 + \\beta_2x_i + \\beta_3d_i}\\big] - \\sum_{i=1}^N\\ln(y_i!) ."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Likelihood is the product of the $N$ probabilities\n- Logs: $-\\lambda_i + y_i\\ln\\lambda_i - \\ln(y_i!)$ summed\n- Substitutes $\\lambda_i = \\exp(\\beta_1 + \\beta_2x_i + \\beta_3d_i)$",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**32.** Differentiate each term with respect to $\\beta_2$: $\\partial[y_i(\\beta_1 + \\beta_2x_i + \\beta_3d_i)]/\\partial\\beta_2 = y_ix_i$ and $\\partial e^{\\beta_1 + \\beta_2x_i + \\beta_3d_i}/\\partial\\beta_2 = x_ie^{\\beta_1 + \\beta_2x_i + \\beta_3d_i} = x_i\\lambda_i$; the last sum has no parameters. So $\\partial\\ln L/\\partial\\beta_2 = \\sum_i(y_ix_i - \\lambda_ix_i) = \\sum_i(y_i - \\lambda_i)x_i$, and setting it to zero gives the condition."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Differentiates the $y_i(\\cdot)$ term to $y_ix_i$\n- Chain rule on the exponential: $x_i\\lambda_i$\n- Sets the sum to zero",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**33.** Each extra chronic condition multiplies expected visits by $e^{0.137} = 1.147$: **14.7% more** visits. For an insured person with 3 conditions, $\\hat\\lambda = \\exp(-0.42 + 0.137 \\times 3 + 0.31) = \\exp(0.301) = 1.35$ visits, and $\\Pr(Y = 0) = e^{-1.35} = 0.259$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- IRR $e^{0.137} = 1.147$: 14.7% more visits per condition\n- $\\hat\\lambda = e^{0.301} = 1.35$\n- $\\Pr(Y = 0) = e^{-\\hat\\lambda} = 0.259$",
+       "folded": true
+      }
+     ],
+     "words": 96,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\lambda(z)$",
+      "$N$, $n$",
+      "$L$, $\\ln L$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q9-union-wages-in-a-panel",
+   "heading": "Q9: union wages in a panel",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q9-union-wages-in-a-panel-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**34.** $H_0$: the individual effects are uncorrelated with the regressors (random effects consistent and efficient); $H_1$: they are correlated (only fixed effects consistent). $t = \\dfrac{0.0800 - 0.1059}{\\sqrt{0.0193^2 - 0.0179^2}} = \\dfrac{-0.0259}{0.00722} = -3.59$; $|t| > 1.96$, so reject."
+      },
+      {
+       "t": "prose",
+       "md": "*Watch out:* adding the variances in the denominator."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $H_0$ and $H_1$ stated in terms of the effects and the regressors\n- Denominator $\\sqrt{se_{FE}^2 - se_{RE}^2} = 0.00722$\n- $t = -3.59$: reject",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**35.** $p = 0.00001 < 0.05$: reject $H_0$. The individual effects (such as unmeasured ability) are correlated with the regressors, so random effects is inconsistent; choose **fixed effects**. Random effects overstates the union premium (0.106 vs 0.080)."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Reject $H_0$ since $p < 0.05$\n- Choose fixed effects; random effects inconsistent",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**36.** $\\alpha = 1 - 0.351/\\sqrt{8 \\times 0.325^2 + 0.351^2} = 1 - 0.351/0.984 = 0.643$. Random effects subtracts 64% of each man's averages: between pooled least squares ($\\alpha = 0$) and fixed effects ($\\alpha = 1$), somewhat closer to fixed effects."
+      }
+     ],
+     "words": 114,
+     "symbols": [
+      "$e_i$",
+      "$p$",
+      "$l$, $t$, $z$",
+      "$\\alpha_1$, $\\alpha_2$"
+     ]
+    },
+    {
+     "id": "q9-union-wages-in-a-panel-2",
+     "blocks": [
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $\\alpha = 0.643$\n- $0 < \\alpha < 1$: between pooled OLS and fixed effects",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**37.** Education and race do not change over the 8 years for these men, so their deviations from each man's averages are zero: the within transformation wipes them out, and their effects are absorbed into the fixed effects."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Time-invariant variables\n- Demeaning makes them zero, so no within variation to estimate them",
+       "folded": true
+      }
+     ],
+     "words": 65,
+     "symbols": [
+      "$\\alpha_1$, $\\alpha_2$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q10-censored-spending-and-selected-wages",
+   "heading": "Q10: censored spending and selected wages",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "q10-censored-spending-and-selected-wages-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**38.** Spending is censored at zero. The mean of observed spending is not $\\beta_1 + \\beta_2x$ but a curve that flattens toward zero, so a straight line through all households is too flat. Using only the households with positive spending does not help: among them, those with low $x$ got in only because their error was large, so the error is correlated with $x$. Either way least squares is biased and inconsistent; the Tobit model is needed."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Censoring at zero makes $E(y \\mid x)$ nonlinear\n- Positive-only sample: error correlated with $x$\n- OLS inconsistent either way; Tobit",
+       "folded": true
+      }
+     ],
+     "words": 92,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$E(y \\mid x)$"
+     ]
+    },
+    {
+     "id": "q10-censored-spending-and-selected-wages-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**39.** The effect on observed spending is $\\beta\\Phi(z) = 0.214 \\times 0.57 = 0.122$ thousand dollars: about **\\$122** more renovation spending per \\$1,000 of income. The coefficient 0.214 (\\$214) is the effect on *desired* spending $y^{*}$; observed spending responds less, because 43% of such households spend nothing."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Marginal effect $= \\beta\\Phi(z) = 0.122$ (\\$122)\n- Distinguishes latent (desired) from observed spending",
+       "folded": true
+      }
+     ],
+     "words": 54,
+     "symbols": [
+      "$y_i^{*}$",
+      "$\\beta_1$, $\\beta_2$",
+      "$\\Phi$, $\\phi$",
+      "$z$"
+     ]
+    },
+    {
+     "id": "q10-censored-spending-and-selected-wages-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**40.** Step 1: estimate a probit for working on all women and compute each worker's inverse Mills ratio $\\hat\\lambda_i = \\phi(\\cdot)/\\Phi(\\cdot)$ from it. Step 2: regress the wage on its regressors and $\\hat\\lambda_i$, for working women only. The coefficient on $\\hat\\lambda$ estimates $\\rho\\sigma$. Here $t = -0.52/0.19 = -2.74$, significant: there is **selection bias**. Unobserved factors that make women more likely to work go with lower wage errors, so least squares on workers alone would have been biased."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Step 1: participation probit, inverse Mills ratio\n- Step 2: wage regression on workers with $\\hat\\lambda$ added\n- $t = -2.74$: selection bias present; interprets the sign",
+       "folded": true
+      }
+     ],
+     "words": 93,
+     "symbols": [
+      "$\\sigma$",
+      "$\\Phi$, $\\phi$",
+      "$\\rho$",
+      "$l$, $t$, $z$"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "part-ii-multiple-choice",
+   "heading": "Part II: Multiple choice",
+   "role": "depth",
+   "steps": [
+    {
+     "id": "part-ii-multiple-choice-1",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**41.** **(b).** $F = \\dfrac{0.38/3}{0.62/41} = \\dfrac{0.1267}{0.0151} = 8.38 > 2.83$: reject that all slopes are zero. A low $R^2$ does not stop the regressors being jointly significant."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $F = 8.38$ from the $R^2$ form\n- Reject: compares with 2.83",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**42.** **(b).** $N = 496 + 4 = 500$, so $\\chi^2 = 500 \\times 0.0947 = 47.35 > \\chi^2_{0.95,3} = 7.81$: reject constant variance. Option (a) uses the residual df (496) as $N$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $N$ = residual df + 4 coefficients = 500\n- $\\chi^2 = 47.35 > 7.81$: reject; heteroskedasticity",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**43.** **(b).** $0.6412 \\pm 1.96 \\times 0.0835 = [0.4775, 0.8049]$. Option (a) uses $\\pm 1$ standard error; (c) uses 1.645."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $b \\pm 1.96\\,se$ with the WLS numbers\n- $[0.4775, 0.8049]$",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**44.** **(b).** $F = 4.1 < 10$: a weak instrument. The first-stage $F$ says nothing about exogeneity, and one instrument for one regressor is exactly identified."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $F < 10$: weak\n- Weak IV: unreliable, biased toward OLS",
+       "folded": true
+      }
+     ],
+     "words": 105,
+     "symbols": [
+      "$e_i$",
+      "$N$, $n$",
+      "$\\chi^2_{(J)}$",
+      "$b_2$, $b_3$",
+      "$R_k^2$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-2",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**45.** **(b).** $H_0$: $x$ is exogenous. $p = 0.014 < 0.05$: reject; $x$ is endogenous, so instrumental variables is needed. The test assumes the instruments are valid; it does not test them."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- $H_0$ exogeneity; reject at $p = 0.014$\n- Use IV",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**46.** **(b).** Equation 1: one right-hand endogenous variable ($y_2$), and it excludes $x_2$ and $x_3$: two exclusions, overidentified. Equation 2: two right-hand endogenous variables ($y_1$, $y_3$), and it excludes no exogenous variable: not identified."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Counts exclusions against right-hand endogenous variables for each equation\n- Equation 1 over-, equation 2 not identified",
+       "folded": true
+      }
+     ],
+     "words": 82,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$p$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-3",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**47.** **(b).** In logit, a one-unit rise in $x$ adds 0.35 to the log-odds, so it multiplies the odds by $e^{0.35} = 1.42$. (a) and (c) treat the coefficient as an effect on the probability; (d) uses the CDF $\\Lambda$ where the marginal effect needs the density $\\lambda$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Odds multiplied by $e^{0.35} = 1.42$\n- Rejects probability readings and the CDF-based marginal effect",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**48.** **(b).** Part-time's score for an employed 30-year-old is $-2.104 + 0.061 \\times 30 + 1.215 = 0.941$, and full-time (the base) scores 0, so $p_{part}/p_{full} = e^{0.941} = 2.56$. (a) uses only the employment term; (c) ignores that online's age coefficient is larger, so the comparison depends on age."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Builds the full score for the person: 0.941\n- Ratio against the base: $e^{0.941} = 2.56$",
+       "folded": true
+      },
+      {
+       "t": "prose",
+       "md": "**49.** **(c).** $P(y = 1) = \\Phi(\\mu_1 - \\beta x) = \\Phi(-0.85 - 0.42) = \\Phi(-1.27) = 0.102$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Lowest category: $\\Phi(\\mu_1 - \\beta x)$\n- $\\Phi(-1.27) = 0.102$",
+       "folded": true
+      }
+     ],
+     "words": 119,
+     "symbols": [
+      "$y_i$",
+      "$x_i$",
+      "$\\beta_1$, $\\beta_2$",
+      "$e_i$",
+      "$\\Phi$, $\\phi$",
+      "$\\lambda(z)$",
+      "$p$",
+      "$\\Lambda$, $\\lambda$"
+     ]
+    },
+    {
+     "id": "part-ii-multiple-choice-4",
+     "blocks": [
+      {
+       "t": "prose",
+       "md": "**50.** **(a).** The base industry is Chemical (not printed), so Metal vs Chemical is $e^{0.405} = 1.50$. (b) is wrong: Metal vs Textile is $e^{0.405 - (-0.223)} = e^{0.628} = 1.87$. (c) is the approximation; exactly $100(e^{-0.223} - 1) = -20.0\\%$. (d) reads a log-rate coefficient as a count; night shifts multiply expected accidents by $e^{0.318} = 1.37$."
+      },
+      {
+       "t": "callout",
+       "kind": "rubric",
+       "title": "Key steps",
+       "md": "- Identifies Chemical as the base\n- $e^{0.405} = 1.50$; rules out (b)–(d)",
+       "folded": true
+      }
+     ],
+     "words": 53,
+     "symbols": [
+      "$e_i$"
+     ]
+    }
+   ]
+  }
+ ]
+}
